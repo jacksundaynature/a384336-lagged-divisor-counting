@@ -111,8 +111,15 @@ Assume W_2: all but finitely many odd primes occur at most twice. Then:
 - **Where the terms go** (ANS-008 §5): for each k, the values with Ω ≤ k have counts O_k(C_N(3) log^{k−1} C_N(3)).
   Those outside 3ℕ ∪ 4ℕ have bounded lifetime multiplicity. So all but o(N) positions carry a multiple of 3 or 4, or
   a value with more than k prime factors.
-- One harmless misstatement in ANS-008 §2: "a(t) ≤ t − 2 for t ≥ 3" fails at t = 5 and t = 6. The bound
-  a(t) ≤ t − 1 suffices.
+- (An earlier version of this note reported a misstatement in ANS-008 §2 about a(t) ≤ t − 2. That report was
+  ours and was wrong: the bound holds in ANS-008's one-based indexing; see ANS-010 §6.)
+
+- **The two emitter counters are tied together** (ANS-010 §1–§2; proof, 1 AI referee: correct). Under W_2,
+  π(C_N(4)) = π(√C_N(3)) + O(C_N(3)^{1/4}), hence C_N(4) ∼ √C_N(3) (the last step uses the prime number theorem).
+  - Pairs of primes that have occurred once give first products pq whose successors are 3 or 4 before the primes' first
+    visits.
+  - Ordinary squares p² output 4 at their first occurrence, which comes before the second occurrence of p.
+  - ANS-010 §3–§5 (source profiles of 4, 6, 8, 9; accounting for 4; backward chains) have not been refereed.
 
 None of this contradicts W_2. The parent sequence A124056 behaves differently: there W_2 is impossible
 (`10_parent_five.md`).

@@ -65,7 +65,10 @@ The Lean proof follows ANS-008 §6, with three differences:
 - In A384336 the first 2p outputs 6, not 4: its successor is 5 + C(p) + C(2p), because the two 2s count.
 - Under W_2 for A384336 the emitter 4 provably lags: C_N(4) = O(√C_N(3)) (ANS-007, Theorem 8). The parent's (25)
   has no analogue there.
-- The only per-prime source of 4 left is the second occurrence of p², which fires for only O(√x) primes up to x.
+- Per prime, 4 is output at the second occurrence of p, and at the first occurrence of an ordinary p² (ANS-007).
+  The p² source fires only when 3 reaches p², so it gives V ≳ π(√U), consistent with V ∼ √U (ANS-010), not the
+  parent's V ≳ π(U). [Corrected after an independent referee report, ANS-010 §6: the first version said that only
+  second square visits supply 4.]
 - So the same counting cannot rule out W_2 for A384336. A transfer would need a family of values whose first
   occurrences are forced to output 3 or 4 once per prime emitted by 3. 2p, 4p, p², p³ and pq do not work.
 
@@ -105,9 +108,32 @@ Suppose 6 occurs only finitely often.
 
 So **3, 4, 5 and 6 all occur infinitely often in A124056.**
 
-**Outlook for 7** (ANS-012 §9). Under "7 finite" (W_4) one needs a fourth emitter and a lower bound for its count
-(saturated case), or control of prime outputs by non-emitters (unsaturated case). Neither follows from the present
-tools.
+**Outlook for 7** (ANS-012 §9, sharpened by ANS-013).
+- Under "7 finite", W_4 holds, and the emitters are {3, 4, 5} or {3, 4, 5, e} with e ≥ 11 not divisible by 3, 4 or
+  5 (e = 14 or 49 is not excluded).
+- In every saturated case a forbidden value exists: 13 if e = 11, and 11 otherwise.
+- The remaining obstacles are quantitative:
+  - in the saturated case, a lower bound D_N(e) ≫ D_N(3)^{1/2+ε} for the fourth emitter;
+  - in the unsaturated case, more than O(√D_N(3) log D_N(3)) completed primes.
+- Neither is proved (ANS-013 §4–§6; proof, 1 AI referee: correct).
+
+## 3d. Unconditional by-products for A124056 (ANS-013 §2, §8)
+
+- **Prime crossings** [Lean: `Parent.prime_crossing`, `lean/Landing/PCross.lean`]. For every x and N, with
+  A_N(x) = #{j ≤ N : F(j) | x}:
+  π(A_N(x)) ≤ #{j ≤ N : F(j) is a proper divisor of x} + D_{N+2}(3).
+  - Each prime reached by the counter A(x) is charged either to a visit of a proper divisor of x, or, if reached at a
+    visit of x itself (which then outputs that prime), to the 3 that follows the prime's first occurrence.
+  - Numerically checked for x ≤ 60 and N < 20,000.
+- **Counts of fixed values** [proof; 1 AI referee: correct]. Every fixed value x satisfies
+  D_N(x) = O_x(D_N(3) · log^{k_x} D_N(3)). For example D_N(4), …, D_N(7), D_N(9) are O(U log U), and D_N(8),
+  D_N(10) are O(U log² U), where U = D_N(3).
+- **Structure** [proof; 1 AI referee: correct].
+  - Every recurring value is divisible by an emitter.
+  - Full recurrence (every m ≥ 3 occurs infinitely often) is equivalent to each of: every odd prime recurs;
+    infinitely many odd primes recur; there are infinitely many emitters; no W_r holds; the set of recurring values
+    has upper density 1.
+  - If 7 occurs only finitely often, the recurring values have upper density at most 7/11.
 
 ## 4. Open
 

@@ -134,8 +134,10 @@ Two cases:
   - For 3, 4 and 5 the arguments (10), (12) carry over.
   - The new difficulty is a lower bound for D(11) in terms of the others. This needs a family whose forced output is
     11, analogous to Lemma 1. The local admissibility example of §9.4 shows that 2p alone does not give it.
-- **11 does not recur.** Then W_4 is not saturated by the three known emitters. A non-emitter may supply the fourth
-  occurrence of large primes, and (26) fails.
+- **11 does not recur.** Then W_4 may still be saturated by another fourth emitter, such as 14 or 49. [Corrected
+  after ANS-013 §3, Proposition 3 and §9: my first version said that W_4 is then unsaturated.] If there is no fourth
+  emitter, W_4 is not saturated, a non-emitter may supply the fourth occurrence of large primes, and (26) fails.
+  ANS-013 Theorem 4 shows that this case also reduces to a lower bound on completed primes.
   - One would first have to show that a fourth emitter exists, or that the unsaturated case is impossible.
   - With only 7 forbidden, nothing in the present toolkit does this.
 

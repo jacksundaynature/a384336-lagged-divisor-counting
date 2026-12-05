@@ -16,7 +16,8 @@ Third-party material:
   the statement above.
 - The Lean modules in lean/Landing are adapted from the FactorCounting library (same license).
 - reviews/ANS-001-theoremL-delta2.md, reviews/ANS-002-E5-equivalence.md, reviews/ANS-003-blind-a384336.md,
-  reviews/ANS-005-blind-followup.md, reviews/ANS-007-blind-W2.md, reviews/ANS-008-blind-rate.md, reviews/ANS-011-parent-W3.md and programs/referee/: written by an independent AI model (OpenAI Codex),
+  reviews/ANS-005-blind-followup.md, reviews/ANS-007-blind-W2.md, reviews/ANS-008-blind-rate.md, reviews/ANS-011-parent-W3.md, reviews/ANS-010-W2-a384336.md,
+  reviews/ANS-013-parent-7.md and programs/referee/: written by an independent AI model (OpenAI Codex),
   included with local file links and references to our internal request numbers replaced, and environment remarks
   removed; the mathematics is unchanged. The ideas of notes/09_semiprime.md come from ANS-003,
   ANS-005, ANS-007 and ANS-008, and those of notes/10_parent_five.md from ANS-008 and

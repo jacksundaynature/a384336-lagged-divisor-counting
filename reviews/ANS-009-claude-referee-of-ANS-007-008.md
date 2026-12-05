@@ -27,7 +27,7 @@ Conventions for A124056:
 | §6.4: (26), (27), (29) and the final contradiction | **CORRECT** (index shifts of O(1); (27) has a cleaner proof) |
 | (30), (31): W_2 is impossible for A124056; 5 occurs infinitely often | **CORRECT; Lean** (`five_infinite`, `five_infinite_official`) |
 | ANS-007 (all numbered results) | **CORRECT** (§8) |
-| ANS-008 §2–§5 (A384336 under W_2) | **CORRECT**, with one harmless misstatement (§9, §10) |
+| ANS-008 §2–§5 (A384336 under W_2) | **CORRECT** (§9, §10) |
 
 Note on blindness: ANS-008 says that its author read a status file of ours. That file describes the A384336 state;
 it does not contain this argument for the parent sequence.
@@ -180,15 +180,21 @@ second 2p). In A384336 the analogous all-completed output of pq is 3 + 2 + 2 = 7
 W_2, the first occurrence of pq precedes the joint completion of p and q. But the lower bound (25) on the emitter 4
 (one 4 per prime) does not: in A384336 the first 2p outputs 6, not 4. So the cross-bounds between U, V and W must come
 from elsewhere. A transfer would need a family of values whose first occurrence is forced (by "no 5, no 7") to output
-3 or 4 once per prime. In A384336 the candidates 2p, 4p, p² all have successors ≥ 5 at first occurrence.
+3 or 4 once per prime. [Corrected after ANS-010 §6: my first version said that 2p, 4p, p² all have successors ≥ 5
+at first occurrence. This is wrong for p²: under W_2 an ordinary square outputs 4 at its first occurrence (pattern
+(1, 2) of ANS-007, Proposition 2). But that occurrence comes when 3 emits p², so it gives one 4 per prime p with
+p² ≤ U, i.e. V ≥ π(√U) − O(1). This is consistent with V ∼ √U (ANS-010, Theorem 3), and much weaker than the
+parent's V ≥ π(U).]
 
 **Summary of the difference.**
 - In the parent, (25) says that the emitter 4 cannot lag: one 4 per prime emitted by 3, so V ≥ π(U). Together with
   the semiprime count this is contradictory.
 - In A384336 under W_2 the opposite holds, and is proved: V = O(√U) (ANS-007, Theorem 8). The emitter 4 lags
   quadratically, and the semiprime count (20) is satisfied with room to spare, since L = V.
-- The parent's source of 4s (the first 2p) becomes a source of 6s in A384336. The only per-prime source of 4 left is
-  the second occurrence of p², and by (15) it fires for only O(√x) primes up to x.
+- The parent's source of 4s (the first 2p) becomes a source of 6s in A384336. The per-prime sources of 4 left are the
+  second occurrence of p and the first occurrence of an ordinary p² (the second for an exceptional p²). The p² source
+  fires only when 3 reaches p², so it gives V ≳ π(√U), not V ≳ π(U). [Corrected after ANS-010 §6: my first version
+  said that only second square visits supply 4.]
 - So the parent's contradiction does not transfer by substitution. In A384336, a W_2 world with V ≈ √U is consistent
   with every counting inequality derived so far.
 - A transfer would need a new family of values whose first occurrences are forced to output 3 or 4 once per prime
@@ -220,13 +226,14 @@ below 15 outside 3ℕ ∪ 4ℕ, which occur finitely often under W_2.
     because 4's p² follows 4's p, which is the second p. Hence U + 2 ≥ p² > δ²V².
 - The unconditional corollary "5 ∈ ℛ or {6, 8, 9} ⊆ ℛ" follows.
 
-## 9. ANS-008 §2–§4 (A384336 rate bounds under W_2) — CORRECT, one harmless misstatement
+## 9. ANS-008 §2–§4 (A384336 rate bounds under W_2) — CORRECT
 
 - **Proposition 1** (a late successor 3 ⟺ a first visit with no earlier visited proper divisor > 1; the predecessor
   is odd): CORRECT.
 - **Proposition 2** (at a late fresh-composite time, a(t) > (U_t + 2)²): CORRECT.
-- **(6).** The claim "a(t) ≤ t − 2 for t ≥ 3" is false at t = 5 and t = 6 (a(5) = 4, a(6) = 5). My check on 20,000
-  terms found no other exceptions. The trivial bound a(t) ≤ t − 1 gives (6) with √(t − 1), which changes nothing.
+- **(6).** "a(t) ≤ t − 2 for t ≥ 3" is CORRECT in ANS-008's one-based indexing: a(t) counts indices k ≤ t − 2.
+  [Corrected after ANS-010 §6: my first version tested the claim in the zero-based indexing and wrongly called it
+  false at t = 5, 6.]
 - **(7)–(12)** (U_N = P_N + F_N + O(1), F_N ≤ √N + O(1), and under W_2 U_N ≤ √N + O(√N/log N), V_N = O(N^{1/4})):
   CORRECT. They use Theorem 8 of ANS-007 to show that large primes first occur after 3.
 - **§4** (general W_r: (14), and the limitation): CORRECT as stated. It claims nothing beyond (14).
