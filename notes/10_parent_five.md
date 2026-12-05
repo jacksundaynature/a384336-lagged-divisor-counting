@@ -1,4 +1,4 @@
-# The parent sequence A124056: the value 5 occurs infinitely often
+# The parent sequence A124056: the values 4, 5 and 6 occur infinitely often
 
 > **Provenance.** The argument is due to an independent AI model (OpenAI Codex; `reviews/ANS-008-blind-rate.md` §6).
 > The request it worked from was meant to be blind, but the model read a status file of ours. The referee report
@@ -73,10 +73,44 @@ The Lean proof follows ANS-008 §6, with three differences:
 
 - **4 occurs infinitely often** in A124056 (`Parent.four_infinite`, `PFour.lean`). The primes 3 and 5 recur and each
   outputs every integer ≥ 3, so every large prime occurs twice, and its second visit outputs 4.
-- The argument does not reach W_3 ("6 occurs infinitely often"). The all-completed output of pq would be
-  3 + 3 + 3 = 9, which W_3 does not exclude (ANS-009 §11).
+- The argument for 5 alone does not reach 6: there the all-completed output of pq at its first occurrence is
+  3 + 3 + 3 = 9, which is not excluded (ANS-009 §11). ANS-011 repaired this using the third occurrence of pq (§3c).
+
+## 3c. The value 6 occurs infinitely often [Lean]
+
+> **Provenance.** The argument is due to OpenAI Codex (`reviews/ANS-011-parent-W3.md`), in reply to our analysis of
+> why the 5-argument did not reach 6 (ANS-009 §11). It was checked by Claude (`reviews/ANS-012-claude-referee-of-ANS-011.md`)
+> and formalized in Lean: `FactorCounting.Parent.six_infinite`, and `six_infinite_official` for
+> `OMA.S_mo_376929.F` (`lean/Landing/P6W3.lean`, `P6Count.lean`, `P6Final.lean`).
+
+Suppose 6 occurs only finitely often.
+1. **Saturation.** The fourth visit of a prime outputs 6, so large primes occur at most three times. The emitters 3,
+   4 and 5 each output every large prime, so large primes occur exactly three times, once after each. Any other
+   recurring prime would be a fourth source; hence 7 and 11 occur finitely often.
+2. **One 5 per prime (Lemmas 1–2).** At an emitter's occurrence of 2p, the prime p has already occurred.
+   - If p has occurred three times, its third visit output 5.
+   - Otherwise one of the first two occurrences of 2p outputs 5, since 6 and 7 are excluded.
+   - The predecessor of this 5 is p or 2p, so different primes give different occurrences of 5.
+3. **The emitter counts are comparable.** With U, V, Z the counts of 3, 4, 5 and M their maximum: U ≥ π(M) − O(1),
+   Z ≥ π(M/2) − O(1) (from step 2), and V ≥ π(min(U, Z)) − O(1) (second visits of primes).
+4. **The third occurrence of pq.**
+   - pq occurs at least three times (once from each emitter). If both primes were complete at the third occurrence,
+     it would output 2 + 3 + 6 = 11, which is excluded.
+   - So the first occurrence of pq comes before both primes are complete, and outputs 3, 4, 5 or 8.
+   - Counting pairs of completed primes gives C(R, 2) ≤ U + V + Z + D(8) + O(1).
+5. **The count of 8.** 8 never outputs a large prime. Through the unit steps of the counter of the divisors of 8,
+   this gives π(D(8)) ≤ V + O(1).
+6. **Contradiction.** With π(x) ≥ x^{9/10}, these inequalities form a four-link exponent chain that bounds R, while
+   R → ∞.
+
+So **3, 4, 5 and 6 all occur infinitely often in A124056.**
+
+**Outlook for 7** (ANS-012 §9). Under "7 finite" (W_4) one needs a fourth emitter and a lower bound for its count
+(saturated case), or control of prime outputs by non-emitters (unsaturated case). Neither follows from the present
+tools.
 
 ## 4. Open
 
 - A384336: does 5 occur infinitely often? Equivalently, is W_2 impossible?
-- Both sequences: does every value m ≥ 3 occur infinitely often? (In A124056, 1 and 2 occur twice and once.)
+- A124056: does 7 occur infinitely often? More generally, does every value m ≥ 3? (1 and 2 occur twice and once.)
+- A384336: does every value m ≥ 3 occur infinitely often?

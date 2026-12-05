@@ -4,6 +4,7 @@ import Landing.LEmitter
 import Landing.LInfRec
 import Landing.PFiveOfficial
 import Landing.PFour
+import Landing.P6Final
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -27,3 +28,5 @@ import Landing.PFour
 #print axioms FactorCounting.Parent.five_infinite
 #print axioms FactorCounting.Parent.five_infinite_official
 #print axioms FactorCounting.Parent.four_infinite
+#print axioms FactorCounting.Parent.six_infinite
+#print axioms FactorCounting.Parent.six_infinite_official

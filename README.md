@@ -13,7 +13,7 @@ This folder proves in Lean that **the values of A384336 are exactly the positive
 occurs infinitely often**, that **3, 4, and at least one of 5 and 6 occur infinitely often**, and that **infinitely many values
 occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
-in Lean that **5 occurs infinitely often** (`notes/10_parent_five.md`).
+in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 
 **Provenance.** Two kinds of AI took part, and no human referee has checked any of it.
 - Claude (an AI system made by Anthropic) wrote the proofs, Lean code, notes and programs, except as below.
@@ -53,7 +53,8 @@ Status labels:
 - **Lean**: proved in Lean 4 in `lean/`, no `sorry`, and `#print axioms` reports only `propext`,
   `Classical.choice`, `Quot.sound` (`lean/AxCheck.lean`). All names are in namespace `FactorCounting.Lag`,
   except `Lag2.freeze_F` and `Lag2.freeze_F2` (namespace `FactorCounting.Lag2`) and the A124056 results
-  `Parent.five_infinite`, `Parent.five_infinite_official`, `Parent.four_infinite` (namespace `FactorCounting.Parent`).
+  `Parent.five_infinite`, `Parent.five_infinite_official`, `Parent.four_infinite`, `Parent.six_infinite`,
+  `Parent.six_infinite_official` (namespace `FactorCounting.Parent`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
   the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
   Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
@@ -82,6 +83,8 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | More consequences of W_2 for A384336: 6, 8, 9 recur; multiplicity classifications of 2p, p², pq; C_N(4) = O(√C_N(3)); C_N(3) ≤ √N(1 + o(1)); found by Codex (`reviews/ANS-007`, `ANS-008` §2–§5) | `notes/09_semiprime.md` §5b | proof; 1 AI referee (Claude, `reviews/ANS-009`): correct (including ANS-008 §5) |
 | (h) **A124056 (the parent sequence): 5 occurs infinitely often**; found by Codex (`reviews/ANS-008` §6) | `Parent.five_infinite` (`lean/Landing/PFive.lean`), and `Parent.five_infinite_official` for the Left to Solve definition of A124056 | **Lean** |
 | (h′) A124056: 4 occurs infinitely often (3 and 5 both output every large prime; second visits output 4) | `Parent.four_infinite` (`lean/Landing/PFour.lean`) | **Lean** |
+| (h″) **A124056: 6 occurs infinitely often**; found by Codex (`reviews/ANS-011`) after our analysis of the obstruction (ANS-009 §11) | `Parent.six_infinite`, `Parent.six_infinite_official` (`lean/Landing/P6Final.lean`) | **Lean** |
+| A general criterion for saturated W_r (ANS-011 §9) and equivalent forms of full recurrence for A124056 | `reviews/ANS-011` §9 | proof; 1 AI referee (Claude, `reviews/ANS-012`): correct |
 | Theorem L(a) for lag 1 with other seeds | `notes/03_theorem.md` §2 | proof (0 readers; the seed (1, 2) case is Lean) |
 | Theorem L(b): lag δ = 2, g = id, any seed: some value recurs and every large integer occurs | `notes/03_theorem.md` §3 | proof; 1 AI referee (`reviews/ANS-001-theoremL-delta2.md`): **the first version was not a proof** (false identity in M3, false coverage claim in 2.7(b), missing seed corrections); repaired following the referee; 0 independent readers of the repaired text |
 | Theorem L′ (δ ≥ 3, conditional on a uniform bound B on close repeats) | `notes/03_theorem.md` §4 | proof; 1 AI referee: **the first sketch was incomplete**; repaired following the referee (delayed blocks, window correction); 0 independent readers of the repaired text. The value-dependent form B(v) ≤ v^{O(1)} is not proved |
@@ -99,7 +102,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A384336: 5 occurs infinitely often (equivalently, W_2 is impossible) | `notes/09_semiprime.md` §6, `notes/10_parent_five.md` §3 | **open** |
-| A124056: every m ≥ 3 occurs infinitely often | `notes/10_parent_five.md` §4 | **open** |
+| A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often | `notes/10_parent_five.md` §3c, §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |
@@ -126,6 +129,8 @@ n ≥ 1, `c g (n+1) = #{ j ≤ n − 1 : g (c g j) ∣ g (c g n) }`. A divisor m
     Parent.five_infinite : {n | FactorCounting.F n = 5}.Infinite                 -- A124056
     Parent.five_infinite_official : {n | OMA.S_mo_376929.F n = 5}.Infinite
     Parent.four_infinite : {n | FactorCounting.F n = 4}.Infinite
+    Parent.six_infinite : {n | FactorCounting.F n = 6}.Infinite
+    Parent.six_infinite_official : {n | OMA.S_mo_376929.F n = 6}.Infinite
     lemma1 (s) (hS : {p | p.Prime ∧ 2 < p ∧ (∃ n, s ≤ cnt n p) ∧ ∀ n, cnt n p ≤ s}.Infinite) :
         ∃ v, s + 3 ≤ v ∧ v ≤ 2 * s + 3 ∧ {i | A i = v}.Infinite
     emitter_general (hv3 : 3 ≤ v) (hrec : {i | A i = v}.Infinite)
@@ -187,12 +192,12 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     ceiling of the Theorem E/F method, and the correction to 06 §6.6.
   - `09_semiprime.md`: first occurrences of products, "5 or 6 recurs", and "infinitely many values recur" (from the
     Codex reports, with Lean status).
-  - `10_parent_five.md`: A124056, 5 occurs infinitely often (from ANS-008 §6, with the Lean proof), and why the
-    argument does not transfer to A384336.
+  - `10_parent_five.md`: A124056, 4, 5 and 6 occur infinitely often (from ANS-008 §6 and ANS-011, with the Lean
+    proofs), and why the argument does not transfer to A384336.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
-    `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour for
+    `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final for
     A124056, `notes/10_parent_five.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
@@ -212,6 +217,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-007`, `ANS-008`: Codex on the world W_2 for A384336, and the A124056 result. ANS-008's blind condition was not
     fully met: the model read a status file of ours.
   - `ANS-009`: Claude as referee of ANS-007 and ANS-008.
+  - `ANS-011`: Codex on A124056, 6 occurs infinitely often, and a criterion for general W_r.
+  - `ANS-012`: Claude as referee of ANS-011.
 
 ## Building the Lean code
 
@@ -223,13 +230,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twenty lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twenty-two lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-05):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files. All modules built, and
-  AxCheck printed exactly the three axioms for all twenty theorems.
+  AxCheck printed exactly the three axioms for all twenty-two theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 
