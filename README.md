@@ -9,15 +9,21 @@ It is a "lag 1" version of the factor-counting sequence A124056, F(n+1) = #{ j �
 term is not counted in its own successor. The OEIS entry states that 1 appears 3 times and 2 appears twice, and
 conjectures that every other number appears infinitely many times.
 
-This folder proves in Lean that **the values of A384336 are exactly the positive integers**, and that **some value
-occurs infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
+This folder proves in Lean that **the values of A384336 are exactly the positive integers**, that **some value
+occurs infinitely often**, and that **3, 4, and at least one of 5 and 6 occur infinitely often**. A paper proof,
+checked by an AI referee but not machine-checked, shows that infinitely many values occur infinitely often. The full
+conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
 general theorem about lagged self-reading counters (Theorem L below).
 
-**Provenance.** Produced with Claude (an AI system made by Anthropic). The proofs, Lean code, notes and programs
-were written by AI instances; the owner of this repository decided to publish them. No human referee has checked
-any of it. Results marked **Lean** are machine-checked. Results marked **proof** are paper proofs only. Some paper
-proofs were read by an independent AI referee (a different model, OpenAI Codex); its two reports are in `reviews/`,
-and the errors it found are listed under "Corrections" below.
+**Provenance.** Two kinds of AI took part, and no human referee has checked any of it.
+- Claude (an AI system made by Anthropic) wrote the proofs, Lean code, notes and programs, except as below.
+- OpenAI Codex (a different AI model) refereed some of Claude's paper proofs (`reviews/ANS-001`, `ANS-002`; the
+  errors it found are listed under "Corrections"). Working blind, without our notes, it also found the
+  semiprime argument of `notes/09_semiprime.md` (`reviews/ANS-003`, `ANS-005`). Claude formalized part of that work in
+  Lean and refereed the rest (`reviews/ANS-006`).
+
+The owner of this repository decided to publish the work. Results marked **Lean** are machine-checked. Results
+marked **proof** are paper proofs only.
 
 ## Prior work
 
@@ -62,6 +68,11 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | (d) Theorem L(a)(i), lag 1, seed (1, 2): for every divisor map g, some class g(c(n)) is attained for infinitely many n | `theoremL1`, `lean/Landing/LClassFinal.lean` | **Lean** |
 | (d′) Theorem L(a)(ii), same setting: every sufficiently large integer occurs in c; some recurring class (in the proof, the least one) outputs every large integer | `theoremL2`, `emitter_outputs`, `lean/Landing/LCofinite.lean` | **Lean** |
 | (e) Slot Lemma (06 §6.2), for the actual sequence, with the hypothesis on the targets weakened from p > B + 5 to p ≥ 5 | `slot_lemma` | **Lean** |
+| (f) **5 or 6 occurs infinitely often** (a third recurring value after 3 and 4); found by Codex (`reviews/ANS-005`) | `five_or_six`, `lean/Landing/LFiveSix.lean` | **Lean** |
+| (f′) If infinitely many odd primes occur exactly s times, some value in [s+3, 2s+3] occurs infinitely often (first occurrences of pq); found by Codex | `lemma1`, `semiprime_successor` | **Lean** |
+| (f″) A recurring value v ≥ 3 whose proper divisors ≥ 3 all occur finitely often outputs every sufficiently large integer | `emitter_general`, `lean/Landing/LEmitter.lean` | **Lean** |
+| (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md` §5, Theorem 7, with Lemmas 3, 4 and Theorems 5, 6) | `reviews/ANS-005` | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct; a Lean proof is in progress |
+| Consequences of W_2 (if all but finitely many odd primes occur at most twice): the emitters are exactly 3 and 4, 6 recurs, every large prime occurs exactly twice | `notes/09_semiprime.md` §5 | proof; 1 AI referee: correct |
 | Theorem L(a) for lag 1 with other seeds | `notes/03_theorem.md` §2 | proof (0 readers; the seed (1, 2) case is Lean) |
 | Theorem L(b): lag δ = 2, g = id, any seed: some value recurs and every large integer occurs | `notes/03_theorem.md` §3 | proof; 1 AI referee (`reviews/ANS-001-theoremL-delta2.md`): **the first version was not a proof** (false identity in M3, false coverage claim in 2.7(b), missing seed corrections); repaired following the referee; 0 independent readers of the repaired text |
 | Theorem L′ (δ ≥ 3, conditional on a uniform bound B on close repeats) | `notes/03_theorem.md` §4 | proof; 1 AI referee: **the first sketch was incomplete**; repaired following the referee (delayed blocks, window correction); 0 independent readers of the repaired text. The value-dependent form B(v) ≤ v^{O(1)} is not proved |
@@ -77,6 +88,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Pigeonhole lemma; for A384336 its anti-concentration hypothesis (AC), in fixed-bin form, implies (given H1) that every m ≥ 3 occurs infinitely often | `notes/07_density.md` §2.6 | proof (0 readers) |
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
+| Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |
@@ -98,13 +110,20 @@ n ≥ 1, `c g (n+1) = #{ j ≤ n − 1 : g (c g j) ∣ g (c g n) }`. A divisor m
     a384336_range : Set.range (fun i => A i) = {m | 1 ≤ m}
     a384336_twice (hm : 5 ≤ m) : ∃ i j, i < j ∧ A i = m ∧ A j = m
     a384336_three_four_infinite : {i | A i = 3}.Infinite ∧ {i | A i = 4}.Infinite
+    five_or_six : {i | A i = 5}.Infinite ∨ {i | A i = 6}.Infinite
+    lemma1 (s) (hS : {p | p.Prime ∧ 2 < p ∧ (∃ n, s ≤ cnt n p) ∧ ∀ n, cnt n p ≤ s}.Infinite) :
+        ∃ v, s + 3 ≤ v ∧ v ≤ 2 * s + 3 ∧ {i | A i = v}.Infinite
+    emitter_general (hv3 : 3 ≤ v) (hrec : {i | A i = v}.Infinite)
+        (hmin : ∀ d, d ∣ v → 3 ≤ d → d ≠ v → {i | A i = d}.Finite) :
+        ∃ M, ∀ x, M ≤ x → ∃ i, A i = v ∧ A (i + 1) = x
     slot_lemma (hx : 3 ≤ x)
         (hB : #{ j ≤ N : 3 ≤ A j ∧ A j ∣ x ∧ A j ≠ x } ≤ B)
         (ht : t ≤ N) (htx : A t = x) (S : Finset ℕ) (hS : S.card = B + 1)
         (hS5 : ∀ p ∈ S, 5 ≤ p) (hSl : ∀ p ∈ S, p ≤ A (t + 1)) :
         ∃ p ∈ S, ∃ s ≤ t, A s = x ∧ A (s + 1) = p
 
-(`hB` is written with `Finset.filter` in the file.) In words, the Slot Lemma says: let x ≥ 3 occur at time t ≤ N.
+(`hB` is written with `Finset.filter` in the file; `cnt n p` stands for `((List.range n).map A).count p`, the number
+of occurrences of p among the first n terms.) In words, the Slot Lemma says: let x ≥ 3 occur at time t ≤ N.
 Suppose that up to time N, terms that are proper divisors ≥ 3 of x occur at most B times. Then among any B + 1
 integers in [5, A(t+1)], at least one is the successor of an occurrence of x at a time ≤ t.
 
@@ -151,9 +170,12 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `06_a384336_H2.md`: hypothesis H2 of R1, Theorem E5, and the Slot Lemma.
   - `07_density.md`: the density of low-Ω terms (data to 1e9 for both sequences), exact identities, the N^{1/6}
     ceiling of the Theorem E/F method, and the correction to 06 §6.6.
+  - `09_semiprime.md`: first occurrences of products, "5 or 6 recurs", and "infinitely many values recur" (from the
+    Codex reports, with Lean status).
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
-    LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family).
+    LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
+    `notes/09_semiprime.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statement and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
   - `single/oeis-a384336.R1.H1.lean`: the one-file proof of H1. It is the import closure, including the needed
@@ -163,7 +185,11 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
 - `programs/`: the C and Python programs behind the numerical claims. Each file begins with its usage. No binaries
   are included. Compile the C files with `cc -O2`.
   - `programs/referee/`: the referee's own programs and their recorded outputs (unchanged apart from a usage header).
-- `reviews/`: the two independent referee reports (an AI model, not a human), with local file links replaced.
+- `reviews/`: reports by AI models, not humans, with local file links replaced.
+  - `ANS-001`, `ANS-002`: Codex as referee of our notes.
+  - `ANS-003`, `ANS-005`: Codex's blind work on A384336. The main "proof" of ANS-003 rests on a fact that our request
+    wrongly granted and is not a result; see the note at its top.
+  - `ANS-006`: Claude as referee of ANS-005.
 
 ## Building the Lean code
 
@@ -175,13 +201,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twelve lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose fifteen lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-05):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files. All modules built, and
-  AxCheck printed exactly the three axioms for all twelve theorems.
+  AxCheck printed exactly the three axioms for all fifteen theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 

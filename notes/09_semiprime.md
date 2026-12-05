@@ -1,0 +1,100 @@
+# First occurrences of products: a third recurring value, and infinitely many recurring values
+
+> **Provenance.** The ideas and proofs in this note are due to an independent AI model (OpenAI Codex, model
+> gpt-6-astra as reported by its CLI). It worked under a blind condition, without reading our other notes; its reports
+> are `reviews/ANS-003-blind-a384336.md` (Lemma 2 there is Lemma 1 here) and `reviews/ANS-005-blind-followup.md`.
+> The Lean formalizations and the referee report `reviews/ANS-006-claude-referee-of-ANS-005.md` are by Claude
+> (Anthropic). Neither is a human referee.
+
+Date: 2026-12-05. Labels:
+- **[Lean]**: machine-checked; no `sorry`; axioms only propext, Classical.choice, Quot.sound (`lean/AxCheck.lean`).
+- **[proof; 1 AI referee: correct]**: a paper proof by Codex, checked line by line by Claude (ANS-006), not
+  machine-checked.
+
+Setting: a(0) = 1, a(1) = 2, a(i+1) = #{j < i : a(j) | a(i)} for i ≥ 1 (the Left to Solve indexing of A384336).
+- μ(x) ∈ ℕ ∪ {∞} is the total number of occurrences of x.
+- ℛ = {x ≥ 3 : μ(x) = ∞}.
+- 𝓔 = {e ∈ ℛ : no proper divisor d ≥ 3 of e is in ℛ} (the emitters).
+- W_r: all but finitely many odd primes p have μ(p) ≤ r.
+
+Known before this note:
+- [Lean] some value recurs (H1), 3 and 4 recur, every m ≥ 3 occurs, and the Slot Lemma (05_lean_delta1.md).
+- [proof] Theorem E5 of 06_a384336_H2.md: every m ≥ 3 recurs ⟺ 𝓔 is infinite ⟺ no W_r holds.
+
+## 1. The semiprime successor [Lean]
+
+If p ≠ q are odd primes and i is the first occurrence of pq, then
+
+    a(i+1) = 3 + #{j < i : a(j) = p} + #{j < i : a(j) = q}.
+
+The divisors of pq are 1, p, q, pq; 1 has occurred exactly three times (indices 0, 2, 3); pq has not occurred before i.
+Lean: `semiprime_successor`.
+
+## 2. Lemma 1 [Lean: `lemma1`]
+
+If infinitely many odd primes occur exactly s times in total, then some value in [s + 3, 2s + 3] recurs.
+
+*Proof.*
+- Fix one such prime p, and wait until its s occurrences are over.
+- For each other such prime q, the first occurrence of pq is late, and its successor is 3 + s + (occurrences of q so
+  far), which lies in [s + 3, 2s + 3].
+- Distinct q give distinct positions, so some value of this finite interval recurs (pigeonhole). ∎
+
+## 3. Proposition 2 [Lean: `five_or_six`]
+
+**5 or 6 occurs infinitely often.** No hypothesis is needed.
+
+*Proof.*
+- If infinitely many odd primes occur ≥ 3 times, then 5 recurs (R1's `ranked_successor`).
+- Otherwise infinitely many odd primes occur exactly twice (R1's `primes_visited_twice`), and Lemma 1 gives 5, 6 or 7.
+- If 7 recurs, then 3, 4 and 7 each output every large prime, at three distinct positions. So the large primes occur
+  ≥ 3 times, which contradicts the case assumption. ∎
+
+Together with 3 and 4, this gives a third recurring value of A384336.
+
+## 4. The general emitter lemma [Lean: `emitter_general`]
+
+If v ≥ 3 recurs and every proper divisor d ≥ 3 of v occurs only finitely often, then v outputs every sufficiently
+large integer. This is Corollary E3(a) of 06_a384336_H2.md, which ANS-005 takes as granted.
+
+## 5. Results in a hypothetical world W_r [proof; 1 AI referee: correct]
+
+- **Lemma 3.** Under W_r:
+  - 3, 4 ∈ 𝓔 and 2 ≤ |𝓔| ≤ r;
+  - every recurring value is divisible by a member of 𝓔;
+  - every sufficiently large integer occurs at least |𝓔| times.
+  In particular W_1 is impossible.
+- **Lemma 4 (finite capacity).** Let Q be a set of L > B primes ≥ 5 with μ(q) ≤ r, and P = max Q. Let H be a family of
+  integers x ≥ 3 with Σ_{d | x, 3 ≤ d < x} μ(d) ≤ B and μ(x) > P. Then |H|(L − B) ≤ rL. With L = (r + 1)B + 1 this
+  gives |H| ≤ r.
+  - The proof applies the Slot Lemma at the (P + 1)-st occurrence of x. It uses the Lean form of the Slot Lemma, in
+    which the targets need only be ≥ 5.
+  - Each output of q by x is an occurrence of q, and distinct pairs (x, q) give distinct occurrences.
+- **Theorem 5 (uniform bound).** Under W_r there is one finite set F of primes (2, the exceptional primes of W_r, and
+  the prime factors of the emitters) such that, for every k, the integers x > 1 with Ω(x) ≤ k and no prime factor in
+  F have μ(x) ≤ M_k for a finite M_k.
+  - Each such x is first shown to have finite multiplicity, before the induction. The induction on k then uses
+    Lemma 4, so it is not circular.
+- **Theorem 6.** Under W_r, with h = |𝓔|, there is s ∈ [h, r] such that for every k ≥ 2 some recurring value v_k
+  satisfies 3 + (k − 1)s + h(2^{k−1} − k) ≤ v_k ≤ 3 + (2^k − 2)M_{k−1}. In particular v_k ≥ 2^k + 1.
+  - The proof uses first occurrences of P·q, where P is a fixed product of k − 1 primes with multiplicity s.
+  - Its successor is 3 + Σ_{d | P, d > 1} μ(d) + Σ_{d | P, d < P} C(dq), identity (18) of ANS-005. The finite form of
+    (18) was checked numerically on the first 30,000 terms (519 first occurrences, 0 violations).
+- **Theorem 7.** **Infinitely many values occur infinitely often** (unconditional).
+  - If some W_r holds, Theorem 6 gives arbitrarily large recurring values.
+  - If no W_r holds, then every m ≥ 3 recurs by `ranked_successor`.
+- **Consequences of W_2.**
+  - 𝓔 = {3, 4} and ℛ ⊆ 3ℕ ∪ 4ℕ.
+  - 6 ∈ ℛ, because 5 and 7 cannot recur and Proposition 2 applies.
+  - Every large prime occurs exactly twice.
+  - For a fixed prime p with μ(p) = 2, the first occurrence of pq falls between the two occurrences of q, for all but
+    finitely many such q.
+
+## 6. What remains open
+
+- **Every m ≥ 3 occurs infinitely often.** Given H1 (proved), this is equivalent to "𝓔 is infinite" and to "no W_r
+  holds" (Theorem E5).
+- Theorem 7 gives infinitely many recurring values, but they could all be multiples of finitely many emitters. The
+  set 3ℕ ∪ 4ℕ shows that the order-theoretic step from "infinitely many recurring values" to "infinitely many
+  emitters" is invalid; an argument about the dynamics would be needed.
+- A Lean proof of Theorem 7 is in progress, following the design in ANS-006 §8.

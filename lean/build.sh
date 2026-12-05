@@ -24,7 +24,7 @@ else
   : "${FC_OLEAN:?with BASE_LEAN_PATH, set FC_OLEAN to the folder of the FactorCounting .olean files}"
 fi
 FC_OLEAN="${FC_OLEAN:-$FC_LEAN/.lake/build/lib/lean}"
-MODS=${*:-"OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 AxCheck"}
+MODS=${*:-"OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 Landing/LFiveSix Landing/LEmitter AxCheck"}
 run_lean() {
   if [ -n "$BASE_LEAN_PATH" ]; then
     LEAN_PATH="$OUT:$FC_OLEAN:$BASE_LEAN_PATH" "$LEAN" "$@"
