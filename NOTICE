@@ -9,14 +9,17 @@ Third-party material:
 - lean/OMAStatements/S_oeis_a384336.lean and lean/OMAReductions/R_oeis_a384336_R1.lean are unchanged copies of
   statements/oeis-a384336.lean and reductions/oeis-a384336.R1.lean from lefttosolve2/open-math-agents (Apache
   License 2.0). The reduction R1 is by @thehalvo; the statement file credits @jarrettbranch.
+- lean/OMAStatements/S_mo_376929.lean is the copy of statements/mo-376929.lean (lefttosolve2/open-math-agents,
+  Apache License 2.0) included in factor-counting-sequence.
 - lean/single/oeis-a384336.R1.H1.lean contains, merged into one file, modules of the FactorCounting library of
   https://github.com/jacksundaynature/factor-counting-sequence (Apache License 2.0) and the definitions copied from
   the statement above.
 - The Lean modules in lean/Landing are adapted from the FactorCounting library (same license).
 - reviews/ANS-001-theoremL-delta2.md, reviews/ANS-002-E5-equivalence.md, reviews/ANS-003-blind-a384336.md,
-  reviews/ANS-005-blind-followup.md and programs/referee/: written by an independent AI model (OpenAI Codex),
+  reviews/ANS-005-blind-followup.md, reviews/ANS-007-blind-W2.md, reviews/ANS-008-blind-rate.md and programs/referee/: written by an independent AI model (OpenAI Codex),
   included with local file links and references to our internal request numbers replaced, and environment remarks
-  removed; the mathematics is unchanged. The ideas of notes/09_semiprime.md come from ANS-003 and ANS-005.
+  removed; the mathematics is unchanged. The ideas of notes/09_semiprime.md come from ANS-003,
+  ANS-005, ANS-007 and ANS-008, and those of notes/10_parent_five.md from ANS-008.
 
 Cited, not reproduced:
 - OEIS A384336 (David James Sycamore, 2025) and A124056;

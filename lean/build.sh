@@ -12,7 +12,9 @@
 # Without lake: set BASE_LEAN_PATH to a LEAN_PATH containing the Mathlib .olean files and FC_OLEAN to the folder
 # of the FactorCounting .olean files; then `lean` (from PATH, or $LEAN) is called directly.
 #
-# Module names are paths without .lean, e.g. Landing/LGen. The default builds everything in dependency order and
+# Module names are paths without .lean, e.g. Landing/LGen. The folder OMAStatements/ holds copies of two Left to Solve
+# statement files; the copy of S_mo_376929 is the one in factor-counting-sequence, rebuilt here because this folder
+# has its own OMAStatements/ directory. The default builds everything in dependency order and
 # finally runs AxCheck.lean, which prints the axioms of the main theorems.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -24,7 +26,7 @@ else
   : "${FC_OLEAN:?with BASE_LEAN_PATH, set FC_OLEAN to the folder of the FactorCounting .olean files}"
 fi
 FC_OLEAN="${FC_OLEAN:-$FC_LEAN/.lake/build/lib/lean}"
-MODS=${*:-"OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 Landing/LFiveSix Landing/LEmitter Landing/LCapacity Landing/LInfRec AxCheck"}
+MODS=${*:-"OMAStatements/S_mo_376929 OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 Landing/LFiveSix Landing/LEmitter Landing/LCapacity Landing/LInfRec Landing/PBasic Landing/PW2 Landing/PCount Landing/PFive Landing/PFiveOfficial Landing/PFour AxCheck"}
 run_lean() {
   if [ -n "$BASE_LEAN_PATH" ]; then
     LEAN_PATH="$OUT:$FC_OLEAN:$BASE_LEAN_PATH" "$LEAN" "$@"

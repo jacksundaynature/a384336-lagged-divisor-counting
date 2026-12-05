@@ -91,10 +91,38 @@ large integer. This is Corollary E3(a) of 06_a384336_H2.md, which ANS-005 takes 
   - For a fixed prime p with μ(p) = 2, the first occurrence of pq falls between the two occurrences of q, for all but
     finitely many such q.
 
+## 5b. More on the world W_2 for A384336 [proof; 1 AI referee: correct]
+
+These results are from `reviews/ANS-007-blind-W2.md` and `reviews/ANS-008-blind-rate.md` §2–§5 (Codex). Claude checked
+them in `reviews/ANS-009-claude-referee-of-ANS-007-008.md` §8–§9 and found them correct, including ANS-008 §5.
+
+Assume W_2: all but finitely many odd primes occur at most twice. Then:
+- **Classification for large primes.**
+  - μ(2p) ∈ {2, 3}, with outputs 6, 8, and optionally 9.
+  - μ(p²) ∈ {2, 4, 5}, with explicit patterns.
+  - μ(pq) ∈ {2, 3, 6}; for fixed p and almost all q, μ(pq) ∈ {2, 3}.
+  - These were also checked by an exhaustive search over the possible count patterns.
+- **6, 8 and 9 occur infinitely often**, in addition to 3 and 4. Unconditionally, therefore: 5 recurs, or 6, 8 and 9
+  all recur.
+- **The emitter 4 lags:** C_N(4) = O(√C_N(3)). Every large prime first occurs after a 3 and then after a 4. Only
+  O(√x) primes p ≤ x have μ(p²) ≠ 2.
+- **Rate:** C_N(3) ≤ √N + O(√N / log N) and C_N(4) = O(N^{1/4}). Almost every 3 then follows a "fresh composite",
+  a first occurrence with no earlier visited proper divisor > 1.
+- **Where the terms go** (ANS-008 §5): for each k, the values with Ω ≤ k have counts O_k(C_N(3) log^{k−1} C_N(3)).
+  Those outside 3ℕ ∪ 4ℕ have bounded lifetime multiplicity. So all but o(N) positions carry a multiple of 3 or 4, or
+  a value with more than k prime factors.
+- One harmless misstatement in ANS-008 §2: "a(t) ≤ t − 2 for t ≥ 3" fails at t = 5 and t = 6. The bound
+  a(t) ≤ t − 1 suffices.
+
+None of this contradicts W_2. The parent sequence A124056 behaves differently: there W_2 is impossible
+(`10_parent_five.md`).
+
 ## 6. What remains open
 
 - **Every m ≥ 3 occurs infinitely often.** Given H1 (proved), this is equivalent to "𝓔 is infinite" and to "no W_r
   holds" (Theorem E5).
+- **5 occurs infinitely often**, equivalently: W_2 is impossible. (For the parent A124056 this is proved; see
+  `10_parent_five.md`.)
 - Theorem 7 gives infinitely many recurring values, but they could all be multiples of finitely many emitters. The
   set 3ℕ ∪ 4ℕ shows that the order-theoretic step from "infinitely many recurring values" to "infinitely many
   emitters" is invalid; an argument about the dynamics would be needed.

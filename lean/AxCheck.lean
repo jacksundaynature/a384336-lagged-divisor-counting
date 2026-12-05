@@ -2,6 +2,8 @@ import Landing.LA384336
 import Landing.LDelta2
 import Landing.LEmitter
 import Landing.LInfRec
+import Landing.PFiveOfficial
+import Landing.PFour
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -22,3 +24,6 @@ import Landing.LInfRec
 #print axioms FactorCounting.Lag.emitter_general
 #print axioms FactorCounting.Lag.capacity
 #print axioms FactorCounting.Lag.infinitely_many_recurring
+#print axioms FactorCounting.Parent.five_infinite
+#print axioms FactorCounting.Parent.five_infinite_official
+#print axioms FactorCounting.Parent.four_infinite
