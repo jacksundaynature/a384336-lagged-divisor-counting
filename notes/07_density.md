@@ -101,6 +101,9 @@ Fractions are over the block n ∈ (T/2, T]. "exp" is the same fraction for rand
   - The converse is open.
 
 **2.5 The ceiling of Theorem F's method [proved].** Theorem 8.1 (08_paper) can only exclude X ≲ N^{1/6}.
+[Later note: this ceiling concerns the covering estimate (N/H)(N/D) of Theorem E. Retaining a harmonic weight
+raises the unconditional count of low-Ω positions to N^{1/4−o(1)} (ANS-018 Lemma 1, Lean for the finite inequality;
+see 11_rates.md §2).]
 *Proof.* The hypotheses force the following.
 - (E0) gives (N/H)(N/D) ≤ (N/2)^{1/2}, so HD ≳ N^{3/2}.
 - (H5) gives H ≥ D·S with S ≥ 4X.

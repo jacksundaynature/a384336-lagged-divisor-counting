@@ -54,7 +54,8 @@ Status labels:
   `Classical.choice`, `Quot.sound` (`lean/AxCheck.lean`). All names are in namespace `FactorCounting.Lag`,
   except `Lag2.freeze_F` and `Lag2.freeze_F2` (namespace `FactorCounting.Lag2`) and the A124056 results
   `Parent.five_infinite`, `Parent.five_infinite_official`, `Parent.four_infinite`, `Parent.six_infinite`,
-  `Parent.six_infinite_official`, `Parent.prime_crossing` (namespace `FactorCounting.Parent`).
+  `Parent.six_infinite_official`, `Parent.prime_crossing`, `Parent.harmonic_pairs` (namespace
+  `FactorCounting.Parent`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
   the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
   Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
@@ -86,6 +87,11 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A124056, unconditional: π(A_N(x)) ≤ #{j ≤ N : F(j) is a proper divisor of x} + D_{N+2}(3) for every x, where A_N(x) = #{j ≤ N : F(j) ∣ x} (ANS-013, Proposition 1) | `Parent.prime_crossing` (`lean/Landing/PCross.lean`) | **Lean** |
 | A124056, unconditional: D_N(x) = O_x(D_N(3) log^k D_N(3)) for each fixed x; every recurring value is divisible by an emitter; full recurrence ⟺ the recurring values have upper density 1; if 7 is finite, that density is ≤ 7/11 (ANS-013 §2, §8) | `notes/10_parent_five.md` §3d | proof; 1 AI referee (Claude, `reviews/ANS-014`): correct |
 | A124056 under "7 finite": the emitter case split, O(√U log U) completed primes, the fourth emitter grows at most like √U log⁴ U (ANS-013 §3–§7) | `notes/10_parent_five.md` §3c | proof; 1 AI referee: correct |
+| Both sequences, unconditional: the harmonic-weight pair inequality N − O(1) ≤ 2RH + (MTH/R)² (ANS-018 Lemma 1) | `Parent.harmonic_pairs` (`lean/Landing/PHarm.lean`), parent sequence, constant 3 | **Lean** (the finite inequality) |
+| Both sequences, unconditional: H = Σ h(d)/d ≥ N^{1/4−o(1)}, and at least N^{1/4−o(1)} positions carry values with Ω ≤ O(log log N); improves the old N^{1/6} (ANS-018 §2) | `notes/11_rates.md` §2 | proof; 1 AI referee (Claude, `reviews/ANS-020`): correct |
+| Inside the counter-worlds: A384336 under W_2 gives D_N(3) ≥ N^{a_*−o(1)}, a_* = 1/(4(1+ρ)) ≈ 0.0916, ζ(ρ) = 2; A124056 saturated W_4 gives N^{0.079…}; the transfer cannot exceed 1/(1+ρ) ≈ 0.366 < 1/2 (ANS-017A §5, ANS-018 §3–§4) | `notes/11_rates.md` §3–§4 | proof; 1 AI referee: correct |
+| A124056 square criterion: if the k-th visit of p precedes p² for infinitely many primes p, then k + 3 recurs (ANS-017C Proposition 5) | `notes/11_rates.md` §1 | proof; 1 AI referee: correct |
+| Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8) | `reviews/` | **not refereed** |
 | A384336 under W_2: C_N(4) ∼ √C_N(3) (ANS-010 §1–§2) | `notes/09_semiprime.md` §5b | proof; 1 AI referee: correct (ANS-010 §3–§5 not refereed) |
 | (h″) **A124056: 6 occurs infinitely often**; found by Codex (`reviews/ANS-011`) after our analysis of the obstruction (ANS-009 §11) | `Parent.six_infinite`, `Parent.six_infinite_official` (`lean/Landing/P6Final.lean`) | **Lean** |
 | A general criterion for saturated W_r (ANS-011 §9) and equivalent forms of full recurrence for A124056 | `reviews/ANS-011` §9 | proof; 1 AI referee (Claude, `reviews/ANS-012`): correct |
@@ -107,6 +113,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A384336: 5 occurs infinitely often (equivalently, W_2 is impossible) | `notes/09_semiprime.md` §6, `notes/10_parent_five.md` §3 | **open** |
 | A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
+| A lower bound D_N(3) ≥ N^{θ} with θ > 1/2 inside a counter-world (it would refute W_2 for A384336); the present transfer method cannot exceed 0.366 | `notes/11_rates.md` §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |
@@ -205,10 +212,12 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     Codex reports, with Lean status).
   - `10_parent_five.md`: A124056, 4, 5 and 6 occur infinitely often (from ANS-008 §6 and ANS-011, with the Lean
     proofs), and why the argument does not transfer to A384336.
+  - `11_rates.md`: rates: the square criterion, the unconditional N^{1/4}, powers inside the counter-worlds, and the
+    ceiling 0.366.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
-    `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final, PCross for
+    `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final, PCross, PHarm for
     A124056, `notes/10_parent_five.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
@@ -234,6 +243,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     unconditional by-products.
   - `ANS-014`: Claude as referee of ANS-013 (all of it) and ANS-010 (§1–§2 only). It also records the errors that
     ANS-010 and ANS-013 found in our reports ANS-009 and ANS-012, which are corrected there.
+  - `ANS-017A`, `ANS-017B`, `ANS-017C`, `ANS-018`: Codex on rates (partly refereed); `ANS-020`: Claude as referee
+    of ANS-018 §2–§6 and ANS-017A §2, §5.
 
 ## Building the Lean code
 
@@ -245,13 +256,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twenty-three lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twenty-four lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-05):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files. All modules built, and
-  AxCheck printed exactly the three axioms for all twenty-three theorems.
+  AxCheck printed exactly the three axioms for all twenty-four theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 

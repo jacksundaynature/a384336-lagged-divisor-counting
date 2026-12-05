@@ -6,6 +6,7 @@ import Landing.PFiveOfficial
 import Landing.PFour
 import Landing.P6Final
 import Landing.PCross
+import Landing.PHarm
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -32,3 +33,4 @@ import Landing.PCross
 #print axioms FactorCounting.Parent.six_infinite
 #print axioms FactorCounting.Parent.six_infinite_official
 #print axioms FactorCounting.Parent.prime_crossing
+#print axioms FactorCounting.Parent.harmonic_pairs
