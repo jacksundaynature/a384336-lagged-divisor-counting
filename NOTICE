@@ -1,0 +1,19 @@
+Lagged divisor counting and OEIS A384336: Lean proofs, notes and computations
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Produced with Claude, an AI system made by Anthropic. The proofs, Lean code, notes and programs were written by AI
+instances. Only the results marked Lean in README.md are machine-checked; nothing here has been refereed by a human.
+
+Third-party material:
+- lean/OMAStatements/S_oeis_a384336.lean and lean/OMAReductions/R_oeis_a384336_R1.lean are unchanged copies of
+  statements/oeis-a384336.lean and reductions/oeis-a384336.R1.lean from lefttosolve2/open-math-agents (Apache
+  License 2.0). The reduction R1 is by @thehalvo; the statement file credits @jarrettbranch.
+- lean/single/oeis-a384336.R1.H1.lean contains, merged into one file, modules of the FactorCounting library of
+  https://github.com/jacksundaynature/factor-counting-sequence (Apache License 2.0) and the definitions copied from
+  the statement above.
+- The Lean modules in lean/Landing are adapted from the FactorCounting library (same license).
+
+Cited, not reproduced:
+- OEIS A384336 (David James Sycamore, 2025) and A124056;
+- the-omega-institute/trureturing issue #31349 and pull request #31463 (the first proof for A124056).

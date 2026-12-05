@@ -1,0 +1,43 @@
+#!/bin/sh
+# Build the Lean modules of this folder against the FactorCounting library of
+# https://github.com/jacksundaynature/factor-counting-sequence (folder lean/), one Lean process at a time.
+#
+# Usage:
+#   FC_LEAN=/path/to/factor-counting-sequence/lean ./build.sh [Module ...]
+# Before running:
+#   cd "$FC_LEAN" && lake exe cache get && lake build     # Lean v4.33.1 and the Mathlib revision pinned there
+# The modules are compiled with `lake env lean`, run inside $FC_LEAN, with LEAN_PATH extended by
+#   $FC_OLEAN  (default $FC_LEAN/.lake/build/lib/lean, the FactorCounting .olean files) and
+#   $OUT       (default ./.build, the .olean files of this folder).
+# Without lake: set BASE_LEAN_PATH to a LEAN_PATH containing the Mathlib .olean files and FC_OLEAN to the folder
+# of the FactorCounting .olean files; then `lean` (from PATH, or $LEAN) is called directly.
+#
+# Module names are paths without .lean, e.g. Landing/LGen. The default builds everything in dependency order and
+# finally runs AxCheck.lean, which prints the axioms of the main theorems.
+set -e
+HERE=$(cd "$(dirname "$0")" && pwd)
+OUT="${OUT:-$HERE/.build}"
+LEAN="${LEAN:-lean}"
+if [ -z "$BASE_LEAN_PATH" ]; then
+  : "${FC_LEAN:?set FC_LEAN to the lean/ folder of factor-counting-sequence (see the header of this script)}"
+else
+  : "${FC_OLEAN:?with BASE_LEAN_PATH, set FC_OLEAN to the folder of the FactorCounting .olean files}"
+fi
+FC_OLEAN="${FC_OLEAN:-$FC_LEAN/.lake/build/lib/lean}"
+MODS=${*:-"OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 AxCheck"}
+run_lean() {
+  if [ -n "$BASE_LEAN_PATH" ]; then
+    LEAN_PATH="$OUT:$FC_OLEAN:$BASE_LEAN_PATH" "$LEAN" "$@"
+  else
+    (cd "$FC_LEAN" && lake env sh -c 'o=$1; f=$2; l=$3; shift 3; LEAN_PATH="$o:$f:$LEAN_PATH" "$l" "$@"' sh "$OUT" "$FC_OLEAN" "$LEAN" "$@")
+  fi
+}
+for m in $MODS; do
+  echo "== $m"
+  if [ "$m" = "AxCheck" ]; then
+    run_lean "$HERE/AxCheck.lean"
+  else
+    mkdir -p "$OUT/$(dirname "$m")"
+    run_lean --root="$HERE" -o "$OUT/$m.olean" "$HERE/$m.lean"
+  fi
+done
