@@ -80,7 +80,8 @@ large integer. This is Corollary E3(a) of 06_a384336_H2.md, which ANS-005 takes 
   - The proof uses first occurrences of P·q, where P is a fixed product of k − 1 primes with multiplicity s.
   - Its successor is 3 + Σ_{d | P, d > 1} μ(d) + Σ_{d | P, d < P} C(dq), identity (18) of ANS-005. The finite form of
     (18) was checked numerically on the first 30,000 terms (519 first occurrences, 0 violations).
-- **Theorem 7.** **Infinitely many values occur infinitely often** (unconditional).
+- **Theorem 7.** **Infinitely many values occur infinitely often** (unconditional). [Lean:
+  `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; see §7.]
   - If some W_r holds, Theorem 6 gives arbitrarily large recurring values.
   - If no W_r holds, then every m ≥ 3 recurs by `ranked_successor`.
 - **Consequences of W_2.**
@@ -97,4 +98,22 @@ large integer. This is Corollary E3(a) of 06_a384336_H2.md, which ANS-005 takes 
 - Theorem 7 gives infinitely many recurring values, but they could all be multiples of finitely many emitters. The
   set 3ℕ ∪ 4ℕ shows that the order-theoretic step from "infinitely many recurring values" to "infinitely many
   emitters" is invalid; an argument about the dynamics would be needed.
-- A Lean proof of Theorem 7 is in progress, following the design in ANS-006 §8.
+
+## 7. The Lean proof of Theorem 7 [Lean]
+
+The Lean proof (`LCapacity.lean`, `LInfRec.lean`) follows ANS-005 with one simplification: it uses only products
+p^m·q for one fixed prime p, instead of products of k − 1 distinct primes. So only the divisors p^i and p^i·q occur.
+- Suppose only values ≤ R₀ recur.
+- Then only finitely many odd primes occur more than R₀ times; otherwise R₀ + 3 would recur by `ranked_successor`.
+  Let R₁ be beyond them.
+- `capacity` is Lemma 4.
+- `family_bound`: fix a prime p > R₁. For every j, the integers p^j·q (q prime, q > R₁, q ≠ p) have a multiplicity
+  bound independent of q.
+  - The proof is by induction on j. It is Theorem 5 restricted to this family.
+  - Each p^j·q exceeds R₀, so it has finite multiplicity; this is the pointwise step, which here is immediate.
+- `recurring_ge`: at the first occurrence of p^m·q the successor is ≥ m, since p, …, p^m have occurred before. It is
+  also ≤ 3 + Σ_{i≤m} μ(p^i) + Σ_{i<m} (bound for p^i·q), a bound independent of q.
+  - By pigeonhole some value ≥ m recurs.
+  - With m = R₀ + 1 this is a contradiction.
+- The simplification does not need the emitters, the exponential lower bound, or Lemma 3. It gives only the linear
+  lower bound v ≥ m, which is enough for Theorem 7.

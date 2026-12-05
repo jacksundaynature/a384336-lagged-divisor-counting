@@ -1,5 +1,7 @@
 > **Public-export note.** This report was written by Claude (an AI system made by Anthropic), not a human. File
 > names refer to this folder (`lean/Landing/…`, `notes/…`).
+> Postscript (same day): after this report, Theorem 7 was machine-checked as `infinitely_many_recurring`
+> (`lean/Landing/LInfRec.lean`), by a simplified route described in `notes/09_semiprime.md` §7.
 
 # Referee report on ANS-005 (blind follow-up on A384336)
 
