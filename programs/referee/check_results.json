@@ -1,0 +1,215 @@
+{
+  "indexing": "one-based; visits through N, with a(N+1) generated for their successors",
+  "N": 200000,
+  "literal_crosscheck_terms": 3000,
+  "first_20_terms": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    5,
+    3,
+    3,
+    4,
+    6,
+    7,
+    3,
+    5,
+    4,
+    7,
+    4,
+    8,
+    9,
+    6
+  ],
+  "maximum_value": 17872,
+  "distinct_values": 8954,
+  "checks": {
+    "definitional_successor": 199999,
+    "E1_E2_consecutive_pairs": 191045,
+    "late_successor_identity": 199995,
+    "prime_successor": 33853,
+    "E3_finite_skip_identity_values": 8952,
+    "prime_or_four_no_skips_values": 1101,
+    "square_successor": 3203,
+    "four_successor": 905,
+    "lemma_6_5_finite_inequalities": 152
+  },
+  "unrestricted_E2_failures": [
+    [
+      1,
+      1,
+      3,
+      -2,
+      0
+    ]
+  ],
+  "unrestricted_output_collisions": [
+    [
+      1,
+      1,
+      4,
+      2
+    ]
+  ],
+  "E3_examples": [
+    {
+      "value": 3,
+      "visits": 1100,
+      "skips": 0,
+      "first_visit": 8,
+      "last_visit": 199346,
+      "first_output": 3,
+      "last_output": 1102
+    },
+    {
+      "value": 4,
+      "visits": 905,
+      "skips": 0,
+      "first_visit": 6,
+      "last_visit": 199988,
+      "first_output": 5,
+      "last_output": 909
+    },
+    {
+      "value": 5,
+      "visits": 804,
+      "skips": 0,
+      "first_visit": 7,
+      "last_visit": 199952,
+      "first_output": 3,
+      "last_output": 806
+    },
+    {
+      "value": 6,
+      "visits": 778,
+      "skips": 1098,
+      "first_visit": 11,
+      "last_visit": 199406,
+      "first_output": 7,
+      "last_output": 1882
+    },
+    {
+      "value": 7,
+      "visits": 753,
+      "skips": 0,
+      "first_visit": 12,
+      "last_visit": 199915,
+      "first_output": 3,
+      "last_output": 755
+    },
+    {
+      "value": 8,
+      "visits": 717,
+      "skips": 899,
+      "first_visit": 18,
+      "last_visit": 199424,
+      "first_output": 9,
+      "last_output": 1624
+    },
+    {
+      "value": 9,
+      "visits": 696,
+      "skips": 1097,
+      "first_visit": 19,
+      "last_visit": 199936,
+      "first_output": 6,
+      "last_output": 1798
+    },
+    {
+      "value": 12,
+      "visits": 611,
+      "skips": 2764,
+      "first_visit": 34,
+      "last_visit": 199058,
+      "first_output": 17,
+      "last_output": 3391
+    },
+    {
+      "value": 24,
+      "visits": 466,
+      "skips": 4070,
+      "first_visit": 124,
+      "last_visit": 199550,
+      "first_output": 44,
+      "last_output": 4579
+    },
+    {
+      "value": 36,
+      "visits": 402,
+      "skips": 4569,
+      "first_visit": 91,
+      "last_visit": 199518,
+      "first_output": 44,
+      "last_output": 5014
+    }
+  ],
+  "total_visits_to_3": 1100,
+  "slot_checks": [
+    {
+      "N": 100,
+      "B_range": [
+        0,
+        12
+      ],
+      "qualifying_cases": 6
+    },
+    {
+      "N": 1000,
+      "B_range": [
+        0,
+        12
+      ],
+      "qualifying_cases": 57
+    },
+    {
+      "N": 10000,
+      "B_range": [
+        0,
+        12
+      ],
+      "qualifying_cases": 389
+    },
+    {
+      "N": 200000,
+      "B_range": [
+        0,
+        12
+      ],
+      "qualifying_cases": 4154
+    }
+  ],
+  "lemma_6_5_examples": [
+    {
+      "N": 100,
+      "V": 3,
+      "lhs": 9,
+      "P": 9,
+      "rhs": 14
+    },
+    {
+      "N": 1000,
+      "V": 3,
+      "lhs": 33,
+      "P": 33,
+      "rhs": 38
+    },
+    {
+      "N": 10000,
+      "V": 3,
+      "lhs": 147,
+      "P": 147,
+      "rhs": 152
+    },
+    {
+      "N": 200000,
+      "V": 3,
+      "lhs": 1100,
+      "P": 1100,
+      "rhs": 1105
+    }
+  ],
+  "status": "All corrected finite identities passed; no infinite-recurrence claim is tested."
+}

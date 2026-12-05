@@ -38,8 +38,10 @@ Status:
 - (a) with δ = 1 and seed (1, 2): **[Lean]** for every divisor map g (only g(m) | m is assumed):
   `FactorCounting.Lag.theoremL1` (part (i)) and `theoremL2` (part (ii)). The Lean proof follows §2; the exact
   differences from the table below are recorded in 05_lean_delta1.md. With other seeds, (a) is a paper proof only.
-- (b) (δ = 2) is [proved here by adaptation]: a paper proof, not refereed.
-- Theorem L′ is [proved by the same adaptation, conditional on its hypothesis]: a sketch, not refereed.
+- (b) (δ = 2) and Theorem L′ (under its uniform hypothesis): paper proofs. An independent referee (an AI model;
+  reviews/ANS-001-theoremL-delta2.md) found that, **as first written, neither was a proof**: M3 contained a false identity, the
+  2.7(b) row a false coverage claim, and seed and boundary corrections were missing. §3 and §4 below are the repaired
+  versions, following the referee's repairs. No independent reader has checked the repaired text.
 
 ## 2. Proof of (a) for δ = 1
 
@@ -77,27 +79,62 @@ least recurring class (08b Lemma 1.2), without the class-1 renewal of row 1.1(e)
 
 ## 3. Proof of (b): δ = 2, g = id
 
+[Corrected 2026-12-05 after an independent referee report, reviews/ANS-001-theoremL-delta2.md §4–§5. The first
+version of this section was not a proof: it relied on the old Lemma M3, whose identity is false; its 2.7(b) row
+claimed a coverage property that is false (counterexample: seed (1, 2, 1), v = 8, T = 2, N = 71); it ignored the
+seed in 1.1(c) and 2.1; and it described E wrongly. The table and the completion below are the repaired versions,
+following the referee's repairs. We checked each repair line by line; nobody independent has read this repaired
+text.]
+
 Now a(n+1) = K_{n−2}(a(n)) = K_n(a(n)) − 1 − [a(n−1) | a(n)]. This is not a constant shift. Use Lemmas M1–M3 of
-02_model.md [proved there].
+02_model.md, with M3 in its corrected form (F), (F2).
 
 | 08b lemma | replacement |
 |---|---|
-| 1.1(c) | M2: a pair repeats only at consecutive times, hence at most twice (M1). The pair count of Theorem E loses a factor 2. The numerical condition 2·(·)² + 2 ≤ N becomes 4·(·)² + 2 ≤ N; the main paper's parameters leave N^{1−o(1)} of slack, so this still holds for large N. |
-| 1.1(d), 2.3 | M3: the outputs of a run of visits to v cover [y_1, y_k] except for ≤ 2 integers. An interval of length ≥ 3P contains three integers ≡ 1 (mod P), at most 2 of them skipped, so some output ≡ 1 (mod P), contradicting 2.2. So a run has length ≤ 3P + 2. Use J = 3P + 2 in 2.4. |
-| 2.1 | The first visit to a minimal class c at time t > T_1 + 2 outputs K_{t−2}(c) = co_{t−2}(1) + co_{t−2}(c) = A + 0. A constant, so the argument is unchanged. |
-| 1.2 (renewal) | M3 for the divisor-minimal recurring value: its outputs are unbounded and miss at most 2 integers. Gives (ii). |
-| 2.7(b) | Each y ∈ J_v is K_s(v) for exactly one s with a(s) \| v (unit steps). The outputs at visits of v are K_{t−2}(v). By M3 the map from v-visits to their outputs covers the K-values reached at v-visits, except for at most 2 defects and 2 boundary values (the last two times before N). So #{y ∈ J_v : y low} ≤ P(v) + x(v) + 4. |
-| 2.8 | The recursion becomes h(v) ≤ κP(v) + (E + 8) + 2x(v); E is a power of log N, so the constant is absorbed. |
+| 1.1(c), pair count | M2: a pair repeats only at consecutive times, only in the form (v, v), and at most twice (M1). The pair count of Theorem E loses a factor 2. With Q = ⌊(N+1)/(H+1)⌋(⌊(N+1)/D⌋ + 1), discarding the indices n < r gives N/2 − 1 − r < 2Q², so the numerical condition becomes **4Q² + 2r + 2 ≤ N** (E2). With the main paper's parameters Q² = O(N^{0.92}), so (E2) holds for large N. |
+| 1.1(d), 2.3, run bound | Take an original-style run of visits to v in [u, w] (u ≥ r, u > T_1, no proper divisor of v in (u, w]). Discard the visits at u and u + 1 (at most two). The remaining visits form a complete block with (t_1 − 2, t_k − 2] ⊆ (u, w], so (F2) applies: its outputs miss at most 2 integers of [y_1, y_k]. An interval of ≥ 3P integers contains three integers ≡ 1 (mod P), and outputs after T_1 avoid them (2.2), so the output interval has ≤ 3P − 1 integers. By M2 the remaining visits exceed the distinct outputs by at most one. So k ≤ 3P + 2: **J = 3P + 2** in 2.4. |
+| 2.1, minimal classes | Use only first visits at t > max(r, T_1 + 2); the others form a finite set. Such a first visit to a minimal value c outputs K_{t−2}(c) = co_{t−2}(1) + co_{t−2}(c) = A + 0. A constant, so the argument is unchanged. |
+| 1.2, renewal | Take a divisor-minimal recurring value c. After its proper divisors stop and after its finitely many gap-1 repeats (M1), every gap between later visits is ≥ 2, so (F2) has e_i = 0 and the outputs increase by exactly 1. Gives (ii). |
+| 2.7(b), window inequality | **Replacement proof (W2).** For T ≥ r, let Y be the set of distinct outputs of the h visits to v in (T, N]. By M2, \|Y\| ≥ h − 1. Every output lies in [K_{T−1}(v), K_N(v)], and K_T(v) − K_{T−1}(v) ≤ 1, so at most two elements of Y lie outside J_v = (K_T(v), K_N(v)]. Since \|J_v\| = h + P(v), \|J_v \ Y\| ≤ P(v) + 3. The distinct low elements of Y number at most x(v). So #{y ∈ J_v : y low} ≤ P(v) + x(v) + 3. No freezing is used. |
+| 2.8, window recursion | If \|J_v\| < E then h(v) < E; otherwise (DL) and (W2) give (1 − η)(h(v) + P(v)) ≤ P(v) + x(v) + 4, so h(v) ≤ κP(v) + 2x(v) + 8. Together: h(v) ≤ κP(v) + (E + 8) + 2x(v). Here **E = 2^{⌊L/100⌋}** with L = ⌊log₂ N⌋ (08_paper), comparable to N^{1/100}; the first version wrongly called E a power of log N. The parameter check below accommodates E + 8. |
 
-Everything else is as in §2. ∎
+**Completion** (reviews/ANS-001 §5; we re-derived each step). Assume NoRec. Let A be the number of occurrences of 1
+and T_1 its last time. By 2.1 there are finitely many minimal values > 1; let P be the product of their primes.
+Then no term after T_1 is ≡ 1 (mod P) (2.2, unchanged). Put R = max(r, T_1) + 2, J = 3P + 2, C_0 = R + 2 + A.
+- The visits of v > 1 after R split into at most 1 + A + Π_N(v) runs, so co_N(v) ≤ R + 1 + J(1 + A + Π_N(v)) ≤
+  J(C_0 + Π_N(v)). Induction on v gives co_N(v) ≤ C_0(2Jτ(v))^{Ω(v)} (M).
+- Since a(n+1) = K_{n−2}(a(n)) ≤ K_n(a(n)): Ω(a(n)) < k ⇒ a(n+1) ≤ V_k := A + 2^k C_0 (2J 2^k)^k (S1), and
+  #{n : a(n) ≤ V} ≤ A + V C_0 (2JV)^{⌊log₂ V⌋} (S2).
+- With the main paper's parameters (T, V, H, D, τ_m, E, b, η, K as in 08_paper) and the recursion of 2.8, the
+  weighted sum gives S ≤ 2((E + 8)H_s + 2(X + 1)) (WS2). If X < b = 2^{⌊L/10⌋}, then S = O(N^{0.1}); the terms ≤ V
+  number O(N^{0.95}) and every class d < D has co_N(d) = O(N^{0.8}) < H, so both alternatives of Theorem E fail,
+  while τ_m H ≤ V and (E2) hold. Contradiction, so X ≥ b.
+- The ≥ b low-Ω times have successors ≤ V_K at distinct times (S1), but by (S2) only exp(O(K⁴)) = N^{o(1)} terms are
+  ever ≤ V_K. Contradiction. So some value recurs, and the renewal row gives (ii). ∎
 
-The 2.7(b) row is the only step that is not a mechanical substitution. **A referee should check it first.**
+## 4. Proof of L′
 
-## 4. Proof of L′ (sketch at the same level)
+[Corrected 2026-12-05 after an independent referee report, reviews/ANS-001-theoremL-delta2.md §6. The first version
+was a three-line sketch; the referee found that it needs delayed blocks, a window correction and the uniform form of
+the hypothesis. The repaired argument follows. Nobody independent has read this repaired text.]
 
-Under the hypothesis, a run of visits to v has at most (δ − 1)·B skips in M3. The run bound holds with
-J = ((δ − 1)B + 1)·P + (δ − 1)B. A pair repeats at most (δ − 1)B + 1 times. Then §3 goes through with these
-constants. ∎
+Put C = (δ − 1)B. Start after a cutoff R ≥ max(r, T_1) + δ.
+- **Delayed blocks.** Split the visits of v into blocks t_1 < … < t_k so that no proper divisor of v occurs in
+  (t_1 − δ, t_k − δ]. With b_i = #{s : t_i − δ < s < t_i, a(s) = v}, identity (F) gives
+  y_i = y_1 + (i − 1) + b_1 − b_i. The hypothesis gives Σ b_i ≤ C. So at most C integers are skipped and at most C
+  outputs repeat. An output interval of ≥ (C + 1)P integers would contain C + 1 integers ≡ 1 (mod P), more than can
+  be skipped. Hence k ≤ (C + 1)P + C − 1, and **J = (C + 1)P + C** is valid. Distinct blocks are separated by
+  proper-divisor visits in disjoint delayed windows, so there are at most 1 + A + Π_N(v) blocks.
+- **Pair multiplicity.** By M2 the copies of a repeated pair lie within distance < δ of each other, so m copies give
+  m − 1 close pairs of visits: m ≤ C + 1. Theorem E needs 2(C + 1)Q² + 2r + 2 ≤ N, true for large N.
+- **Window.** The distinct outputs Y of the h(v) visits in (T, N] satisfy \|Y\| ≥ h(v) − C, and at most δ of them lie
+  outside J_v (since K_T(v) − K_{T+1−δ}(v) ≤ δ − 1). So #{y ∈ J_v : y low} ≤ P(v) + x(v) + C + δ, and the recursion
+  becomes h(v) ≤ κP(v) + E + 2(C + δ) + 2x(v).
+- **Renewal.** For a divisor-minimal recurring value, only finitely many close pairs of visits occur; after them and
+  after its proper divisors, the outputs increase by exactly 1.
+
+The rest is §3 with these constants. ∎ This uses the **uniform** bound B. It does not prove the value-dependent form
+B(v) ≤ v^{O(1)} mentioned in 02_model.md §4.
 
 ## 5. Does the theorem decide anything else in the catalogue?
 

@@ -15,7 +15,9 @@ general theorem about lagged self-reading counters (Theorem L below).
 
 **Provenance.** Produced with Claude (an AI system made by Anthropic). The proofs, Lean code, notes and programs
 were written by AI instances; the owner of this repository decided to publish them. No human referee has checked
-any of it. Results marked **Lean** are machine-checked. Results marked **proof** are paper proofs only.
+any of it. Results marked **Lean** are machine-checked. Results marked **proof** are paper proofs only. Some paper
+proofs were read by an independent AI referee (a different model, OpenAI Codex); its two reports are in `reviews/`,
+and the errors it found are listed under "Corrections" below.
 
 ## Prior work
 
@@ -39,9 +41,12 @@ any of it. Results marked **Lean** are machine-checked. Results marked **proof**
 
 Status labels:
 - **Lean**: proved in Lean 4 in `lean/`, no `sorry`, and `#print axioms` reports only `propext`,
-  `Classical.choice`, `Quot.sound` (`lean/AxCheck.lean`). All names are in namespace `FactorCounting.Lag`.
+  `Classical.choice`, `Quot.sound` (`lean/AxCheck.lean`). All names are in namespace `FactorCounting.Lag`,
+  except `Lag2.freeze_F` and `Lag2.freeze_F2` (namespace `FactorCounting.Lag2`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
-  the author (an AI instance) has read it.
+  the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
+  Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
+  and we only checked them line by line ourselves.
 - **numerical**: computed by a program in `programs/`, with the range stated.
 - **conjecture / open**: not proved.
 
@@ -58,12 +63,13 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | (d′) Theorem L(a)(ii), same setting: every sufficiently large integer occurs in c; some recurring class (in the proof, the least one) outputs every large integer | `theoremL2`, `emitter_outputs`, `lean/Landing/LCofinite.lean` | **Lean** |
 | (e) Slot Lemma (06 §6.2), for the actual sequence, with the hypothesis on the targets weakened from p > B + 5 to p ≥ 5 | `slot_lemma` | **Lean** |
 | Theorem L(a) for lag 1 with other seeds | `notes/03_theorem.md` §2 | proof (0 readers; the seed (1, 2) case is Lean) |
-| Theorem L(b): lag δ = 2, g = id, any seed: some value recurs and every large integer occurs | `notes/03_theorem.md` §3 | proof, **not refereed** (0 readers); step 2.7(b) is the one to check first |
-| Theorem L′ (δ ≥ 3, conditional on a bound on close repeats) | `notes/03_theorem.md` §4 | proof sketch (0 readers) |
-| Lemmas M1–M3 for the family D_δ (gap-1 repeats, pair injectivity up to the lag, lagged freeze) | `notes/02_model.md` §3 | proof (0 readers); brute-force checked (`notes/04_selfcheck.md`) |
-| Lemmas E1–E4 and Proposition E6 on emitters of A384336 | `notes/06_a384336_H2.md` §1 | proof (0 readers); E1, E2, E3(a) brute-force checked to N = 2e5 |
-| Theorem E5: given H1, H2 ⟺ every m ≥ 3 occurs infinitely often ⟺ infinitely many emitters ⟺ infinitely many odd primes occur infinitely often | `notes/06_a384336_H2.md` §1 | proof (0 readers) |
-| Corollary 6.2′, Theorem 6.3, Lemma 6.5, Theorem 6.6 (given H1: if some m ≥ 3 occurs only finitely often, then for every k there is a finite set S_k such that the terms with Ω ≤ k and no divisor in S_k have density zero) | `notes/06_a384336_H2.md` §6 | proof (0 readers); but the density hypothesis that 6.6 needs to reach H2 fails numerically, so 6.6 cannot be used (`notes/07_density.md` §3) |
+| Theorem L(b): lag δ = 2, g = id, any seed: some value recurs and every large integer occurs | `notes/03_theorem.md` §3 | proof; 1 AI referee (`reviews/ANS-001-theoremL-delta2.md`): **the first version was not a proof** (false identity in M3, false coverage claim in 2.7(b), missing seed corrections); repaired following the referee; 0 independent readers of the repaired text |
+| Theorem L′ (δ ≥ 3, conditional on a uniform bound B on close repeats) | `notes/03_theorem.md` §4 | proof; 1 AI referee: **the first sketch was incomplete**; repaired following the referee (delayed blocks, window correction); 0 independent readers of the repaired text. The value-dependent form B(v) ≤ v^{O(1)} is not proved |
+| Lemmas M1, M2 for the family D_δ (gap-1 repeats, pair injectivity up to the lag) | `notes/02_model.md` §3 | proof; 1 AI referee: M1 correct, M2 correct (its proof had a gap for δ = 0, fixed) |
+| Lemma M3, the lagged freeze, in the corrected form: identities (F) and (F2) | `notes/02_model.md` §3; `Lag2.freeze_F`, `Lag2.freeze_F2` in `lean/Landing/LDelta2.lean` | **Lean** for (F), (F2). **The first version of M3 was wrong** (1 AI referee, `reviews/ANS-001-theoremL-delta2.md` §3); the consequence "at most 2 missed integers" is a proof (repaired, 0 independent readers) |
+| Lemmas E1–E4 and Proposition E6 on emitters of A384336 | `notes/06_a384336_H2.md` §1 | proof; 1 AI referee (`reviews/ANS-002-E5-equivalence.md`): correct after index corrections (E1, E2 need i ≥ 1); E1, E2, E3(a) brute-force checked to N = 2e5 |
+| Theorem E5: given H1, H2 ⟺ every m ≥ 3 occurs infinitely often ⟺ infinitely many emitters ⟺ infinitely many odd primes occur infinitely often | `notes/06_a384336_H2.md` §1 | proof; 1 AI referee: **correct** |
+| Corollary 6.2′, Theorem 6.3, Lemma 6.5, Theorem 6.6 (given H1: if some m ≥ 3 occurs only finitely often, then for every k there is a finite set S_k such that the terms with Ω ≤ k and no divisor in S_k have density zero) | `notes/06_a384336_H2.md` §6 | proof; 1 AI referee: correct, after repairs to auxiliary claims (Corollary 6.4 at the initial indices, a remark after 6.3, the semiprime example); but the density hypothesis that 6.6 needs to reach H2 fails numerically, so 6.6 cannot be used (`notes/07_density.md` §3) |
 | Low-Ω terms occur at the density of integers of the same size: for Ω ≤ 1, 2, 3 the share of terms agrees with that of random integers of the same sizes to within 0.25% relative (N = 1e8 and 1e9; 0.17% at 1e9); the mean number of visits per integer does not depend on Ω (per dyadic bin 2^4–2^23 within 3%, bins 2^12–2^21 within 0.2%). Both A124056 and A384336, N = 1e9 terms | `notes/07_density.md` §1 | numerical |
 | Exact identities for both sequences: the pass identity, primes output initial segments [3, occ + 2], the rank bound | `notes/07_density.md` §2.1–2.3 | proof (0 readers); 2.1, 2.2 brute-force checked to N = 3e5 |
 | Harmonic form of Theorem F, and: if one prime p has occ_N(p) ≥ N/(log N)^C, then #{n ≤ N : Ω(a(n)) < K_N} ≫ N/(log N)^C | `notes/07_density.md` §2.4 | proof (0 readers) |
@@ -102,8 +108,37 @@ n ≥ 1, `c g (n+1) = #{ j ≤ n − 1 : g (c g j) ∣ g (c g n) }`. A divisor m
 Suppose that up to time N, terms that are proper divisors ≥ 3 of x occur at most B times. Then among any B + 1
 integers in [5, A(t+1)], at least one is the successor of an occurrence of x at a time ≤ t.
 
+For the lag-δ family (`lean/Landing/LDelta2.lean`), `a : ℕ → ℕ` is any sequence with
+`a (n+1) = K a (n-δ) (a n)` for n ≥ r, where `K a m x = #{ j ≤ m : a j ∣ x }`:
+
+    freeze_F  : for visits t₁ ≤ t of v (r ≤ t₁, δ ≤ t₁) with no proper divisor of v at indices in (t₁-δ, t-δ]:
+        a (t+1) = a (t₁+1) + #{ s ∈ (t₁-δ, t-δ] : a s = v }
+    freeze_F2 : the same for δ = 2 (2 ≤ t₁):
+        a (t+1) + [a (t-1) = v] = a (t₁+1) + #{ s ∈ [t₁, t) : a s = v } + [a (t₁-1) = v]
+
 Theorem L is proved in Lean only for the seed (1, 2), which is the A384336 seed. The paper version in
 `notes/03_theorem.md` allows any seed.
+
+## Corrections
+
+All on 2026-12-05, after the two independent referee reports in `reviews/` (an AI model, OpenAI Codex, not a
+human). Each corrected passage in `notes/` is marked "corrected after an independent referee report".
+- **Lemma M3 was wrong as first stated** (02_model.md). It omitted visits in (t_1 − δ, t_1) and did not require the
+  visits to be listed completely; counterexamples δ = 2, seed (1, 1, 1) and δ = 0, seed (1), v = 3. Replaced by the
+  identities (F) and (F2), now checked in Lean.
+- **Theorem L(b) (δ = 2) was not a proof as first written** (03_theorem.md §3). Besides M3: the justification of the
+  window inequality 2.7(b) claimed a coverage property that is false (seed (1, 2, 1), v = 8, T = 2, N = 71); the
+  seed was not handled in the pair count (now 4Q² + 2r + 2 ≤ N) or in the minimal-class step; E was described as a
+  power of log N, but E = 2^{⌊L/100⌋}. The section now gives the referee's replacement proof (W2) of the window
+  inequality and the completed argument.
+- **Theorem L′ was an incomplete sketch** (03_theorem.md §4); it now has the delayed blocks and the window correction.
+- Lemma M2: the proof did not cover δ = 0 (the statement was right).
+- 06_a384336_H2.md: E1 and E2 need the index i ≥ 1 (E2 fails at i = 0); the skip count of 6 and 9 equals the visits
+  of 3 between their first and last visits, not all visits of 3; "5 ∈ R" in the §6.1 table was unsupported; the proof
+  of 6.2′ is reworded so that it covers infinite multiplicity; the "in particular" after Theorem 6.3 did not follow;
+  Corollary 6.4 needs a(n) ≥ 3; the semiprime example needs m(p), m(q) ≤ r. Theorem E5 and the other results of §1
+  and §6 were found correct.
+- 06 and 07: the failure of the density hypothesis (Dens) is a numerical finding, not a proof; the wording now says so.
 
 ## Layout
 
@@ -118,7 +153,7 @@ Theorem L is proved in Lean only for the seed (1, 2), which is the A384336 seed.
     ceiling of the Theorem E/F method, and the correction to 06 §6.6.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
-    LCofinite, LA384336).
+    LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statement and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
   - `single/oeis-a384336.R1.H1.lean`: the one-file proof of H1. It is the import closure, including the needed
@@ -127,6 +162,8 @@ Theorem L is proved in Lean only for the seed (1, 2), which is the A384336 seed.
   - `build.sh`: the build script.
 - `programs/`: the C and Python programs behind the numerical claims. Each file begins with its usage. No binaries
   are included. Compile the C files with `cc -O2`.
+  - `programs/referee/`: the referee's own programs and their recorded outputs (unchanged apart from a usage header).
+- `reviews/`: the two independent referee reports (an AI model, not a human), with local file links replaced.
 
 ## Building the Lean code
 
@@ -138,13 +175,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose ten lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twelve lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-05):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files. All modules built, and
-  AxCheck printed exactly the three axioms for all ten theorems.
+  AxCheck printed exactly the three axioms for all twelve theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 

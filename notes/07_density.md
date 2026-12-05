@@ -141,8 +141,9 @@ Fractions are over the block n ∈ (T/2, T]. "exp" is the same fraction for rand
 
 ## 3. Consequence for A384336 (correction to 06 §6.6) [proved + numerical]
 
-Theorem 6.6 of 06 is correct, but by the data its hypothesis (Dens) is false: the measured rate tends to 0 like
-d_k. So the route is closed [numerical for the falsity; proved for the comparison below].
+Theorem 6.6 of 06 is correct, but by the data its hypothesis (Dens) fails: the measured rate tends to 0 like
+d_k. So the route is closed [numerical for the failure of (Dens), which finite data cannot prove; proved for the
+comparison below].
 - §1 shows that G_S^k(N) (Ω ≤ k, S-free) ≈ c_S·N·d_k(N) ≍ N (log log N)^{k−1}/log N. This is o(N), and below
   N (log N)^{−1+ε}.
 - Worse, even this true size lies below the W_r upper bound of 06 Lemma 6.5, (V−2)·#{poor values}

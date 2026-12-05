@@ -185,7 +185,7 @@ fail.
 | EKG | – | – | yes | – | proved | yes |
 | Kurzweil rotations | – | – | – | yes | proved | yes |
 | A384336.R1.H1 | yes (lag 1 = shift) | yes | – | – | **proved here [Lean]** | yes |
-| D_2 (02_model.md) | yes up to a bounded defect | yes | – | – | proved here (paper, not refereed) | yes |
+| D_2 (02_model.md) | yes up to a bounded defect | yes | – | – | proved here (paper; repaired after an independent referee report, reviews/ANS-001-theoremL-delta2.md) | yes |
 | A124056 MO (2) | yes | yes | – | – | open | **no: (U)+(G) give coverage, not a rate. The question is quantitative.** |
 | A384336 full (each m infinitely often) | yes | yes | – | – | open | **no: infinite multiplicity of every value needs more than (U)+(G)** |
 | a\|2b, bits, gcd>1 worlds | a\|2b: no (non-transitive); bits: yes; gcd: no | bits: no (weight) | – | – | open | yes |

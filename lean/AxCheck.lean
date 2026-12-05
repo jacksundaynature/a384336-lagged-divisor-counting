@@ -1,4 +1,5 @@
 import Landing.LA384336
+import Landing.LDelta2
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -12,3 +13,5 @@ import Landing.LA384336
 #print axioms FactorCounting.Lag.a384336_twice
 #print axioms FactorCounting.Lag.a384336_three_four_infinite
 #print axioms FactorCounting.Lag.slot_lemma
+#print axioms FactorCounting.Lag2.freeze_F
+#print axioms FactorCounting.Lag2.freeze_F2

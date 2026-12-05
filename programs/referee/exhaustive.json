@@ -1,0 +1,40 @@
+{
+  "stats": {
+    "sequences_delta_0": 5,
+    "M1_M2_sequence_checks": 1705,
+    "freeze_blocks_delta_0": 907,
+    "sequences_delta_1": 20,
+    "freeze_blocks_delta_1": 3667,
+    "sequences_delta_2": 80,
+    "freeze_blocks_delta_2": 15943,
+    "sequences_delta_3": 320,
+    "sequences_delta_4": 1280
+  },
+  "witnesses": {
+    "literal_M3": {
+      "delta": 2,
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "v": 1,
+      "times": [
+        2,
+        3
+      ],
+      "outputs": [
+        1,
+        2
+      ],
+      "predicted_last": 1,
+      "prefix": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    }
+  }
+}

@@ -46,8 +46,9 @@ Seed (1, 2):
 - Nothing in the proof of (i) uses that the second seed term is 2, except Theorem E with V ≥ 2. A seed (1, b)
   would need V ≥ b.
 
-No mathematical error was found in 03_theorem.md §2 for part (i). The 2.7(b) row, flagged in 03 as the only
-non-mechanical step, goes through exactly as written.
+No mathematical error was found in 03_theorem.md §2 for part (i). The δ = 1 row 2.7(b) goes through exactly as
+written. (The row flagged in 03 as the only non-mechanical step is the δ = 2 row of 03 §3. An independent referee
+later found that row's justification false; see reviews/ANS-001-theoremL-delta2.md.)
 
 ## Bridge to the Left to Solve statement
 
