@@ -136,7 +136,47 @@ Within one late tick, each of 6, 9 and every 3q (q a large prime) is visited at 
 (Baker–Harman–Pintz: a prime in [x − x^{0.525}, x] for large x, and large primes are closed). This cannot be summed
 over all q; no bound on the average tick length below u follows.
 
-## 9. What is open
+## 9. The cubic clock bound (ANS-033A §2)
+
+> Due to the same AI model (`reviews/ANS-033A-rate.md`); refereed by Claude (`reviews/ANS-034-claude-referee-of-ANS-033A-sec2.md`, `reviews/ANS-036-claude-referee-of-the-W2-inputs.md`).
+
+**Theorem** [proof; 1 AI referee: correct]. If 5 occurs finitely often, then
+**U_N ≤ (N/2)^{1/3}(1 + o(1))** and M_N ≥ U_N³(1 − O(1/log U_N)).
+
+- Almost every occurrence of 3 (all but π(U + 2) + O(M^{1/4})) is preceded by a **fresh** value x with exactly three
+  prime factors, all larger than u + 2 (u the count of 3 at that time): the predecessor x of 3 is visited for the first
+  time with no visited proper divisor; prime predecessors number π(U + 2) + O(1); fresh x with two prime factors receive
+  an extra arrival, so they are not closed, and there are only O(M^{1/4}) of them (§6); Ω(x) ≥ 4 is impossible late.
+- So x > (u + 2)³, and the occupancy bound 2a(t+1) ≤ t + τ(a(t))² (Lean) at the last such event gives N ≥ 2U³(1 − o(1)).
+
+| Input | Status |
+|---|---|
+| Recurrence facts; 3 and 4 emit consecutively | Lean |
+| Large primes closed and never output by other sources; small primes ≥ 5 finite | Lean (`Adjoin.primes_le_two`, `no_third_delivery`, `no_new_emitter`) |
+| Crossing estimate and transfer H ≤ U^{ρ+o(1)} (ANS-019A §4) — its only W_2 inputs are the Lean facts above | proof, 1 AI referee (ANS-024, ANS-036) |
+| H ≥ N^{1/2−o(1)}, occupancy bound | Lean (`Harm2.harm2_a384336`, `Occupancy.occupancy_a384336`) |
+| Ω ≤ 3 for late fresh predecessors of 3 (occupancy + U ≥ N^{0.289}) | proof, 1 AI referee (ANS-036 §2) |
+| 3 delivers before 4 (V = o(U)) | Lean (`Adjoin.lemma3`, `Adjoin.sep`) |
+| Visit-count tables of p², pq; μ(pq) ∈ {2, 6} | proof, 1 AI referee, tables re-enumerated by program; μ(pq) ≠ 3 in Lean (`Adjoin.mu_pq_ne3`) |
+| c√U/log U ≤ V ≤ C√U; nonclosed rough semiprimes O(Y^{1/4}) (ANS-029B (8), (9)) | proof, 1 AI referee (ANS-032, ANS-034) |
+| V ∼ √U (ANS-010) | **not needed** for this chain |
+
+**The remaining window** under "5 finite": N^{1/(2ρ)−o(1)} ≤ U_N ≤ (N/2)^{1/3}(1 + o(1)), 1/(2ρ) = 0.2892 < 1/3. In
+exponents (U = N^θ, H = N^h, M = N^μ) the known inequalities are exactly 1/(2ρ) ≤ θ ≤ 1/3, 1/2 ≤ h ≤ ρθ,
+3θ ≤ μ ≤ 1 (ANS-035B §2, refereed: correct).
+
+**Three sufficient conditions** (each would show that 5 occurs infinitely often; none is proved):
+1. a transfer H ≤ U^{σ+o(1)} with σ < 3/2 (then 1/2 ≤ h ≤ σθ ≤ σ/3 < 1/2);
+2. a harmonic lower bound H ≥ N^{ρ/3+ε} (then ρ/3 < h ≤ ρθ ≤ ρ/3);
+3. fresh rank-three terminal values being o(U) in number (they are (1 − o(1))U).
+
+Supporting facts [proof, 1 AI referee] (ANS-035A, ANS-035B): at the delivery of such a fresh x by 3 its primes are
+complete and its rank-two divisors are not (the divisor count is 9 + 4e, e the number of exceptional pairs); its local
+histories form 19 profiles (33,639 words, re-enumerated); fresh cubes and fresh triples whose history contains a 4 are
+O(M^{1/6}); every fresh squarefree triple emits a value in 4ℕ \ 3ℕ between its two deliveries, but too late to be
+charged; and the harmonic mass of values with Ω ≤ A log U/log log U is only U^{1+o(1)}.
+
+## 10. What is open
 
 - Whether the surviving histories extend to a whole trajectory with 5 finite; a bound on the extra composite
   suppliers of arrivals would be needed.
