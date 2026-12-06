@@ -55,7 +55,10 @@ Status labels:
   except `Lag2.freeze_F` and `Lag2.freeze_F2` (namespace `FactorCounting.Lag2`) and the A124056 results
   `Parent.five_infinite`, `Parent.five_infinite_official`, `Parent.four_infinite`, `Parent.six_infinite`,
   `Parent.six_infinite_official`, `Parent.prime_crossing`, `Parent.harmonic_pairs` (namespace
-  `FactorCounting.Parent`), and `Dyadic.dyadic_parent`, `Dyadic.dyadic_a384336` (namespace `FactorCounting.Dyadic`).
+  `FactorCounting.Parent`), `Dyadic.dyadic_parent`, `Dyadic.dyadic_a384336` (namespace `FactorCounting.Dyadic`), and
+  `Harm2.harm_a384336`, `Harm2.harm2_a384336`, `Harm2.harm2_a384336_log`, `Harm2.harm2_parent` (namespace
+  `FactorCounting.Harm2`), and `Occupancy.occupancy_a384336`, `Occupancy.max_a384336`, `Occupancy.window_a384336`,
+  `Occupancy.occupancy_parent`, `Occupancy.max_parent` (namespace `FactorCounting.Occupancy`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
   the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
   Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
@@ -89,12 +92,19 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A124056 under "7 finite": the emitter case split, O(√U log U) completed primes, the fourth emitter grows at most like √U log⁴ U (ANS-013 §3–§7) | `notes/10_parent_five.md` §3c | proof; 1 AI referee: correct |
 | Both sequences, unconditional: the harmonic-weight pair inequality N − O(1) ≤ 2RH + (MTH/R)² (ANS-018 Lemma 1) | `Parent.harmonic_pairs` (`lean/Landing/PHarm.lean`), parent sequence, constant 3 | **Lean** (the finite inequality) |
 | Both sequences, unconditional: **the dyadic two-step inequality N − 3 ≤ 8L²H²**, H = Σ h(d)/d, L = 1 + ⌊log₂ M⌋ (ANS-022A Theorem 1) | `Dyadic.dyadic_a384336` (exactly ANS-022A (10)) and `Dyadic.dyadic_parent` (N ≤ 8L²H²), `lean/Landing/LDyadic.lean` | **Lean** (the finite inequality) |
+| Both sequences, unconditional: **one logarithm instead of L²: N − 3 ≤ 4·H·G ≤ 4𝔥_M·H²**, G = Σ_{x≤M} F(x)/x, 𝔥_M = Σ_{j≤M} 1/j (ANS-023A Theorem 1, there with e in place of 4) | `Harm2.harm_a384336`, `Harm2.harm2_a384336` (with 𝔥_M ≤ 1 + log M: `Harm2.harm2_a384336_log`), and `Harm2.harm2_parent` (N ≤ 4𝔥_M H² for A124056), `lean/Landing/LHarm2.lean` | **Lean** (the finite inequality); the version with e: proof, 1 AI referee (Claude, `reviews/ANS-026`): correct |
+| No argument using only pair distinctness, increasing outputs, the envelope F_t − 1, source budgets and the time-dependent counter identities can prove H ≥ N^{1/2+δ}: explicit words with all these properties have H = N^{1/2+o(1)} (ANS-023A Proposition 2, §5) | `notes/11_rates.md` §4 | proof; 1 AI referee: correct after one repaired step |
+| Inside W_2: the harmonic mass outside S = 3ℕ ∪ 4ℕ is ≤ U^{β+o(1)}, β ≈ 1.3433; a maximum generated outside S is ≤ U^{ρ+β+o(1)} ≈ U^{3.0719} (ANS-023B §4, §5.4) | `notes/11_rates.md` §3 | proof; 1 AI referee: correct given earlier W_2 inputs |
+| A384336, unconditional: **2a(t+1) ≤ t + τ(a(t))²** for t ≥ 2, hence M_N ≤ (N + T²)/2 (ANS-025A Theorem 1); A124056: 2b(t+1) ≤ t + 1 + τ(b(t))² (same argument; found by the referee) | `Occupancy.occupancy_a384336`, `Occupancy.max_a384336`, `Occupancy.occupancy_parent`, `Occupancy.max_parent`, `lean/Landing/LOccupancy.lean` | **Lean** |
+| A384336, unconditional: the window identity a(v+1) − a(u+1) = 1 + #{u < s < v : a(s) a proper divisor ≥ 3 of y} for consecutive visits u < v of y (ANS-025B Theorem 6) | `Occupancy.window_a384336` | **Lean** |
+| Inside W_2: U_N ≤ √(N/2) + O(√N/log N) (leading constant 1/√2 instead of 1); U³ ≪ MH²; the scalar constraints still allow U = N^{0.4} (ANS-025A) | `notes/11_rates.md` §3 | proof; 1 AI referee (Claude, `reviews/ANS-028`): correct given earlier W_2 inputs |
+| Inside W_2: the multiples of 3 with no visited proper divisor ≥ 3 other than 3 carry harmonic mass ≤ U^{1+o(1)} (ANS-025B (27)–(29)) | `notes/11_rates.md` §3 | proof; 1 AI referee: correct given earlier W_2 inputs |
 | Both sequences, unconditional: **H ≥ N^{1/2−o(1)}** (from the line above and M ≤ N); earlier H ≥ N^{1/4−o(1)} (ANS-018) and N^{2/5−o(1)} (ANS-021A); also (N − 3)² ≤ 8MH³ and M ≤ TH² (ANS-021A §2–§3) | `notes/11_rates.md` §2 | proof; 1 AI referee (Claude, `reviews/ANS-020`, `ANS-024`): correct; numerically H ≈ 4.7√N at N = 10⁵ |
 | Both sequences, unconditional: at least N^{1/4−o(1)} positions carry values with Ω ≤ O(log log N); the weighted form H ≤ (4/3)W + 16/3 (ANS-018 §2, ANS-019A Lemma 1) | `notes/11_rates.md` §2–§3 | proof; 1 AI referee: correct |
 | Inside the counter-world W_2 of A384336: D_N(3) ≥ N^{1/(2ρ)−o(1)}, 1/(2ρ) ≈ 0.2892, ζ(ρ) = 2 (history 1/18 → 0.0916 → 0.1446 → 0.2314 → 0.2892); H_N ≤ D_N(3)^{ρ+o(1)}; (1 − o(1))D_N(3)² ≤ M_N ≤ D_N(3)^{2ρ+o(1)} (ANS-017A, ANS-018, ANS-019A §2–§4, ANS-021A, ANS-022A §4) | `notes/11_rates.md` §3 | proof; 1 AI referee: correct |
 | A124056 saturated W_4: D_N(3) ≥ N^{0.079…} (unweighted transfer, ANS-018); the weighted transfer was not redone for it | `notes/11_rates.md` §3 | proof; 1 AI referee: correct |
 | A124056 square criterion: if the k-th visit of p precedes p² for infinitely many primes p, then k + 3 recurs (ANS-017C Proposition 5) | `notes/11_rates.md` §1 | proof; 1 AI referee: correct |
-| Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8), ANS-019A (§5–§9), ANS-019B, ANS-021A (§1, §4–§8), ANS-021B, ANS-022A (§3, §4.3, §5–§9), ANS-022B; including the description of the two remaining escape regimes under W_2 | `reviews/`, `notes/11_rates.md` §5 | **not refereed** |
+| Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8), ANS-019A (§5–§9), ANS-019B, ANS-021A (§1, §4–§8), ANS-021B, ANS-022A (§3, §4.3, §5–§9), ANS-022B, ANS-023A (§7–§9), ANS-023B (§7–§10), ANS-025A (§7–§9), ANS-025B (§8–§11); including the description of the two remaining escape regimes under W_2 | `reviews/`, `notes/11_rates.md` §5 | **not refereed** |
 | A384336 under W_2: C_N(4) ∼ √C_N(3) (ANS-010 §1–§2) | `notes/09_semiprime.md` §5b | proof; 1 AI referee: correct (ANS-010 §3–§5 not refereed) |
 | (h″) **A124056: 6 occurs infinitely often**; found by Codex (`reviews/ANS-011`) after our analysis of the obstruction (ANS-009 §11) | `Parent.six_infinite`, `Parent.six_infinite_official` (`lean/Landing/P6Final.lean`) | **Lean** |
 | A general criterion for saturated W_r (ANS-011 §9) and equivalent forms of full recurrence for A124056 | `reviews/ANS-011` §9 | proof; 1 AI referee (Claude, `reviews/ANS-012`): correct |
@@ -221,7 +231,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
     `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final, PCross, PHarm for
-    A124056, `notes/10_parent_five.md`; LDyadic for the dyadic two-step inequality in both sequences).
+    A124056, `notes/10_parent_five.md`; LDyadic for the dyadic two-step inequality in both sequences; LHarm2 for its
+    single-logarithm form; LOccupancy for the occupancy bound and the window identity).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
@@ -251,6 +262,10 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-019A`, `ANS-019B`, `ANS-021A`, `ANS-021B`, `ANS-022A`, `ANS-022B`: Codex on the harmonic weight, the maximum
     value and the escape regimes (partly refereed); `ANS-024`: Claude as referee of ANS-022A (§1, §2, §4.1, §4.2,
     §4.4), ANS-021A (§2–§3) and ANS-019A (§2–§4).
+  - `ANS-023A`, `ANS-023B`: Codex on the single-logarithm bound, the 1/2 barrier, and the transfer outside S;
+    `ANS-026`: Claude as referee of ANS-023A §2–§6 and ANS-023B §1–§6.
+  - `ANS-025A`, `ANS-025B`: Codex on the upper bound for U under W_2, exact counter windows, and the isolated
+    3-branch; `ANS-028`: Claude as referee of ANS-025A §2–§6 and ANS-025B §1–§7.
 
 ## Building the Lean code
 
@@ -262,13 +277,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose twenty-six lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose thirty-five lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-06):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
-  Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files. All modules built, and
-  AxCheck printed exactly the three axioms for all twenty-six theorems.
+  Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files, with a fresh output
+  folder. All modules built, and AxCheck printed exactly the three axioms for all thirty-five theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 

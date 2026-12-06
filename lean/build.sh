@@ -26,7 +26,7 @@ else
   : "${FC_OLEAN:?with BASE_LEAN_PATH, set FC_OLEAN to the folder of the FactorCounting .olean files}"
 fi
 FC_OLEAN="${FC_OLEAN:-$FC_LEAN/.lake/build/lib/lean}"
-MODS=${*:-"OMAStatements/S_mo_376929 OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 Landing/LFiveSix Landing/LEmitter Landing/LCapacity Landing/LInfRec Landing/PBasic Landing/PW2 Landing/PCount Landing/PFive Landing/PFiveOfficial Landing/PFour Landing/P6W3 Landing/P6Count Landing/P6Final Landing/PCross Landing/PHarm Landing/LDyadic AxCheck"}
+MODS=${*:-"OMAStatements/S_mo_376929 OMAStatements/S_oeis_a384336 OMAReductions/R_oeis_a384336_R1 Landing/LGen Landing/LCounter Landing/LClassA Landing/LClassE Landing/LClassA2 Landing/LClassF Landing/LClassFCore Landing/LClassFinal Landing/LCofinite Landing/LA384336 Landing/LDelta2 Landing/LFiveSix Landing/LEmitter Landing/LCapacity Landing/LInfRec Landing/PBasic Landing/PW2 Landing/PCount Landing/PFive Landing/PFiveOfficial Landing/PFour Landing/P6W3 Landing/P6Count Landing/P6Final Landing/PCross Landing/PHarm Landing/LDyadic Landing/LHarm2 Landing/LOccupancy AxCheck"}
 run_lean() {
   if [ -n "$BASE_LEAN_PATH" ]; then
     LEAN_PATH="$OUT:$FC_OLEAN:$BASE_LEAN_PATH" "$LEAN" "$@"

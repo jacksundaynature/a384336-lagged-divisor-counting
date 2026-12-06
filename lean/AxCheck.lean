@@ -8,6 +8,8 @@ import Landing.P6Final
 import Landing.PCross
 import Landing.PHarm
 import Landing.LDyadic
+import Landing.LHarm2
+import Landing.LOccupancy
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -37,3 +39,12 @@ import Landing.LDyadic
 #print axioms FactorCounting.Parent.harmonic_pairs
 #print axioms FactorCounting.Dyadic.dyadic_parent
 #print axioms FactorCounting.Dyadic.dyadic_a384336
+#print axioms FactorCounting.Harm2.harm_a384336
+#print axioms FactorCounting.Harm2.harm2_a384336
+#print axioms FactorCounting.Harm2.harm2_a384336_log
+#print axioms FactorCounting.Harm2.harm2_parent
+#print axioms FactorCounting.Occupancy.occupancy_a384336
+#print axioms FactorCounting.Occupancy.max_a384336
+#print axioms FactorCounting.Occupancy.window_a384336
+#print axioms FactorCounting.Occupancy.occupancy_parent
+#print axioms FactorCounting.Occupancy.max_parent
