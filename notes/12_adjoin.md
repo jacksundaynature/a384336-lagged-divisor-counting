@@ -156,12 +156,13 @@ over all q; no bound on the average tick length below u follows.
 | Crossing estimate and transfer H ≤ U^{ρ+o(1)} (ANS-019A §4) — its only W_2 inputs are the Lean facts above | proof, 1 AI referee (ANS-024, ANS-036) |
 | Improved transfer H ≤ U^{(ρ+γ)/2+o(1)} (ANS-039) | proof, 1 AI referee (ANS-040) |
 | H ≥ N^{1/2−o(1)}, occupancy bound | Lean (`Harm2.harm2_a384336`, `Occupancy.occupancy_a384336`) |
-| Ω ≤ 3 for late fresh predecessors of 3 (occupancy + U ≥ N^{0.289}) | proof, 1 AI referee (ANS-036 §2) |
+| The cubic bound in finite form, 2(U − E + 2)³ ≤ N + T² (no Ω ≤ 3 needed); E ≤ π(U + V + 4) + O(1) + (the count above) | Lean (`Adjoin.cubic_bound`, unconditional; `Adjoin.Ecount_bound`) |
+| E = o(U), i.e. U ≥ N^{c} with some c > 1/4 (from the transfer) | proof, 1 AI referee; **not in Lean** — the only remaining paper step of the cubic bound |
 | 3 delivers before 4 (V = o(U)) | Lean (`Adjoin.lemma3`, `Adjoin.sep`) |
 | Visit counts of pq: μ(pq) ∈ {2, 6}; A(pq) < B(q); pq closed iff B(p) < A(pq) | Lean (`Adjoin.pq_two_or_six`, `Adjoin.A_pq_before_B`, `Adjoin.pq_closed_iff`) |
-| Visit counts of p²: μ(p²) ∈ {2, 4, 5} | proof, 1 AI referee, table re-enumerated by program |
+| Visit counts of p²: μ(p²) ∈ {2, 4, 5}; a non-closed p² or pq outputs 4 at its second visit, before its smallest prime appears | Lean (`Adjoin.sq_two_four_five`, `Adjoin.sq_second_visit`, `Adjoin.pq_second_visit`) |
 | V ≤ C√U (ANS-029B (8), the half used) | Lean (`Adjoin.V_le_sqrt_U`) |
-| Nonclosed rough semiprimes and squares O(Y^{1/4}) (ANS-029B (9)) | proof, 1 AI referee (ANS-032, ANS-034) |
+| Nonclosed rough semiprimes and squares O(Y^{1/4}) (ANS-029B (9), finite form) | Lean (`Adjoin.nonclosed_count`, `Adjoin.nonclosed_count_sqrt`) |
 | V ∼ √U (ANS-010) | **not needed** for this chain |
 
 **A better lower bound** (ANS-039, refereed in `reviews/ANS-040-claude-referee-of-ANS-039.md`: correct) [proof; 1 AI

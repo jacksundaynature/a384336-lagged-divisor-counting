@@ -12,6 +12,9 @@ import Landing.LHarm2
 import Landing.LOccupancy
 import Landing.LAdjoin
 import Landing.LAdjoin2
+import Landing.LSquare
+import Landing.LCubic
+import Landing.LFive
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -62,3 +65,18 @@ import Landing.LAdjoin2
 #print axioms FactorCounting.Adjoin.A_pq_before_B
 #print axioms FactorCounting.Adjoin.pq_closed_iff
 #print axioms FactorCounting.Adjoin.V_le_sqrt_U
+#print axioms FactorCounting.Adjoin.sq_two_four_five
+#print axioms FactorCounting.Adjoin.sq_second_visit
+#print axioms FactorCounting.Adjoin.pq_second_visit
+#print axioms FactorCounting.Adjoin.nonclosed_count
+#print axioms FactorCounting.Adjoin.nonclosed_count_sqrt
+#print axioms FactorCounting.Adjoin.cubic_bound
+#print axioms FactorCounting.Adjoin.Ecount_bound
+#print axioms FactorCounting.Return.avg
+#print axioms FactorCounting.Return.return_ineq
+#print axioms FactorCounting.Return.max_counter
+#print axioms FactorCounting.Return.max_le_TJ
+#print axioms FactorCounting.Return.max_bound
+#print axioms FactorCounting.Adjoin.cubic_bound_max
+#print axioms FactorCounting.Adjoin.Ecount_bound_max
+#print axioms FactorCounting.Adjoin.five_of_max_bound
