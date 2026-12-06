@@ -170,14 +170,11 @@ referee]. Extract the events whose output is a low-rank value not divisible by 3
 V·N^{o(1)} ≤ U^{1/2+o(1)} (using V ≤ C√U, Lean `Adjoin.V_le_sqrt_U`), and they fill 2/3 of all levels. This gives
 H ≤ U^{(ρ+γ)/2+o(1)} with ζ(γ) = 3, γ = 1.4178, hence N ≤ U^{ρ+γ+o(1)}.
 
-**The remaining window** under "5 finite": N^{1/(ρ+γ)−o(1)} ≤ U_N ≤ (N/2)^{1/3}(1 + o(1)), 1/(ρ+γ) = 0.3178 < 1/3
-(before ANS-039 the lower end was 1/(2ρ) = 0.2892). In exponents (U = N^θ, H = N^h, M = N^μ), the inequalities of
-ANS-035B §2 (refereed) read 3θ ≤ μ ≤ ν ≤ 2h ≤ 2ρθ, and ANS-039 replaces ρθ by (ρ+γ)θ/2.
-
-**Three sufficient conditions** (each would show that 5 occurs infinitely often; none is proved):
-1. a transfer H ≤ U^{σ+o(1)} with σ < 3/2 (then 1/2 ≤ h ≤ σθ ≤ σ/3 < 1/2); ANS-039 gives σ = 1.5732;
-2. a harmonic lower bound H ≥ N^{(ρ+γ)/6+ε} (then (ρ+γ)/6 < h ≤ (ρ+γ)θ/2 ≤ (ρ+γ)/6);
-3. fresh rank-three terminal values being o(U) in number (they are (1 − o(1))U).
+**Update: no window remains.** The window N^{0.3178} ≤ U_N ≤ (N/2)^{1/3} that stood here is closed. The
+maximal-counter return lemma of ANS-043A gives max a(j) ≤ U^{1+s+o(1)} (s ∈ (ρ, 2)) under "5 finite". Together with
+the cubic count of this section, this is a contradiction: **5 occurs infinitely often**. The full proof is in
+`notes/13_five_infinite.md`, and the Lean theorem is `five_infinite` (`lean/Landing/LFinal.lean`). The sufficient
+conditions listed here earlier are no longer needed.
 
 Supporting facts [proof, 1 AI referee] (ANS-035A, ANS-035B): at the delivery of such a fresh x by 3 its primes are
 complete and its rank-two divisors are not (the divisor count is 9 + 4e, e the number of exceptional pairs); its local

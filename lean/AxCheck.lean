@@ -15,6 +15,7 @@ import Landing.LAdjoin2
 import Landing.LSquare
 import Landing.LCubic
 import Landing.LFive
+import Landing.LFinal
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -80,3 +81,11 @@ import Landing.LFive
 #print axioms FactorCounting.Adjoin.cubic_bound_max
 #print axioms FactorCounting.Adjoin.Ecount_bound_max
 #print axioms FactorCounting.Adjoin.five_of_max_bound
+#print axioms FactorCounting.Cross.event_count
+#print axioms FactorCounting.Cross.F_le_Lam
+#print axioms FactorCounting.Cross.AN_le_uncond
+#print axioms FactorCounting.Cross.crossing
+#print axioms FactorCounting.Final.transfer
+#print axioms FactorCounting.Final.HG_le
+#print axioms FactorCounting.Final.hM_of_h5
+#print axioms FactorCounting.five_infinite

@@ -128,8 +128,9 @@ None of this contradicts W_2. The parent sequence A124056 behaves differently: t
 
 - **Every m ≥ 3 occurs infinitely often.** Given H1 (proved), this is equivalent to "𝓔 is infinite" and to "no W_r
   holds" (Theorem E5).
-- **5 occurs infinitely often**, equivalently: W_2 is impossible. (For the parent A124056 this is proved; see
-  `10_parent_five.md`.)
+- ~~**5 occurs infinitely often**, equivalently: W_2 is impossible.~~ **Solved (2026-12-06):** W_2 is impossible,
+  and 5 occurs infinitely often (`13_five_infinite.md`; Lean `five_infinite`). For the parent A124056 this was
+  proved earlier; see `10_parent_five.md`.
 - Theorem 7 gives infinitely many recurring values, but they could all be multiples of finitely many emitters. The
   set 3ℕ ∪ 4ℕ shows that the order-theoretic step from "infinitely many recurring values" to "infinitely many
   emitters" is invalid; an argument about the dynamics would be needed.

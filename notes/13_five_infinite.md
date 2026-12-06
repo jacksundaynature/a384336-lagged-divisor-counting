@@ -6,12 +6,14 @@ infinitely often.
 Status (2026-12-06 JST): a complete paper proof, in one document. Each step is marked **[Lean: name]** (proved in
 the Lean development `lean/Landing/`, 0-based: `A i = a(i+1)`, `C n v = #{j ≤ n : A j = v}`) or **[paper]** (proved
 here in full). Its new ingredient is the return lemma of ANS-043A, refereed in ANS-042 and audited independently in
-ANS-045. Proof, refereeing and formalization are by AI systems; no human has checked them.
+ANS-044 and ANS-045 (three independent checks, all by AI systems; no error found). Proof, refereeing and formalization are by AI systems; no human has checked them.
 
-**Lean status.** §6.1–6.3 (the return lemma) and §8 (the ending) are in Lean. The ending is the theorem
-`five_of_max_bound`: under W_2, the single hypothesis "for all large N, 64·a(j) ≤ U_N³ for every j ≤ N" gives a
-contradiction. What remains unformalized is exactly the analytic input §§3–5, 6.4, 7 that proves this hypothesis;
-the plan is in §9. **So the theorem "5 occurs infinitely often" is not yet a Lean theorem.**
+**Lean status (2026-12-06, 14:08 JST): complete.** The theorem is `FactorCounting.five_infinite :
+{i : ℕ | A i = 5}.Infinite` (`lean/Landing/LFinal.lean`), for the official sequence `OMA.S_oeis_a384336.a`. It
+depends only on the axioms propext, Classical.choice and Quot.sound. The steps marked [paper] below were proved
+in Lean in explicit finite form, with the asymptotics isolated at the end; §9 maps each step to its Lean theorem.
+The Lean route differs from the text in a few explicit choices, listed in §9 (for example s = 19/10 instead of an
+arbitrary s ∈ (ρ, 2)).
 
 The proof is by contradiction. **W_2** denotes the hypothesis "5 occurs only finitely often". Every statement marked
 "under W_2" uses it; all others are unconditional.
@@ -305,6 +307,19 @@ Together these give 4E ≤ 2.75U + O(1), a contradiction for large U.
 
 ---
 
+## Remarks from the third audit (ANS-044)
+
+ANS-044 re-derived every link and found no error. Four of its completions sharpen steps of this note.
+1. **2.2.** "Never output by a non-emitter" uses that 3 and 4 both deliver every large prime eventually
+   (1.5: U, V → ∞). This is how `no_third_delivery` is proved.
+2. **2.3.** Only the large-prime fact is needed: a source outputs each value at most once, so small primes
+   contribute ≤ π(P₀) per source. The finiteness of small primes ≥ 5 is not used.
+3. **8.5, squares.** For x = r² with r > u + 2, the j-th visit outputs 2 + j + C(r). The visit after the first
+   is not by 3 or 4, so x has at least three visits. The second output is then 4 (with C(r) = 0), 5, or 6. In the
+   last case the third visit outputs exactly 7. Both 5 and 7 are eventually forbidden (`fin7`, `cutoff`). So the
+   second visit outputs 4 before r appears. In Lean this case is `sq_second_visit`.
+4. **8.4.** Only Ω ≥ 3 is used, through x ≥ (u + 3)³. Predecessors with Ω ≥ 4 need not be excluded.
+
 ## Which earlier results the chain uses
 
 **Used:**
@@ -347,57 +362,42 @@ Together these give 4E ≤ 2.75U + O(1), a contradiction for large U.
 ---
 
 
-## 9. Lean plan
+## 9. The Lean proof: map and choices
 
-**Done (stages 1 and 2, 2026-12-06).**
-- `Landing/LReturn.lean`: §6.1–6.3 in finite form, unconditional.
-- `Landing/LCubic.lean`: `cubic_bound_max` and `Ecount_bound_max`.
-- `Landing/LFive.lean`: `five_of_max_bound`, i.e. §8 with the single hypothesis
-  `hM : ∃ N₀, ∀ N ≥ N₀, ∀ j ≤ N, 64·A j ≤ (C N 3)³`.
+**Choices.** The Lean proof follows §§3–8 with these explicit choices.
+- **Constants.** s = 19/10 and κ = 9/8 (δ = 8/17). The bound Σ_{n≥2} n^{−s} ≤ 2^{−s}(1 + 2/(s − 1)) and
+  2^{19/10} > 29/8 give κζ₁ < 1. The final exponent is 1 + s = 2.9 < 3.
+- **Majorant.** The word bound W ≤ q^Ω m of 4.3(b) is replaced by the majorant Y(1) = 1,
+  Y(n) = (17/4)Σ_{p | n} Y(n/p). Then C ≤ B·Y, and Σ_{Ω(n)=r, n ≤ X} Y(n)/n ≤ ((17/4)S_X)^r.
+- **Dirichlet bounds.** The bounds of 3.3 and 4.3(c) are proved by induction on X, with no series.
+- **Σ1/p and the divisor bound.** Σ_{p≤N} 1/p ≤ 9/2 + 4 log(log₂ N + 1) comes from dyadic primorial blocks. The
+  divisor bound is τ(n) ≤ (log₂ n + 1)^y·2^{log_{y+1} n} with y = ⌊√(log₂ N)⌋ + 1.
+- **Rank cutoffs.** They are explicit functions of N, and each of the three rank tails holds at **every** N with
+  concrete constants (`eps_Kc`, `eps_K5`, `eps_Kx`):
+  - K5 = 2⌊log_{y+1} N⌋ + 3y(ℓ₂ + 1) + 36(ℓ₂ + 1) + 50,
+  - Kc = 36(ℓ₂ + 1) + 64,
+  - Kx = 40(ℓ₂ + 1) + 80,
+  where ℓ₂ = ⌊log₂(⌊log₂ N⌋ + 1)⌋.
+- **Asymptotics.** "N^{o(1)}" is the predicate `Small` (≤ N^δ eventually, for every δ > 0).
+- **Bootstrap.** The bootstrap 7.2 is N + 1 ≤ M·H (`boot`); `harm2_a384336` is not used.
 
-All three use only the axioms propext, Classical.choice and Quot.sound.
+**Map.**
 
-**Stage 3: prove `hM` under W_2.** The final theorem is then
-`five_infinite : {i | A i = 5}.Infinite := by_contra h5 ↦ five_of_max_bound h5 (hM_of_h5 h5)`.
-
-The route is the one of §§3–7, with every step in explicit finite form and the asymptotics isolated at the end. The
-choices that keep the Lean work small are these.
-
-1. **Fixed constants.** s = 19/10 and κ = 9/8, i.e. δ = 8/17 and density margin η = 1/34. The bound
-   Σ_{n≥2} n^{−s} ≤ 2^{−s}(1 + 2/(s − 1)) < 0.87 gives κ·0.87 < 1, so the Dirichlet bound of 4.3(c) holds with
-   explicit constants. In the end 1 + s = 2.9 < 3, which leaves room for every N^{o(1)}.
-2. **No word injection.** Instead of W ≤ q^Ω m (4.3(b)), use the majorant Y(1) = 1, Y(n) = q′Σ_{p | n} Y(n/p) with
-   q′ = 2(1 + κ). Every proper divisor of n divides some n/p, so f(n) ≤ a + κΣ_{d|n,d<n} f(d) implies f ≤ a·Y by
-   induction (using Y(n) ≥ 2 for n > 1). The prime recursion gives Σ_{n≤X, Ω(n)=r} Y(n)/n ≤ (q′S_X)^r directly. The
-   transfer itself still uses the exact recursion of 4.3(c), through one generic induction.
-3. **Dirichlet bounds by induction on X**, with no series. If f(n) ≤ a + κΣ_{d|n,d<n} f(d) and
-   Σ_{2≤n≤X} n^{−s} ≤ ζ₁ with κζ₁ < 1, then Σ_{n≤X} f(n)n^{−s} ≤ a(1 + ζ₁)/(1 − κζ₁). Reindex d·f = n with f ≥ 2.
-4. **Σ_{p≤N} 1/p by dyadic blocks.** Mathlib's `primorial_le_4_pow` shows that the primes in (2^k, 2^{k+1}] number
-   ≤ 2^{k+2}/k, so S_N ≤ 4(1 + log log₂ N) + 2. No Mertens theorem is needed.
-5. **Divisor bound in ℕ.** τ(n) ≤ (log₂ n + 1)^y · 2^{⌊log_{y+1} n⌋}. Take y = ⌊√(log₂ N)⌋ and the rank cutoff
-   K = 5⌈log N/log(y + 1)⌉, so that the term 2^{log n/log(y+1)} is beaten by (3/2)^{−K} in 6.4.
-6. **Chebyshev inversion from Mathlib's `pi_ge`.** If π(y) ≤ m, then y ≤ g(m) with g(m) = O(m log m). In 3.4 this
-   gives log Λ_k = O(k²).
-
-| # | Module / item | Content | Size |
-|---|---|---|---|
-| N1 | `LNum`: divisor bound | point 5 | 120 |
-| N2 | `LNum`: Σ1/p | point 4 | 150 |
-| N3 | `LNum`: Rankin tail | #{n ≤ X : Ω(n) > K} ≤ X(2/3)^K·Π_{p≤X}(1 − 3/(2p))^{−1}, finite Euler-product inequality; Π ≤ 4·e^{3S_X} | 250 |
-| N4 | `LNum`: ζ tails | Σ_{2≤n≤X} n^{−s} ≤ 2^{−s}(1 + 2/(s − 1)), real s > 1 | 80 |
-| N5 | `LNum`: Dirichlet induction | point 3 | 120 |
-| N6 | `LNum`: prime-word majorant | point 2; also Y(n) ≤ q′^Ω·Ω! | 250 |
-| N7 | `LNum`: Chebyshev inversion | point 6 | 120 |
-| Q1 | `LCross`: event lemma | π(F_n(y) − 1) ≤ #{t ≤ n : A t = y, A(t+1) prime} + P_n(y) (1.4, 3.2) | 150 |
-| Q2 | `LCross`: prime outputs | unconditionally ≤ U_{n+2} + 3; under W_2, y ∉ {3, 4}: ≤ π(P₀) (2.3) | 100 |
-| Q3 | `LCross`: unconditional envelope | 3.3 via N5 (κ := R_N) | 100 |
-| Q4 | `LCross`: Λ_k | 3.4 | 150 |
-| Q5 | `LCross`: crossing estimate | 3.5, 4.2 with explicit B_N | 200 |
-| R1 | `LTransfer`: extraction | H ≤ 2R_w + 2h_N (5.1) | 150 |
-| R2 | `LTransfer`: return | R_w ≤ 2Q^{s−1}B_{N+2}Φ_s, with the successor bound via N6 | 150 |
-| R3 | `LTransfer`: low-rank mass | H_G ≤ B(K + 1)(q′S_N)^K (5.2) | 60 |
-| F1 | `LFinal`: asymptotics | each N-dependent factor (T, R_N, z_N, Λ_{K′}, (K+1)(q′S)^K, Q/B, …) is ≤ N^δ eventually, for every δ > 0 (Mathlib `isLittleO_log_rpow_atTop`-type lemmas) | 250 |
-| F2 | `LFinal`: assembly | 6.4; 7.1 M ≤ 16T²H_GH ≤ (U+1)^{2.9}N^{δ}; 7.2 N ≤ MH ⇒ log N ≤ 5 log(U+1); hence 64·M ≤ U³ eventually; `five_infinite` | 250 |
-
-Total ≈ 2,500 lines. The N-items depend only on Mathlib and can be written in parallel. Order: N1–N7, then Q1–Q5,
-R1–R3, then F1–F2.
+| Note | Lean (namespace `FactorCounting`) | Module |
+|---|---|---|
+| 1.4 counter, events, distinct outputs | `Return.F_lt`, `Return.out_lt`, `Cross.first_time`, `Cross.event_count` | LReturn, LCross |
+| 2.2, 2.3 prime outputs | `Cross.prime_outputs_W2` (and `prime_outputs_uncond`) | LCross |
+| 3.1 Chebyshev inversion | `Num.le_of_primeCounting_le` | LNumA |
+| 3.2, 3.3 unconditional inversion and envelope | `Cross.inv_uncond`, `Cross.AN_le_uncond` | LCross2, LCross3 |
+| 3.4 Λ_k | `Cross.F_le_Lam`, `Final.Lam_le` | LCross2, LAsym |
+| 3.5, 4.2 crossing estimate | `Cross.Gcount_le`, `Cross.crossing` | LCross3 |
+| 4.1 rank tail, Σ1/p | `Num.rankin_tail`, `Num.sum_inv_primes_le`, `Final.tail_eps` | LNumB, LTails |
+| 4.3 envelope, Dirichlet bound, successor bound | `Final.env`, `Final.dir19`, `Final.F_lowrank`; `Num.dirichlet_induction`, `Num.zeta_tail`, `Num.le_majorant` | LTransfer, LNumC, LNumD |
+| 5.1 transfer | `Final.extraction`, `Final.transfer` | LTransfer2 |
+| 5.2 low-rank mass | `Final.HG_le`; `Num.sum_Omega_le_le` | LTransfer2, LNumD |
+| 5.3 divisor bound | `Num.card_divisors_le_split`, `Final.tau_le_Tb` | LNumA, LParams |
+| 6.1–6.3 return lemma | `Return.avg`, `Return.return_ineq`, `Return.max_counter`, `Return.max_bound` | LReturn |
+| 6.4 cutoff | `Final.eps_K5` | LTails |
+| 7.1–7.3 polynomial bound | `Final.bounds_at`, `Final.boot`, `Final.abstract_end`, `Final.glue`, `Final.Tb_small`, `Final.lowrank_small`, `Final.Lam_small`, `Final.Kx_small`, `Final.RN_small`, `Final.log_small` | LFinal, LEnd, LGlue, LAsym |
+| 8.1–8.7′ the ending | `Adjoin.cubic_bound_max`, `Adjoin.Ecount_bound_max`, `Adjoin.five_of_max_bound` | LCubic, LFive |
+| Theorem | `five_infinite`, via `Final.hM_of_h5` | LFinal |
