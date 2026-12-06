@@ -10,8 +10,8 @@ term is not counted in its own successor. The OEIS entry states that 1 appears 3
 conjectures that every other number appears infinitely many times.
 
 This folder proves in Lean that **the values of A384336 are exactly the positive integers**, that **some value
-occurs infinitely often**, that **3, 4, and at least one of 5 and 6 occur infinitely often**, and that **infinitely many values
-occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
+occurs infinitely often**, that **3, 4, and at least one of 5 and 6 occur infinitely often**, that **5 or 12, and 5 or 16, occur infinitely often**, and
+that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
 in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 
@@ -58,7 +58,9 @@ Status labels:
   `FactorCounting.Parent`), `Dyadic.dyadic_parent`, `Dyadic.dyadic_a384336` (namespace `FactorCounting.Dyadic`), and
   `Harm2.harm_a384336`, `Harm2.harm2_a384336`, `Harm2.harm2_a384336_log`, `Harm2.harm2_parent` (namespace
   `FactorCounting.Harm2`), and `Occupancy.occupancy_a384336`, `Occupancy.max_a384336`, `Occupancy.window_a384336`,
-  `Occupancy.occupancy_parent`, `Occupancy.max_parent` (namespace `FactorCounting.Occupancy`).
+  `Occupancy.occupancy_parent`, `Occupancy.max_parent` (namespace `FactorCounting.Occupancy`), and
+  `Adjoin.lemma3`, `Adjoin.sep`, `Adjoin.mu2p`, `Adjoin.five_or_twelve`, `Adjoin.mu_pq`, `Adjoin.mu_pq_ne3`,
+  `Adjoin.five_or_sixteen` (namespace `FactorCounting.Adjoin`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
   the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
   Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
@@ -81,6 +83,10 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | (f) **5 or 6 occurs infinitely often** (a third recurring value after 3 and 4); found by Codex (`reviews/ANS-005`) | `five_or_six`, `lean/Landing/LFiveSix.lean` | **Lean** |
 | (f′) If infinitely many odd primes occur exactly s times, some value in [s+3, 2s+3] occurs infinitely often (first occurrences of pq); found by Codex | `lemma1`, `semiprime_successor` | **Lean** |
 | (f″) A recurring value v ≥ 3 whose proper divisors ≥ 3 all occur finitely often outputs every sufficiently large integer | `emitter_general`, `lean/Landing/LEmitter.lean` | **Lean** |
+| (f‴) **5 or 12 occurs infinitely often, and 5 or 16 occurs infinitely often**; found by Codex working blind (`reviews/ANS-027A`): adjoin a large prime q to 2p and look at the delivery of 2pq by 3, which comes at a forced divisor state | `Adjoin.five_or_twelve`, `Adjoin.five_or_sixteen`, `lean/Landing/LAdjoin.lean`; method in `notes/12_adjoin.md` | **Lean** |
+| If 5 occurs finitely often: V = o(U) for the counts of 4 and 3, so 3 delivers kq before 4 delivers q (k fixed, q large prime); 2p is visited exactly twice for large primes p; pq is never visited exactly 3 times (large p < q), and at most twice when q is large depending on p | `Adjoin.lemma3`, `Adjoin.sep`, `Adjoin.mu2p`, `Adjoin.mu_pq_ne3`, `Adjoin.mu_pq` | **Lean** |
+| If 5 occurs finitely often: pq is visited 2 or 6 times for large primes p ≠ q (the table of visit counts; the exclusion of 3 is in Lean); complete local tables for 2pq, pqr, p²q (ANS-027A Theorem 4, Corollary 6, Theorem 5) | `notes/12_adjoin.md` | proof; 1 AI referee (Claude, `reviews/ANS-030`): correct |
+| If 5 occurs finitely often: c√U/log U ≤ V ≤ C√U; all but O(Y^{1/4}) semiprimes ≤ Y with large prime factors occur exactly twice; a uniform lifetime bound μ(y) ≤ C^{Ω+1}(Ω!)² outside 3ℕ ∪ 4ℕ; ≫ X/log² X primes p ≤ X for which 3p receives an extra arrival before its delivery by 3 (via the linear-form Chen theorem, cited from a secondary source) (ANS-029B, ANS-029A, ANS-031A, ANS-031B) | `notes/12_adjoin.md` §6–§8 | proof; 1 AI referee (Claude, `reviews/ANS-032`): correct (some steps given V ∼ √U) |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
 | Lemma 3, Theorems 5 and 6 of ANS-005 in their general form (uniform bounds for all integers with Ω ≤ k avoiding a finite set of primes; exponential lower bounds for recurring values) | `notes/09_semiprime.md` §5 | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct |
 | Consequences of W_2 (if all but finitely many odd primes occur at most twice): the emitters are exactly 3 and 4, 6 recurs, every large prime occurs exactly twice | `notes/09_semiprime.md` §5 | proof; 1 AI referee: correct |
@@ -104,7 +110,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Inside the counter-world W_2 of A384336: D_N(3) ≥ N^{1/(2ρ)−o(1)}, 1/(2ρ) ≈ 0.2892, ζ(ρ) = 2 (history 1/18 → 0.0916 → 0.1446 → 0.2314 → 0.2892); H_N ≤ D_N(3)^{ρ+o(1)}; (1 − o(1))D_N(3)² ≤ M_N ≤ D_N(3)^{2ρ+o(1)} (ANS-017A, ANS-018, ANS-019A §2–§4, ANS-021A, ANS-022A §4) | `notes/11_rates.md` §3 | proof; 1 AI referee: correct |
 | A124056 saturated W_4: D_N(3) ≥ N^{0.079…} (unweighted transfer, ANS-018); the weighted transfer was not redone for it | `notes/11_rates.md` §3 | proof; 1 AI referee: correct |
 | A124056 square criterion: if the k-th visit of p precedes p² for infinitely many primes p, then k + 3 recurs (ANS-017C Proposition 5) | `notes/11_rates.md` §1 | proof; 1 AI referee: correct |
-| Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8), ANS-019A (§5–§9), ANS-019B, ANS-021A (§1, §4–§8), ANS-021B, ANS-022A (§3, §4.3, §5–§9), ANS-022B, ANS-023A (§7–§9), ANS-023B (§7–§10), ANS-025A (§7–§9), ANS-025B (§8–§11); including the description of the two remaining escape regimes under W_2 | `reviews/`, `notes/11_rates.md` §5 | **not refereed** |
+| Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8), ANS-019A (§5–§9), ANS-019B, ANS-021A (§1, §4–§8), ANS-021B, ANS-022A (§3, §4.3, §5–§9), ANS-022B, ANS-023A (§7–§9), ANS-023B (§7–§10), ANS-025A (§7–§9), ANS-025B (§8–§11), ANS-027A (numerical local models), ANS-027B (except Prop. 1, 3), the unrefereed parts of ANS-029A/B and ANS-031A/B; including the description of the two remaining escape regimes under W_2 | `reviews/`, `notes/11_rates.md` §5 | **not refereed** |
 | A384336 under W_2: C_N(4) ∼ √C_N(3) (ANS-010 §1–§2) | `notes/09_semiprime.md` §5b | proof; 1 AI referee: correct (ANS-010 §3–§5 not refereed) |
 | (h″) **A124056: 6 occurs infinitely often**; found by Codex (`reviews/ANS-011`) after our analysis of the obstruction (ANS-009 §11) | `Parent.six_infinite`, `Parent.six_infinite_official` (`lean/Landing/P6Final.lean`) | **Lean** |
 | A general criterion for saturated W_r (ANS-011 §9) and equivalent forms of full recurrence for A124056 | `reviews/ANS-011` §9 | proof; 1 AI referee (Claude, `reviews/ANS-012`): correct |
@@ -227,12 +233,15 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     proofs), and why the argument does not transfer to A384336.
   - `11_rates.md`: rates: the square criterion, the unconditional H ≥ N^{1/2−o(1)} (with its history), powers inside
     the counter-worlds (exponent history up to 0.2892), the two escape regimes, and what the methods cannot reach.
+  - `12_adjoin.md`: adjoining a large prime (ANS-027A): 5 or 12 occurs infinitely often (Lean), and the local tables
+    that survive.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
     `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final, PCross, PHarm for
     A124056, `notes/10_parent_five.md`; LDyadic for the dyadic two-step inequality in both sequences; LHarm2 for its
-    single-logarithm form; LOccupancy for the occupancy bound and the window identity).
+    single-logarithm form; LOccupancy for the occupancy bound and the window identity; LAdjoin for
+    `notes/12_adjoin.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
@@ -266,6 +275,10 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     `ANS-026`: Claude as referee of ANS-023A §2–§6 and ANS-023B §1–§6.
   - `ANS-025A`, `ANS-025B`: Codex on the upper bound for U under W_2, exact counter windows, and the isolated
     3-branch; `ANS-028`: Claude as referee of ANS-025A §2–§6 and ANS-025B §1–§7.
+  - `ANS-027A` (blind), `ANS-027B`: Codex on local delivery mechanisms and on pseudo-trajectories; `ANS-030`: Claude
+    as referee of ANS-027A (Lemmas 1–3, Theorems 4–5, Corollary 6) and a light check of ANS-027B.
+  - `ANS-029A`, `ANS-029B`, `ANS-031A`, `ANS-031B`: Codex on closed values, sparse exceptions, the Chen step and
+    ticks; `ANS-032`: Claude as referee of their main claims.
 
 ## Building the Lean code
 
@@ -277,13 +290,13 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose thirty-five lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose forty-two lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-06):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files, with a fresh output
-  folder. All modules built, and AxCheck printed exactly the three axioms for all thirty-five theorems.
+  folder. All modules built, and AxCheck printed exactly the three axioms for all forty-two theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 
