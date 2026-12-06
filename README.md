@@ -324,7 +324,7 @@ files go to `lean/.build`. The last step runs `AxCheck.lean`, whose seventy line
 How this was tested (2026-12-06):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files, with a fresh output
-  folder. All modules built, and AxCheck printed exactly the three axioms for all sixty-two theorems.
+  folder. All modules built, and AxCheck printed exactly the three axioms for all seventy theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 
