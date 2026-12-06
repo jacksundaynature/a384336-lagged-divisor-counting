@@ -16,6 +16,7 @@ import Landing.LSquare
 import Landing.LCubic
 import Landing.LFive
 import Landing.LFinal
+import Landing.LSix
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -89,3 +90,9 @@ import Landing.LFinal
 #print axioms FactorCounting.Final.HG_le
 #print axioms FactorCounting.Final.hM_of_h5
 #print axioms FactorCounting.five_infinite
+#print axioms FactorCounting.Six.clock_UZ
+#print axioms FactorCounting.Six.C8_le
+#print axioms FactorCounting.Six.pairs_le
+#print axioms FactorCounting.Six.Z_ge
+#print axioms FactorCounting.Six.six_end
+#print axioms FactorCounting.six_infinite

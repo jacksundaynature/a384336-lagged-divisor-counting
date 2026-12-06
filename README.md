@@ -10,7 +10,7 @@ term is not counted in its own successor. The OEIS entry states that 1 appears 3
 conjectures that every other number appears infinitely many times.
 
 This folder proves in Lean that **the values of A384336 are exactly the positive integers**, that **some value
-occurs infinitely often**, that **3, 4 and 5 occur infinitely often** (`five_infinite`, `notes/13_five_infinite.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
+occurs infinitely often**, that **3, 4, 5 and 6 occur infinitely often** (`five_infinite`, `six_infinite`; `notes/13_five_infinite.md`, `notes/14_six_infinite.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open. The proofs come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
 in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
@@ -23,7 +23,9 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
   Lean and refereed the rest (`reviews/ANS-006`).
 - Codex also found the maximal-counter return lemma that completes the proof that 5 occurs infinitely often
   (`reviews/ANS-043A`). Claude refereed it (`reviews/ANS-042`), wrote the self-contained proof
-  `notes/13_five_infinite.md`, and formalized the whole chain in Lean (`five_infinite`).
+  `notes/13_five_infinite.md`, and formalized the whole chain in Lean (`five_infinite`). Codex then found an
+  elementary proof that 6 occurs infinitely often (`reviews/ANS-049`); Claude refereed it (`reviews/ANS-046`) and
+  formalized it (`six_infinite`, `notes/14_six_infinite.md`).
 
 The owner of this repository decided to publish the work. Results marked **Lean** are machine-checked. Results
 marked **proof** are paper proofs only.
@@ -70,7 +72,8 @@ Status labels:
   `FactorCounting.Adjoin`), and `Return.avg`, `Return.return_ineq`, `Return.max_counter`, `Return.max_le_TJ`,
   `Return.max_bound` (namespace `FactorCounting.Return`), and `Cross.event_count`, `Cross.F_le_Lam`,
   `Cross.AN_le_uncond`, `Cross.crossing` (namespace `FactorCounting.Cross`), `Final.transfer`, `Final.HG_le`,
-  `Final.hM_of_h5` (namespace `FactorCounting.Final`), and `five_infinite` (namespace `FactorCounting`).
+  `Final.hM_of_h5` (namespace `FactorCounting.Final`), `Six.clock_UZ`, `Six.C8_le`, `Six.pairs_le`, `Six.Z_ge`,
+  `Six.six_end` (namespace `FactorCounting.Six`), and `five_infinite`, `six_infinite` (namespace `FactorCounting`).
 - **proof**: a written paper proof in `notes/`. The number of independent readers is given. "0 readers" means only
   the author (an AI instance) has read it. "1 AI referee" means the independent AI referee of `reviews/` read it.
   Where the referee repaired a proof, the repaired text has 0 independent readers: the repairs are the referee's own,
@@ -104,6 +107,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A384336, unconditional: **the maximal-counter return lemma**. If every count up to N is ≤ J = C_N(x), every divisor count of a value up to N is ≤ T, G is divisor-closed with 1 ∈ G and #{n ≤ X : n ∉ G} ≤ X/(4T) for X ≤ N, then J ≤ 2·#{j ≤ N : a(j) ≤ ⌈4T·H_G⌉} + 6 and **every a(j), j ≤ N + 1, is ≤ 16·T²·H_G·H**, with H = Σ_{j≤N} 1/a(j) and H_G its part on G (ANS-043A Lemmas 2–3, Corollary 4) | `Return.return_ineq`, `Return.max_counter`, `Return.max_le_TJ`, `Return.max_bound`, `lean/Landing/LReturn.lean`; `notes/13_five_infinite.md` §6 | **Lean** |
 | **If 5 occurs finitely often, an eventual bound 64·a(j) ≤ U_N³ (all j ≤ N, all large N) is contradictory**; U_N is the count of 3 (the ending of the proof below) | `Adjoin.five_of_max_bound`, `lean/Landing/LFive.lean` (with `Adjoin.cubic_bound_max`, `Adjoin.Ecount_bound_max`); `notes/13_five_infinite.md` §8 | **Lean** |
 | (f⁗) **A384336: 5 occurs infinitely often.** Under "5 occurs finitely often": prime inversion and the crossing estimate (κ = 9/8) bound every count by (U+1)·N^{o(1)}·(a prime-word majorant); the transfer gives H ≤ U^{1.9+o(1)} and the low-rank mass H_G ≤ U^{1+o(1)}; the return lemma then gives max a(j) ≤ U^{2.9+o(1)}, so 64·a(j) ≤ U³ eventually, and the ending above applies. The return lemma was found by Codex (`reviews/ANS-043A`) | `five_infinite` (namespace `FactorCounting`), `lean/Landing/LFinal.lean`, with LNumA–LNumD (divisor bound, Chebyshev inversion, Σ1/p, Rankin tail, ζ tail, Dirichlet induction, prime-word majorant), LCross, LCross2, LCross3 (events, inversion, crossing), LParams, LTails, LAsym, LTransfer, LTransfer2, LEnd, LGlue; the paper proof with a Lean map is `notes/13_five_infinite.md` | **Lean**; the paper proof also has 1 AI referee (Claude, `reviews/ANS-042`): correct, and 2 independent AI audits (Codex, `reviews/ANS-045`; an independent Claude instance, `reviews/ANS-044`): no error found |
+| (f⁵) **A384336: 6 occurs infinitely often.** Under "6 occurs finitely often": large primes are visited exactly three times (by 3, 4, 5); 7, 11, 13 are finite; the clock inequality π(min(U, Z)) ≤ V + 3 (unconditional; U, V, Z the counts of 3, 4, 5); first visits of pq give (#primes ≤ min(U,V,Z)) choose 2 ≤ U + V + Z + C(8); the first visit of 2q outputs 5 before q appears, so π(U + 2) ≤ Z + O(1); together these are contradictory. Elementary; found by Codex (`reviews/ANS-049`) | `six_infinite` (namespace `FactorCounting`), `lean/Landing/LSix.lean`, with LSixA–LSixD, LSixEnd; `notes/14_six_infinite.md` | **Lean**; the paper proof also has 1 AI referee (Claude, `reviews/ANS-046`): correct |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
 | Lemma 3, Theorems 5 and 6 of ANS-005 in their general form (uniform bounds for all integers with Ω ≤ k avoiding a finite set of primes; exponential lower bounds for recurring values) | `notes/09_semiprime.md` §5 | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct |
 | Consequences of W_2 (if all but finitely many odd primes occur at most twice): the emitters are exactly 3 and 4, 6 recurs, every large prime occurs exactly twice | `notes/09_semiprime.md` §5 | proof; 1 AI referee: correct |
@@ -252,6 +256,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     that survive.
   - `13_five_infinite.md`: a self-contained paper proof that 5 occurs infinitely often in A384336 (ANS-043A), every
     step marked with its Lean theorem; the whole chain is in Lean (`five_infinite`).
+  - `14_six_infinite.md`: the elementary proof that 6 occurs infinitely often in A384336 (ANS-049), with its Lean
+    theorems (`six_infinite`).
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -260,7 +266,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     single-logarithm form; LOccupancy for the occupancy bound and the window identity; LAdjoin, LAdjoin2, LSquare and LCubic for
     `notes/12_adjoin.md`; LReturn, LFive, LNumA–LNumD, LCross, LCross2, LCross3, LParams, LTails, LAsym, LTransfer,
     LTransfer2, LEnd, LGlue and LFinal for `notes/13_five_infinite.md`; LNumA–LNumD, LAsym, LEnd and LGlue use only
-    Mathlib).
+    Mathlib; LSixA–LSixD, LSixEnd and LSix for `notes/14_six_infinite.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
@@ -307,6 +313,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     maximal-counter return lemma and the contradiction with "5 occurs finitely often"; `ANS-042`: Claude as referee
     of it. `ANS-043B`: Codex on a parallel route (not refereed). `ANS-045`: Codex, an independent hostile audit of the
     whole chain (not refereed). `ANS-044`: an independent Claude instance, a third audit of the whole chain.
+  - `ANS-047`: Codex, a first attempt at 6 (unresolved; context). `ANS-049`: Codex, the elementary proof that 6
+    occurs infinitely often; `ANS-046`: Claude as referee of it.
 
 ## Building the Lean code
 
@@ -318,7 +326,7 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose seventy lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose seventy-six lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 How this was tested (2026-12-06):
