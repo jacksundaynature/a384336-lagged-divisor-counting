@@ -150,6 +150,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Pigeonhole lemma; for A384336 its anti-concentration hypothesis (AC), in fixed-bin form, implies (given H1) that every m ≥ 3 occurs infinitely often | `notes/07_density.md` §2.6 | proof (0 readers) |
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
+| **A384336: 7 occurs infinitely often** (the first open value; 3–6 are Lean theorems). Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled | `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
@@ -258,6 +259,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     step marked with its Lean theorem; the whole chain is in Lean (`five_infinite`).
   - `14_six_infinite.md`: the elementary proof that 6 occurs infinitely often in A384336 (ANS-049), with its Lean
     theorems (`six_infinite`).
+  - `15_seven_status.md`: the status of "7 occurs infinitely often": what "7 finite" forces, the proved partial
+    results with their review status, the accounting identity, and the open question.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -315,6 +318,9 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     whole chain (not refereed). `ANS-044`: an independent Claude instance, a third audit of the whole chain.
   - `ANS-047`: Codex, a first attempt at 6 (unresolved; context). `ANS-049`: Codex, the elementary proof that 6
     occurs infinitely often; `ANS-046`: Claude as referee of it.
+  - `ANS-051`, `ANS-053`, `ANS-055`, `ANS-057`, `ANS-059`, `ANS-061`, `ANS-063`, `ANS-065`: Codex on the value 7
+    (all unresolved overall); `ANS-048`: Claude as referee of ANS-055 §§1–7.3 (correct), with light checks of
+    ANS-061 Theorem 4 and ANS-063 Corollary 2. The other parts are not refereed.
 
 ## Building the Lean code
 
@@ -332,7 +338,7 @@ files go to `lean/.build`. The last step runs `AxCheck.lean`, whose seventy-six 
 How this was tested (2026-12-06):
 - `build.sh` was run end to end in its second mode, which calls `lean` directly: `BASE_LEAN_PATH` pointed at the
   Mathlib build of the pinned revision, and `FC_OLEAN` at the FactorCounting .olean files, with a fresh output
-  folder. All modules built, and AxCheck printed exactly the three axioms for all seventy theorems.
+  folder. All modules built, and AxCheck printed exactly the three axioms for all seventy-six theorems.
 - The `lake env` mode (the commands above) was not run as written.
 - The single file was compiled by itself, with the statement and reduction inlined, with zero errors.
 
