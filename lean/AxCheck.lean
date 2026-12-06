@@ -11,6 +11,7 @@ import Landing.LDyadic
 import Landing.LHarm2
 import Landing.LOccupancy
 import Landing.LAdjoin
+import Landing.LAdjoin2
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -56,3 +57,8 @@ import Landing.LAdjoin
 #print axioms FactorCounting.Adjoin.mu_pq
 #print axioms FactorCounting.Adjoin.mu_pq_ne3
 #print axioms FactorCounting.Adjoin.five_or_sixteen
+#print axioms FactorCounting.Adjoin.pq_le_six
+#print axioms FactorCounting.Adjoin.pq_two_or_six
+#print axioms FactorCounting.Adjoin.A_pq_before_B
+#print axioms FactorCounting.Adjoin.pq_closed_iff
+#print axioms FactorCounting.Adjoin.V_le_sqrt_U

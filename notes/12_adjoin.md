@@ -154,20 +154,28 @@ over all q; no bound on the average tick length below u follows.
 | Recurrence facts; 3 and 4 emit consecutively | Lean |
 | Large primes closed and never output by other sources; small primes ≥ 5 finite | Lean (`Adjoin.primes_le_two`, `no_third_delivery`, `no_new_emitter`) |
 | Crossing estimate and transfer H ≤ U^{ρ+o(1)} (ANS-019A §4) — its only W_2 inputs are the Lean facts above | proof, 1 AI referee (ANS-024, ANS-036) |
+| Improved transfer H ≤ U^{(ρ+γ)/2+o(1)} (ANS-039) | proof, 1 AI referee (ANS-040) |
 | H ≥ N^{1/2−o(1)}, occupancy bound | Lean (`Harm2.harm2_a384336`, `Occupancy.occupancy_a384336`) |
 | Ω ≤ 3 for late fresh predecessors of 3 (occupancy + U ≥ N^{0.289}) | proof, 1 AI referee (ANS-036 §2) |
 | 3 delivers before 4 (V = o(U)) | Lean (`Adjoin.lemma3`, `Adjoin.sep`) |
-| Visit-count tables of p², pq; μ(pq) ∈ {2, 6} | proof, 1 AI referee, tables re-enumerated by program; μ(pq) ≠ 3 in Lean (`Adjoin.mu_pq_ne3`) |
-| c√U/log U ≤ V ≤ C√U; nonclosed rough semiprimes O(Y^{1/4}) (ANS-029B (8), (9)) | proof, 1 AI referee (ANS-032, ANS-034) |
+| Visit counts of pq: μ(pq) ∈ {2, 6}; A(pq) < B(q); pq closed iff B(p) < A(pq) | Lean (`Adjoin.pq_two_or_six`, `Adjoin.A_pq_before_B`, `Adjoin.pq_closed_iff`) |
+| Visit counts of p²: μ(p²) ∈ {2, 4, 5} | proof, 1 AI referee, table re-enumerated by program |
+| V ≤ C√U (ANS-029B (8), the half used) | Lean (`Adjoin.V_le_sqrt_U`) |
+| Nonclosed rough semiprimes and squares O(Y^{1/4}) (ANS-029B (9)) | proof, 1 AI referee (ANS-032, ANS-034) |
 | V ∼ √U (ANS-010) | **not needed** for this chain |
 
-**The remaining window** under "5 finite": N^{1/(2ρ)−o(1)} ≤ U_N ≤ (N/2)^{1/3}(1 + o(1)), 1/(2ρ) = 0.2892 < 1/3. In
-exponents (U = N^θ, H = N^h, M = N^μ) the known inequalities are exactly 1/(2ρ) ≤ θ ≤ 1/3, 1/2 ≤ h ≤ ρθ,
-3θ ≤ μ ≤ 1 (ANS-035B §2, refereed: correct).
+**A better lower bound** (ANS-039, refereed in `reviews/ANS-040-claude-referee-of-ANS-039.md`: correct) [proof; 1 AI
+referee]. Extract the events whose output is a low-rank value not divisible by 3: such values have successors at most
+V·N^{o(1)} ≤ U^{1/2+o(1)} (using V ≤ C√U, Lean `Adjoin.V_le_sqrt_U`), and they fill 2/3 of all levels. This gives
+H ≤ U^{(ρ+γ)/2+o(1)} with ζ(γ) = 3, γ = 1.4178, hence N ≤ U^{ρ+γ+o(1)}.
+
+**The remaining window** under "5 finite": N^{1/(ρ+γ)−o(1)} ≤ U_N ≤ (N/2)^{1/3}(1 + o(1)), 1/(ρ+γ) = 0.3178 < 1/3
+(before ANS-039 the lower end was 1/(2ρ) = 0.2892). In exponents (U = N^θ, H = N^h, M = N^μ), the inequalities of
+ANS-035B §2 (refereed) read 3θ ≤ μ ≤ ν ≤ 2h ≤ 2ρθ, and ANS-039 replaces ρθ by (ρ+γ)θ/2.
 
 **Three sufficient conditions** (each would show that 5 occurs infinitely often; none is proved):
-1. a transfer H ≤ U^{σ+o(1)} with σ < 3/2 (then 1/2 ≤ h ≤ σθ ≤ σ/3 < 1/2);
-2. a harmonic lower bound H ≥ N^{ρ/3+ε} (then ρ/3 < h ≤ ρθ ≤ ρ/3);
+1. a transfer H ≤ U^{σ+o(1)} with σ < 3/2 (then 1/2 ≤ h ≤ σθ ≤ σ/3 < 1/2); ANS-039 gives σ = 1.5732;
+2. a harmonic lower bound H ≥ N^{(ρ+γ)/6+ε} (then (ρ+γ)/6 < h ≤ (ρ+γ)θ/2 ≤ (ρ+γ)/6);
 3. fresh rank-three terminal values being o(U) in number (they are (1 − o(1))U).
 
 Supporting facts [proof, 1 AI referee] (ANS-035A, ANS-035B): at the delivery of such a fresh x by 3 its primes are
