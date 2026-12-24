@@ -108,7 +108,8 @@ Suppose 6 occurs only finitely often.
 
 So **3, 4, 5 and 6 all occur infinitely often in A124056.**
 
-**Outlook for 7** (ANS-012 §9, sharpened by ANS-013).
+**Outlook for 7** (ANS-012 §9, sharpened by ANS-013). (Added on 2026-12-24: 7 and 8 are now proved on paper to occur infinitely often in A124056, by a
+different method, which is due to @Valdemar1703; see [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) in factor-counting-sequence. What follows is the earlier status.)
 - Under "7 finite", W_4 holds, and the emitters are {3, 4, 5} or {3, 4, 5, e} with e ≥ 11 not divisible by 3, 4 or
   5 (e = 14 or 49 is not excluded).
 - In every saturated case a forbidden value exists: 13 if e = 11, and 11 otherwise.
@@ -138,5 +139,6 @@ So **3, 4, 5 and 6 all occur infinitely often in A124056.**
 ## 4. Open
 
 - A384336: does 5 occur infinitely often? Equivalently, is W_2 impossible?
-- A124056: does 7 occur infinitely often? More generally, does every value m ≥ 3? (1 and 2 occur twice and once.)
+- A124056: does every value m ≥ 3 occur infinitely often? (1 and 2 occur twice and once.) (Changed on 2026-12-24: this item also asked about 7. For 7 and 8
+  there is now a paper proof with 1 AI referee, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) in factor-counting-sequence.)
 - A384336: does every value m ≥ 3 occur infinitely often?

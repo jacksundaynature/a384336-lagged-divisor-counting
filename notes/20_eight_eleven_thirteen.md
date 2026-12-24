@@ -5,6 +5,8 @@ often. That is open, and §§8–9 describe what is left of it.
 
 **Hypothesis H:** each of 8, 11 and 13 occurs only finitely often.
 
+**Added later on 2026-12-24: Corollary 3 (§5).** For the statement in the title it is enough that 8 alone occurs only finitely often.
+
 U_N, V_N, Z_N are the numbers of 3's, 4's and 5's among the first N terms, and C_N(v) is the number of v's.
 
 | | Statement | Assumes | Uses the main result of note 19 (7 is infinite)? | Status (2026-12-24) |
@@ -12,18 +14,21 @@ U_N, V_N, Z_N are the numbers of 3's, 4's and 5's among the first N terms, and C
 | **Theorem H** | No prime occurs exactly four times. | H | **no** | hand proof, 1 AI referee (`reviews/ANS-554`: proved) |
 | **Corollary 1** | All but finitely many primes occur exactly five times. | H | **yes** | hand proof, 1 AI referee (`reviews/ANS-554`: proved) |
 | **Corollary 2** | (a) C_N(7) < U_N^{1−ε} for some ε > 0 and infinitely many N. (b) The same with ε = 0.06. | H | **no** | (a) hand proof, 1 AI referee (`reviews/ANS-554`: proved); (b) hand proof, 1 AI referee (`reviews/ANS-556`: proved) |
+| **Corollary 3** | All but finitely many primes occur exactly five times. | only that 8 is finite | **yes** | hand proof, 1 AI referee ([`ANS-566`](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/reviews/ANS-566-a124056-seven-eight.md), where it is called Theorem 4: proved) |
 | **Theorem H⁺** | V_N < U_N^{1−ε} for some ε > 0 and infinitely many N. | H | **yes** | hand proof, 1 AI referee (`reviews/ANS-554`: proved) |
 | **Theorem H⁺⁺** | The same with ε = 0.06: V_N < U_N^{0.94} for infinitely many N. | H | **yes** | hand proof, 1 AI referee (`reviews/ANS-556`: proved) |
 | **Lemma V½** | V_N ≥ U_N^{1/2−o(1)}. | nothing | **no** | hand proof, 1 AI referee (`reviews/ANS-556`: proved) |
 | Proposition E5, Lemma S (§9.3; not used for the results above) | Two partial results for the case of a fifth emitter. They do not lead to a contradiction. | H and Case E5 | **yes** | hand proofs, 1 AI referee (`reviews/ANS-561`: correct) |
 | List of six sequences (§9.3; not used for the results above) | Only the **minimal** prefixes that admit five deliveries, under necessary local conditions. | H and Case E5 | **yes** | computation; reproduced by the referee (`reviews/ANS-561`) |
 
-**What the referee saw.** OpenAI Codex wrote three reports.
+**What the referee saw.** OpenAI Codex wrote three reports on this note.
 - `reviews/ANS-554`, on an earlier text in Japanese with Theorem H, Corollaries 1 and 2(a), Theorem H⁺ and Table 1: proved. It asked for one change of wording about dependencies, made in §7.
 - `reviews/ANS-556`, on a second text in Japanese with Lemma V½, Table 2, Theorem H⁺⁺ and Corollary 2(b): the main results are proved. It corrected the reason given for the limit of the method (§4, Remarks; the limit itself is unchanged) and an observation about multiples of
 an emitter, which was false as first stated. §9.2 has the corrected form; no theorem uses it.
 - `reviews/ANS-561`, on this English text, which has Proposition C in the common form with the conditions (L1)–(L3): correct, and also Proposition E5, Lemma S and the restrictions in Case E4 of §9. It found one wrong statement: the list in §9.3 was described as a list of all sequences, but it is the list of the minimal ones. This is corrected here. The corrected wording of §9.3 and the
 changes to the status texts came after this report.
+
+Corollary 3 was added after these reports. It was refereed as Theorem 4 of a [note on A124056](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) in the repository factor-counting-sequence; the report [`ANS-566`](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/reviews/ANS-566-a124056-seven-eight.md) is there (proved).
 
 The pull request named below gives the same family of models for its own proof, so the referee may not be independent of the source of the method.
 
@@ -237,6 +242,13 @@ exactly four. ∎
 *Proof.* By Corollary 1 some prime p₀ ≥ 7 occurs exactly five times. Suppose that V_N ≥ U_N^{0.94} for all large N. Lemma B′ gives Z ≥ min(U, V)^{1−o(1)} ≥ U^{0.94−o(1)}. So (F_α) holds for α = 0.9399, a contradiction to Table 2.
 Theorem H⁺ alone needs only Table 1: if it fails, then V ≥ U^{1−o(1)}, so (F_1) holds. ∎
 
+**Corollary 3 (uses note 19; added later on 2026-12-24).** Assume only that 8 is finite. Then all but finitely many primes occur exactly five times.
+
+*Proof.* By note 19, 7 is infinite. So 3, 4, 5 and 7 deliver every large prime. By (0.8′), which uses only that 8 is finite, large primes have at most five visits. So every large prime has four or five visits. If 11 or 13 is infinite, it also outputs every large integer exactly once, so every large prime has a fifth visit. If 11 and 13
+are both finite, then H holds, and by Theorem H no prime has exactly four visits. ∎
+
+So Corollary 1 holds without the assumptions on 11 and 13. In other words: 8 occurs infinitely often, or all but finitely many primes occur exactly five times. Corollary 3 does not show which of the two is true.
+
 ## 6. An unconditional lower bound for the count of 4
 
 **Lemma V½.** V_N ≥ U_N^{1/2−o(1)}. (No hypothesis.)
@@ -277,21 +289,21 @@ A product determines p and q. So |ℛ|·|𝒬| ≤ V + Z + P + 1. The left side 
 | (2), (3) | §3 | `available_products`, `single_cost`, `prime_pool`, `clock_exact` | (K3), (K4) | the first output is at most 13 instead of 11 |
 | Lemma 7′ | Lemma 7 | `fourth_between`, `prime_interval` | (K1), (K4) | σ from 6 to 10; uses 11 and 13; "a visit" instead of "the fourth visit" |
 | Proposition C | Proposition 6 | `fresh_product`, `large_class`, `fresh_cross`, `eleven_unavoidable` | – | four sizes and nine or ten intervals instead of two sizes and three intervals |
-| Corollary 1, Theorems H⁺, H⁺⁺ | main theorem | `seven_recurs` | note 17 §1 (7 as an emitter) | – |
+| Corollaries 1 and 3, Theorems H⁺, H⁺⁺ | main theorem | `seven_recurs` | note 17 §1 (7 as an emitter) | – |
 | Lemma V½ | §§0, 1 | – | (K2); pair counting as in note 16 §4(b) | pairs of primes with at most one visit |
 
 The third column names the source of the method. The lemmas `no_lag`, `fourth_fast` and `three_fast` of the pull request assume that 7 is finite, so they do not apply under H; the proofs above replace them.
 
-**Direct and indirect dependence on note 19.** Theorem H, Corollary 2 and Lemma V½ do not use Lemma 4 or §5 of note 19, directly or indirectly. Corollary 1 and Theorems H⁺ and H⁺⁺ use the main theorem of note 19, and therefore depend
+**Direct and indirect dependence on note 19.** Theorem H, Corollary 2 and Lemma V½ do not use Lemma 4 or §5 of note 19, directly or indirectly. Corollaries 1 and 3 and Theorems H⁺ and H⁺⁺ use the main theorem of note 19, and therefore depend
 indirectly on its whole proof, including Lemma 4 and §5.
 
 Not used at all: Theorems A and B and Corollary C of note 16, Theorem D of note 17, and note 18. Theorem D says that if 8 and 12 are
-finite, then infinitely many primes occur exactly five times. Its hypothesis is different (12 instead of 11 and 13), and we do not derive either statement from the other.
+finite, then infinitely many primes occur exactly five times. Its hypothesis is different (12 instead of 11 and 13). Corollary 3 has a weaker hypothesis and a stronger conclusion than Theorem D, so it implies it. But Theorem D has a Lean proof, which does not depend on note 19; Corollary 3 has only a paper proof, which does.
 
 ## 8. What is not proved
 
 "At least one of 8, 11 and 13 occurs infinitely often" is open. By the results above, if it is false, then
-- all but finitely many primes occur exactly five times (Corollary 1), and
+- all but finitely many primes occur exactly five times (Corollary 1; for this it is enough that 8 is finite, Corollary 3), and
 - V_N ≥ U_N^{1/2−o(1)} always, but V_N < U_N^{0.94} for infinitely many N.
 
 At the positions N of the second item 7 is slow too, with a slightly larger exponent: C_N(7) < U_N^{0.95} if N is large. Indeed π(min(C_N(7), U)) ≤ V + 7 by Lemma 1. So C_N(7) ≥ U is impossible for large such N, and C_N(7) ≤ V^{1+o(1)}.
@@ -404,4 +416,4 @@ In this range 8, 11 and 13 keep occurring. This proves nothing about their numbe
 4. Where the three values are used. 8: (0.8′) and Lemmas A, B, B′. 11: Lemmas B, B′ and 7′. 13: only Lemma 7′.
 5. Remarks in §4: the limit of the method is proved with the smallest sum s₁, whether or not the pair (1, 1) is used.
 6. Lemma V½ (d): an output 3 at the first visit of pq must come before the delivery of the *smaller* prime p by 3.
-7. Which statements use note 19's main result: only Corollary 1 and Theorems H⁺ and H⁺⁺ (and §§9.2 and 9.3, except the observation).
+7. Which statements use note 19's main result: only Corollaries 1 and 3 and Theorems H⁺ and H⁺⁺ (and §§9.2 and 9.3, except the observation).

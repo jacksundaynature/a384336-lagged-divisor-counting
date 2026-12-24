@@ -18,9 +18,11 @@ that **infinitely many values occur infinitely often**. The full conjecture (eve
 [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on 2026-12-13). The pull request presents it as a Lean proof, which we have not built or verified.
 We wrote out the argument on paper (`notes/19_seven_infinite_reading.md`), and one AI referee checked that paper version (`reviews/ANS-549`: proved).
 With the same method we prove on paper a conditional result: **if 8, 11 and 13 all occur only finitely often, then all but finitely many primes occur exactly five times** (`notes/20_eight_eleven_thirteen.md`; one AI referee, no Lean proof).
+If we also use the result for 7, it is enough to assume that 8 alone occurs only finitely often (Corollary 3 there).
 This does not show that 8, 11 or 13 occurs infinitely often. The other proofs here come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
-in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
+in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). In A124056, 7 and 8 also occur infinitely often, by a paper proof
+(method of @Valdemar1703; one AI referee, no Lean proof) in the repository factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md).
 
 **Provenance.** Two kinds of AI took part, and no human referee has checked any of it.
 - Claude (an AI system made by Anthropic) wrote the proofs, Lean code, notes and programs, except as below.
@@ -44,6 +46,7 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
   (`reviews/ANS-539`: proved) and the Lean statement and proof route (`reviews/ANS-544`: correct; no rebuild by the referee).
 - Claude wrote `notes/20_eight_eleven_thirteen.md`. Its method is that of @Valdemar1703's argument for 7, adapted to another hypothesis. Codex refereed it
   (`reviews/ANS-554`, `ANS-556`, `ANS-561`), corrected two side remarks and the description of one computed list, and asked for one change of wording.
+  Corollary 3 of that note was added later; Codex refereed it as Theorem 4 of the note on A124056 ([`ANS-566`](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/reviews/ANS-566-a124056-seven-eight.md), in factor-counting-sequence).
 
 The owner of this repository decided to publish the work. Results marked **Lean** are machine-checked. Results
 marked **proof** are paper proofs only.
@@ -139,6 +142,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A384336, conditional: **if 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times.** Equivalently, 8 occurs infinitely often, or 12 does, or a prime is followed by 7 infinitely often. This does not prove that 8 or 12 occurs infinitely often | `notes/17_eight_or_twelve_conditional.md` §§1–3; `Slow.eight_or_twelve_or_five_visits`, `Slow.eight_or_twelve_or_prime_seven`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved, with one clarification, made in the note (`reviews/ANS-529`), and the English text is correct (`reviews/ANS-532`) | **Lean** |
 | **A384336: 8, 12 or 16 occurs infinitely often** (at least one of the three; this does not say which, and "8 or 12" stays open) | `notes/18_eight_twelve_sixteen.md`; `Slow.eight_twelve_or_sixteen`, `lean/Landing/LFifthMain.lean` (AI referee report `reviews/ANS-544` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved (`reviews/ANS-539`) | **Lean** |
 | A384336, conditional: **if 8, 11 and 13 all occur only finitely often, then no prime occurs exactly four times, and all but finitely many primes occur exactly five times.** Under the same hypothesis the counts of 4 and of 7 up to N are each below U_N^{0.94} for infinitely many N, where U_N is the count of 3. This does not prove that 8, 11 or 13 occurs infinitely often. The method is that of @Valdemar1703's argument for 7 (note 19). "All but finitely many primes" and the bound for 4 also use the result of note 19; the other two statements do not | `notes/20_eight_eleven_thirteen.md` §§1–5 | proof (paper; no Lean); 1 AI referee (`reviews/ANS-554`, `ANS-556`: proved; `ANS-561` on the English text: correct) |
+| A384336, conditional: **if 8 occurs only finitely often, then all but finitely many primes occur exactly five times.** This needs neither 11 and 13 (line above) nor 12 (note 17). It does not prove that 8 occurs infinitely often. It uses the result of note 19 for 7 | `notes/20_eight_eleven_thirteen.md` §5, Corollary 3 | proof (paper; no Lean); 1 AI referee ([`ANS-566`](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/reviews/ANS-566-a124056-seven-eight.md), in factor-counting-sequence: proved) |
 | A384336, unconditional: the count of 4 up to N is at least U_N^{1/2−o(1)}, where U_N is the count of 3 | `notes/20_eight_eleven_thirteen.md` §6 | proof (paper; no Lean); 1 AI referee (`reviews/ANS-556`: proved) |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
 | Lemma 3, Theorems 5 and 6 of ANS-005 in their general form (uniform bounds for all integers with Ω ≤ k avoiding a finite set of primes; exponential lower bounds for recurring values) | `notes/09_semiprime.md` §5 | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct |
@@ -183,10 +187,10 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
 | **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The argument is due to @Valdemar1703, in the open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431). Our paper version of it is `notes/19_seven_infinite_reading.md`. The Lean file of the pull request is not verified here, and there is no Lean proof here. Our own earlier attempts did not settle 7: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`) | `notes/19_seven_infinite_reading.md` (paper version; 1 AI referee, `reviews/ANS-549`: proved, with one clarification, made in the note); earlier attempts: `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **proof** (paper, argument of @Valdemar1703; 1 AI referee; Lean not verified here) |
-| A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times. Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
+| A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times (given note 19, all but finitely many; note 20, Corollary 3). Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | A384336: 8, 11 or 13 occurs infinitely often (at least one of the three). If this is false, then all but finitely many primes occur exactly five times and the count of 4 is slow at infinitely many N. Three attempts to exclude this case fail, for the reasons given in the note | `notes/20_eight_eleven_thirteen.md` §§8–9 | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to "every m ≥ 3 occurs infinitely often" (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
-| A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
+| A124056: every m ≥ 3 occurs infinitely often. For 3 to 6 this is proved in Lean here. For 7 and 8 there is a paper proof (method of @Valdemar1703; 1 AI referee; no Lean) in factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) | `notes/10_parent_five.md` §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |
@@ -304,8 +308,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `18_eight_twelve_sixteen.md`: at least one of 8, 12 and 16 occurs infinitely often (paper proof, also proved in Lean).
   - `19_seven_infinite_reading.md`: a paper version of the argument of @Valdemar1703 ([lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)) that 7 occurs
     infinitely often, with a table of the corresponding Lean lemmas. Paper only; the Lean file was read as text and not built.
-  - `20_eight_eleven_thirteen.md`: if 8, 11 and 13 all occur only finitely often, all but finitely many primes occur exactly five times. Also bounds
-    for the count of 4, and three attempts that do not settle "8, 11 or 13". Paper only.
+  - `20_eight_eleven_thirteen.md`: if 8, 11 and 13 all occur only finitely often, all but finitely many primes occur exactly five times
+    (Corollary 3: it is enough that 8 does). Also bounds for the count of 4, and three attempts that do not settle "8, 11 or 13". Paper only.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -399,6 +403,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-554`, `ANS-556`: Codex as referee of the results of note 20 (main results proved; one change of wording, and corrections to two side
     remarks). It read two earlier Japanese texts; its line references are to those texts, which are not included here.
     `ANS-561`: Codex on the English text of note 20 (correct, except for the description of a computed list in §9.3, corrected in the note).
+    The report on Corollary 3 of note 20, `ANS-566`, is in the repository factor-counting-sequence ([`reviews/ANS-566-a124056-seven-eight.md`](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/reviews/ANS-566-a124056-seven-eight.md)).
 
 ## Building the Lean code
 
