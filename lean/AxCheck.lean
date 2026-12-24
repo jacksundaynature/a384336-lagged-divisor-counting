@@ -19,6 +19,7 @@ import Landing.LFinal
 import Landing.LSix
 import Landing.LSeven
 import Landing.LSlowMain
+import Landing.LFifthMain
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -104,3 +105,5 @@ import Landing.LSlowMain
 #print axioms FactorCounting.Slow.seven_ten_eleven_or_thirteen
 #print axioms FactorCounting.Slow.eight_or_twelve_or_five_visits
 #print axioms FactorCounting.Slow.eight_or_twelve_or_prime_seven
+#print axioms FactorCounting.Slow.no_slow_fifth
+#print axioms FactorCounting.Slow.eight_twelve_or_sixteen

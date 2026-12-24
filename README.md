@@ -11,7 +11,8 @@ conjectures that every other number appears infinitely many times.
 
 This folder proves in Lean that **the values of A384336 are exactly the positive integers**, that **some value
 occurs infinitely often**, that **3, 4, 5 and 6 occur infinitely often** (`five_infinite`, `six_infinite`; `notes/13_five_infinite.md`, `notes/14_six_infinite.md`),
-that **at least one of 7 and 12 occurs infinitely often** (`Slow.seven_or_twelve`; `notes/16_seven_disjunctions.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
+that **at least one of 7 and 12 occurs infinitely often** (`Slow.seven_or_twelve`; `notes/16_seven_disjunctions.md`),
+that **at least one of 8, 12 and 16 occurs infinitely often** (`Slow.eight_twelve_or_sixteen`; `notes/18_eight_twelve_sixteen.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open.
 This repository has no proof that 7 occurs infinitely often. An open, unmerged pull request, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)
 (by @Valdemar1703, opened on 2026-12-13), claims a Lean proof of it. We have not verified that proof. The proofs here come from a
@@ -34,6 +35,8 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 - Claude found the conditional theorem of `notes/17_eight_or_twelve_conditional.md`. Codex refereed it
   (`reviews/ANS-529`, `ANS-532`), clarified the equivalent form, and supplied the argument for a remark that the proof does not use.
   Claude formalized the theorem. Codex also refereed the Lean statements and proof route of LSlowMain (`reviews/ANS-537`).
+- Claude found and formalized the theorem of `notes/18_eight_twelve_sixteen.md`. Codex refereed the paper proof
+  (`reviews/ANS-539`: proved) and the Lean statement and proof route (`reviews/ANS-544`: correct; no rebuild by the referee).
 
 The owner of this repository decided to publish the work. Results marked **Lean** are machine-checked. Results
 marked **proof** are paper proofs only.
@@ -125,6 +128,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | (f⁷) **A384336: 7 or 12 occurs infinitely often** (at least one of the two; implies the line above) | `notes/16_seven_disjunctions.md` §§3–4; `Slow.seven_or_twelve`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved after two corrections, both made in the note (`reviews/ANS-514`, `reviews/ANS-516`), and the corrected proof is proved (`reviews/ANS-520`) | **Lean** |
 | A384336: 7, 10, 11 or 13 occurs infinitely often (at least one of the four) | `notes/16_seven_disjunctions.md` §5; `Slow.seven_ten_eleven_or_thirteen`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee (`reviews/ANS-520`): proved | **Lean** |
 | A384336, conditional: **if 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times.** Equivalently, 8 occurs infinitely often, or 12 does, or a prime is followed by 7 infinitely often. This does not prove that 8 or 12 occurs infinitely often | `notes/17_eight_or_twelve_conditional.md` §§1–3; `Slow.eight_or_twelve_or_five_visits`, `Slow.eight_or_twelve_or_prime_seven`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved, with one clarification, made in the note (`reviews/ANS-529`), and the English text is correct (`reviews/ANS-532`) | **Lean** |
+| **A384336: 8, 12 or 16 occurs infinitely often** (at least one of the three; this does not say which, and "8 or 12" stays open) | `notes/18_eight_twelve_sixteen.md`; `Slow.eight_twelve_or_sixteen`, `lean/Landing/LFifthMain.lean` (AI referee report `reviews/ANS-544` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved (`reviews/ANS-539`) | **Lean** |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
 | Lemma 3, Theorems 5 and 6 of ANS-005 in their general form (uniform bounds for all integers with Ω ≤ k avoiding a finite set of primes; exponential lower bounds for recurring values) | `notes/09_semiprime.md` §5 | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct |
 | Consequences of W_2 (if all but finitely many odd primes occur at most twice): the emitters are exactly 3 and 4, 6 recurs, every large prime occurs exactly twice | `notes/09_semiprime.md` §5 | proof; 1 AI referee: correct |
@@ -285,6 +289,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `17_eight_or_twelve_conditional.md`: if 8 and 12 both occur finitely often, infinitely many primes are visited
     exactly five times (paper proof, also proved in Lean). It also has tables, from finite computations, of what is left of "8 or 12".
     That disjunction stays open.
+  - `18_eight_twelve_sixteen.md`: at least one of 8, 12 and 16 occurs infinitely often (paper proof, also proved in Lean).
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -297,7 +302,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     LSevenHist, LSevenBase and LSeven for `notes/16_seven_disjunctions.md`; LSevenCtl for checks of one of its cases. The
     checks concern an abstract model of the argument. They do not show that the theorem needs all of 7, 10 and 12;
     LSlowEnd, LSlowHyp, LSlowFourth, LSlowHist, LSlowBase and LSlowMain for 7 or 12, for 7, 10, 11 or 13, and for
-    `notes/17_eight_or_twelve_conditional.md`; the main theorems are in LSlowMain).
+    `notes/17_eight_or_twelve_conditional.md`; the main theorems are in LSlowMain;
+    LFifthEnd, LFifthSlow, LFifthHist and LFifthMain for `notes/18_eight_twelve_sixteen.md`).
   - `OMAStatements/`, `OMAReductions/`: copies of the Left to Solve statements (A384336, and A124056 as copied in
     factor-counting-sequence) and of R1.
   - `AxCheck.lean`: prints the axioms of the main theorems.
@@ -313,6 +319,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `programs/check_note17.py`: the finite computations of note 17 §4. `python3 programs/check_note17.py tables` prints
     the table (seconds). `python3 programs/check_note17.py extra 22 1009` does the runs with more sources (a few seconds
     for each value given). It prints results only and compares them with nothing. The proof in note 17 does not use it.
+  - `programs/check_note18.py`: the finite checks of note 18 §5. `python3 programs/check_note18.py` prints the results (under
+    a second). The proof in note 18 does not use it.
   - `programs/referee/`: the referee's own programs and their recorded outputs (unchanged apart from a usage header).
 - `reviews/`: reports by AI models, not humans, with local file links replaced.
   - `ANS-001`, `ANS-002`: Codex as referee of our notes.
@@ -365,6 +373,9 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-537`: Codex on the Lean statements and the proof route for 7 or 12, for 7, 10, 11 or 13, and for the theorem of
     note 17 (correct; no rebuild by the referee). It read the files under their earlier names, without the L (SlowMain for
     LSlowMain).
+  - `ANS-539`: Codex as referee of the paper proof of note 18 (proved), with a separate enumeration of the finite checks.
+    `ANS-544`: Codex on the Lean statement and the proof route for the same theorem (correct; no rebuild by the referee). It read
+    the files under their earlier names, without the L and with "Fifth/" as folder (Fifth/Main for LFifthMain).
 
 ## Building the Lean code
 
@@ -376,7 +387,7 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose eighty-two lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose eighty-four lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 The module P6Final needs about 20 GB of memory and LAdjoin about 7 GB; each of the others needed less than 7 GB.
@@ -405,6 +416,13 @@ scratch against the published build (the same .olean files) on 2026-12-24 JST. A
 depend only on propext, Classical.choice and Quot.sound. The original modules are the six files under their earlier names,
 without the L. The published files differ from them only in these names (file names, import lines, one comment) and in
 the closing lines that print the axioms, which were removed.
+
+Added after that on 2026-12-24: LFifthEnd, LFifthSlow, LFifthHist, LFifthMain and the new `AxCheck.lean`. They were
+compiled one at a time against the .olean files of the other modules. AxCheck printed exactly the three axioms for all
+eighty-four theorems. The changed `build.sh` was not run end to end. The coordinating Claude instance also ran it for the ten modules LSlowEnd to LFifthMain and for AxCheck, in a copy of the published form of this repository, on 2026-12-24 JST. All compiled, and AxCheck printed exactly the three axioms for all eighty-four theorems. The coordinating Claude instance, separately from the
+instance that wrote these files, also rebuilt the original four modules on 2026-12-24 JST. All compiled, and the theorem of note 18
+depends only on propext, Classical.choice and Quot.sound. The published files differ from the original modules only in names
+(file names, import lines, one comment) and in the closing lines that print the axioms, which were removed.
 
 ## License and credits
 
