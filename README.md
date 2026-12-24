@@ -22,8 +22,8 @@ With the same method we prove on paper a conditional result: **if 8, 11 and 13 a
 If we also use the result for 7, it is enough to assume that 8 alone occurs only finitely often (Corollary 3 there).
 This does not show that 8, 11 or 13 occurs infinitely often. The other proofs here come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
-in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). In A124056, 7 and 8 also occur infinitely often, by a paper proof
-(method of @Valdemar1703; one AI referee, no Lean proof) in the repository factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md).
+in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). In A124056, 7, 8 and 9 also occur infinitely often, by paper proofs
+(from the method of @Valdemar1703; one AI referee, no Lean proof) in the repository factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) and [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md).
 
 **Provenance.** Two kinds of AI took part, and no human referee has checked any of it.
 - Claude (an AI system made by Anthropic) wrote the proofs, Lean code, notes and programs, except as below.
@@ -191,7 +191,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times (given note 19, all but finitely many; note 20, Corollary 3). Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | A384336: 8, 11 or 13 occurs infinitely often (at least one of the three). If this is false, then all but finitely many primes occur exactly five times and the count of 4 is slow at infinitely many N. Three attempts to exclude this case fail, for the reasons given in the note | `notes/20_eight_eleven_thirteen.md` §§8–9 | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to "every m ≥ 3 occurs infinitely often" (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
-| A124056: every m ≥ 3 occurs infinitely often. For 3 to 6 this is proved in Lean here. For 7 and 8 there is a paper proof (method of @Valdemar1703; 1 AI referee; no Lean) in factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) | `notes/10_parent_five.md` §4 | **open** |
+| A124056: every m ≥ 3 occurs infinitely often. For 3 to 6 this is proved in Lean here. For 7, 8 and 9 there are paper proofs (from the method of @Valdemar1703; 1 AI referee; no Lean) in factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) and [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md) | `notes/10_parent_five.md` §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |

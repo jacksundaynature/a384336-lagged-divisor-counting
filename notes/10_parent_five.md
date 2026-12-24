@@ -140,5 +140,5 @@ different method, which is due to @Valdemar1703; see [notes/09_seven_eight.md](h
 
 - A384336: does 5 occur infinitely often? Equivalently, is W_2 impossible?
 - A124056: does every value m ≥ 3 occur infinitely often? (1 and 2 occur twice and once.) (Changed on 2026-12-24: this item also asked about 7. For 7 and 8
-  there is now a paper proof with 1 AI referee, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) in factor-counting-sequence.)
+  there is now a paper proof with 1 AI referee, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) in factor-counting-sequence, and for 9 also, [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md).)
 - A384336: does every value m ≥ 3 occur infinitely often?
