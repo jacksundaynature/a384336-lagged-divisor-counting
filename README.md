@@ -16,14 +16,16 @@ that **at least one of 8, 12 and 16 occurs infinitely often** (`Slow.eight_twelv
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open.
 **7 also occurs infinitely often**, by an argument of @Valdemar1703 from the open Left to Solve pull request
 [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on 2026-12-13). The pull request has a Lean proof. Its hypothesis (some value occurs infinitely often) is a
-Lean theorem here. We compiled the two together: 3, 4, 5, 6 and 7 occur infinitely often, without hypotheses or `sorry`, and with only the three standard axioms (`records/pr281431-build/README.md`). The file of the pull request is not copied here.
+Lean theorem here. We compiled the two together: 3, 4, 5, 6 and 7 occur infinitely often, without hypotheses or `sorry`, and with only the three standard axioms (`records/pr281431-build/README.md`). The file of the pull request is not copied here as a whole. Its part for 7 is adapted to A124056 in `lean/Landing/P7Port.lean` and `P7Final.lean` (see below).
 We also wrote out the argument on paper (`notes/19_seven_infinite_reading.md`), and one AI referee checked that paper version (`reviews/ANS-549`: proved).
 With the same method we prove on paper a conditional result: **if 8, 11 and 13 all occur only finitely often, then all but finitely many primes occur exactly five times** (`notes/20_eight_eleven_thirteen.md`; one AI referee, no Lean proof).
 If we also use the result for 7, it is enough to assume that 8 alone occurs only finitely often (Corollary 3 there).
 Under the same assumption, **for every fixed v ≥ 4 that is not a multiple of 3, the count of v is infinitely often smaller than U^(1−ε), where U is the count of 3 and ε > 0 depends on v** (`notes/21_eight_finite_four_slow.md`; one AI referee, no Lean proof).
 These results do not show that 8, 11 or 13 occurs infinitely often. The other proofs here come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
-in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). In A124056, 7, 8, 9 and 10 also occur infinitely often, by paper proofs
+in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). **7 also occurs infinitely often in A124056, in Lean** (`Parent.seven_infinite`, `lean/Landing/P7Final.lean`).
+This is the Lean proof of @Valdemar1703 for A384336, transferred to A124056: only the entry lemmas that depend on the sequence change (the transfer is §2 of [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md)).
+In A124056, 8, 9 and 10 also occur infinitely often, by paper proofs
 (from the method of @Valdemar1703; one AI referee, no Lean proof) in the repository factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md), [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md) and [notes/12_ten.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/12_ten.md).
 
 **Provenance.** Two kinds of AI took part, and no human referee has checked any of it.
@@ -44,6 +46,9 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`). 
   Claude formalized the theorem. Codex also refereed the Lean statements and proof route of LSlowMain (`reviews/ANS-537`).
 - The argument that 7 occurs infinitely often is due to @Valdemar1703 (see "Prior work"), not to us. Claude wrote the paper version
   `notes/19_seven_infinite_reading.md` from the text of the Lean file, and Codex refereed it (`reviews/ANS-549`).
+- The Lean proof that 7 occurs infinitely often in A124056 (`lean/Landing/P7Port.lean`, `P7Final.lean`) is the Lean code of @Valdemar1703 for A384336 from pull request #281431,
+  with the credits of that file kept (@thehalvo, @csjune, @ZedingZhang, @wzwzwz9394). Claude copied the lemmas used for 7 and gave new proofs of the entry lemmas that depend on the sequence
+  (in A124056 the current term is counted, and 1 and 2 occur twice and once). The rest compiled unchanged. No referee has read these two files.
 - Claude found and formalized the theorem of `notes/18_eight_twelve_sixteen.md`. Codex refereed the paper proof
   (`reviews/ANS-539`: proved) and the Lean statement and proof route (`reviews/ANS-544`: correct; no rebuild by the referee).
 - Claude wrote `notes/20_eight_eleven_thirteen.md`. Its method is that of @Valdemar1703's argument for 7, adapted to another hypothesis. Codex refereed it
@@ -82,7 +87,8 @@ marked **proof** are paper proofs only.
   our PR #195846. We built the Lean file together with our proof of R1.H1 on 2026-12-24, and it compiles (`records/pr281431-build/README.md`). We read its argument for 7 as text and wrote a paper version of it, `notes/19_seven_infinite_reading.md`; one AI
   referee checked the paper version (`reviews/ANS-549`: proved). We did not read its proofs for 5 and 6. Our Lean proofs for 5 and 6
   have been public here since 2026-12-06. For 7 we had only the disjunctions of note 16, which follow at once from the result for 7.
-  We found the pull request only after we had published notes 16 and 17.
+  We found the pull request only after we had published notes 16 and 17. The lemmas of its Lean file that prove 7 are adapted to A124056 in
+  `lean/Landing/P7Port.lean` and `P7Final.lean` (Apache License 2.0; see `NOTICE`).
 
 ## Results
 
@@ -91,7 +97,7 @@ Status labels:
   `Classical.choice`, `Quot.sound` (`lean/AxCheck.lean`). All names are in namespace `FactorCounting.Lag`,
   except `Lag2.freeze_F` and `Lag2.freeze_F2` (namespace `FactorCounting.Lag2`) and the A124056 results
   `Parent.five_infinite`, `Parent.five_infinite_official`, `Parent.four_infinite`, `Parent.six_infinite`,
-  `Parent.six_infinite_official`, `Parent.prime_crossing`, `Parent.harmonic_pairs` (namespace
+  `Parent.six_infinite_official`, `Parent.seven_infinite`, `Parent.seven_infinite_official`, `Parent.prime_crossing`, `Parent.harmonic_pairs` (namespace
   `FactorCounting.Parent`), `Dyadic.dyadic_parent`, `Dyadic.dyadic_a384336` (namespace `FactorCounting.Dyadic`), and
   `Harm2.harm_a384336`, `Harm2.harm2_a384336`, `Harm2.harm2_a384336_log`, `Harm2.harm2_parent` (namespace
   `FactorCounting.Harm2`), and `Occupancy.occupancy_a384336`, `Occupancy.max_a384336`, `Occupancy.window_a384336`,
@@ -175,6 +181,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Further rate results of ANS-017A (§1, §3, §4, §6–§8), ANS-017B, ANS-017C, ANS-018 (§6–§8), ANS-019A (§5–§9), ANS-019B, ANS-021A (§1, §4–§8), ANS-021B, ANS-022A (§3, §4.3, §5–§9), ANS-022B, ANS-023A (§7–§9), ANS-023B (§7–§10), ANS-025A (§7–§9), ANS-025B (§8–§11), ANS-027A (numerical local models), ANS-027B (except Prop. 1, 3), the unrefereed parts of ANS-029A/B, ANS-031A/B, ANS-033A, ANS-035A/B, ANS-037, and ANS-033B; including the description of the two remaining escape regimes under W_2 | `reviews/`, `notes/11_rates.md` §5 | **not refereed** |
 | A384336 under W_2: C_N(4) ∼ √C_N(3) (ANS-010 §1–§2) | `notes/09_semiprime.md` §5b | proof; 1 AI referee: correct (ANS-010 §3–§5 not refereed) |
 | (h″) **A124056: 6 occurs infinitely often**; found by Codex (`reviews/ANS-011`) after our analysis of the obstruction (ANS-009 §11) | `Parent.six_infinite`, `Parent.six_infinite_official` (`lean/Landing/P6Final.lean`) | **Lean** |
+| (h‴) **A124056: 7 occurs infinitely often**; the Lean proof of @Valdemar1703 for A384336 (pull request #281431), transferred (paper form: factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md) §2) | `Parent.seven_infinite`, `Parent.seven_infinite_official` (`lean/Landing/P7Final.lean`; the copied lemmas are in `lean/Landing/P7Port.lean`) | **Lean** |
 | A general criterion for saturated W_r (ANS-011 §9) and equivalent forms of full recurrence for A124056 | `reviews/ANS-011` §9 | proof; 1 AI referee (Claude, `reviews/ANS-012`): correct |
 | Theorem L(a) for lag 1 with other seeds | `notes/03_theorem.md` §2 | proof (0 readers; the seed (1, 2) case is Lean) |
 | Theorem L(b): lag δ = 2, g = id, any seed: some value recurs and every large integer occurs | `notes/03_theorem.md` §3 | proof; 1 AI referee (`reviews/ANS-001-theoremL-delta2.md`): **the first version was not a proof** (false identity in M3, false coverage claim in 2.7(b), missing seed corrections); repaired following the referee; 0 independent readers of the repaired text |
@@ -196,7 +203,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | A384336: 8, 11 or 13 occurs infinitely often (at least one of the three). If this is false, then all but finitely many primes occur exactly five times and the count of 4 is slow at infinitely many N. Three attempts to exclude this case fail, for the reasons given in the note | `notes/20_eight_eleven_thirteen.md` §§8–9 | **open** |
 | A384336: 8 occurs infinitely often. If this is false, then 4, and every other fixed value that is not a multiple of 3, has a much smaller count than 3 at almost every scale. The known lower bound for the count of 4 is only U_N^{1/2−o(1)} | `notes/21_eight_finite_four_slow.md` §6 | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to "every m ≥ 3 occurs infinitely often" (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
-| A124056: every m ≥ 3 occurs infinitely often. For 3 to 6 this is proved in Lean here. For 7, 8, 9 and 10 there are paper proofs (from the method of @Valdemar1703; 1 AI referee; no Lean) in factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md), [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md) and [notes/12_ten.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/12_ten.md) | `notes/10_parent_five.md` §4 | **open** |
+| A124056: every m ≥ 3 occurs infinitely often. For 3 to 7 this is proved in Lean here (7 by the transfer of the Lean proof of @Valdemar1703). For 8, 9 and 10 there are paper proofs (from the method of @Valdemar1703; 1 AI referee; no Lean) in factor-counting-sequence, [notes/09_seven_eight.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/09_seven_eight.md), [notes/11_nine.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/11_nine.md) and [notes/12_ten.md](https://github.com/jacksundaynature/factor-counting-sequence/blob/main/notes/12_ten.md) | `notes/10_parent_five.md` §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
 | Lower uniformity of the visit counts, (AC): on dyadic bins below the frontier, the smallest d·\|I\| visit counts have average ≥ c times the bin mean (true in the data; for A384336 at least as strong as the conjecture) | `notes/07_density.md` §2.6 | **open** |
 | Theorem F at density strength: a lower bound on the number of low-Ω terms of the order of the integer density (for fixed k, or for Ω < K ~ log log N) | `notes/07_density.md` §4 | **open** |
@@ -225,6 +232,8 @@ n ≥ 1, `c g (n+1) = #{ j ≤ n − 1 : g (c g j) ∣ g (c g n) }`. A divisor m
     Parent.four_infinite : {n | FactorCounting.F n = 4}.Infinite
     Parent.six_infinite : {n | FactorCounting.F n = 6}.Infinite
     Parent.six_infinite_official : {n | OMA.S_mo_376929.F n = 6}.Infinite
+    Parent.seven_infinite : {n | FactorCounting.F n = 7}.Infinite
+    Parent.seven_infinite_official : {n | OMA.S_mo_376929.F n = 7}.Infinite
     Parent.prime_crossing (x N) : Nat.primeCounting (D N x) ≤
         #{j ≤ N : F j ∣ x ∧ F j ≠ x} + occ (N + 2) 3
     lemma1 (s) (hS : {p | p.Prime ∧ 2 < p ∧ (∃ n, s ≤ cnt n p) ∧ ∀ n, cnt n p ≤ s}.Infinite) :
@@ -322,7 +331,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
     `notes/09_semiprime.md`; LCapacity and LInfRec for Theorem 7; PBasic, PW2, PCount, PFive, PFiveOfficial, PFour, P6W3, P6Count, P6Final, PCross, PHarm for
-    A124056, `notes/10_parent_five.md`; LDyadic for the dyadic two-step inequality in both sequences; LHarm2 for its
+    A124056, `notes/10_parent_five.md`; P7Port and P7Final for 7 in A124056 (adapted from pull request #281431); LDyadic for the dyadic two-step inequality in both sequences; LHarm2 for its
     single-logarithm form; LOccupancy for the occupancy bound and the window identity; LAdjoin, LAdjoin2, LSquare and LCubic for
     `notes/12_adjoin.md`; LReturn, LFive, LNumA–LNumD, LCross, LCross2, LCross3, LParams, LTails, LAsym, LTransfer,
     LTransfer2, LEnd, LGlue and LFinal for `notes/13_five_infinite.md`; LNumA–LNumD, LAsym, LEnd and LGlue use only
@@ -426,7 +435,7 @@ there).
     FC_LEAN=$PWD/factor-counting-sequence/lean ./lean/build.sh
 
 `build.sh` compiles the modules of this folder one at a time with `lake env lean`, run inside `$FC_LEAN`. The .olean
-files go to `lean/.build`. The last step runs `AxCheck.lean`, whose eighty-four lines should each end in
+files go to `lean/.build`. The last step runs `AxCheck.lean`, whose eighty-six lines should each end in
 `[propext, Classical.choice, Quot.sound]`.
 
 The module P6Final needs about 20 GB of memory and LAdjoin about 7 GB; each of the others needed less than 7 GB.
@@ -465,6 +474,12 @@ depends only on propext, Classical.choice and Quot.sound. The published files di
 
 The Lean file of pull request #281431 (7 occurs infinitely often) is not part of this folder and `build.sh` does not build it. We compiled it
 against the modules of this folder on 2026-12-24; see `records/pr281431-build/README.md`.
+
+Added later on 2026-12-24: P7Port and P7Final (7 occurs infinitely often in A124056, adapted from that file), and the new `AxCheck.lean`.
+In a fresh clone of this repository with these changes applied, `build.sh` was run in its second mode for the modules that P7Final needs
+(OMAStatements/S_mo_376929, PBasic, PW2, PCount, PFive, PFour, P7Port, P7Final), one at a time, against the .olean files of the pinned Mathlib
+revision and of factor-counting-sequence. All compiled without errors, each in less than 25 s and with less than 6.2 GB of memory. P7Port and P7Final
+gave no warnings. The two new theorems depend only on propext, Classical.choice and Quot.sound. The full AxCheck was not rerun, because P6Final needs about 20 GB.
 
 ## License and credits
 

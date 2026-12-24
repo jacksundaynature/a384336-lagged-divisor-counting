@@ -15,6 +15,10 @@ Third-party material:
   https://github.com/jacksundaynature/factor-counting-sequence (Apache License 2.0) and the definitions copied from
   the statement above.
 - The Lean modules in lean/Landing are adapted from the FactorCounting library (same license).
+- lean/Landing/P7Port.lean and lean/Landing/P7Final.lean are adapted from reductions/oeis-a384336.R1.H2.R2.lean in
+  pull request #281431 of lefttosolve2/open-math-agents (commit 42e22e2; Apache License 2.0), by @Valdemar1703, with
+  the credits of that file kept (@thehalvo, @csjune, @ZedingZhang, @wzwzwz9394). Changes: only the lemmas used for
+  7 are kept; they are about A124056 instead of A384336; the entry lemmas that depend on the sequence have new proofs.
 - The reports in reviews/ by OpenAI Codex, that is, all files there except those with "claude" in their name and
   ANS-044-audit.md, and the programs in programs/referee/: written by an independent AI model (OpenAI Codex),
   included with local file links and references to our internal request numbers replaced, and environment remarks
