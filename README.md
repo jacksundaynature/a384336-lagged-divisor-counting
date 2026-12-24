@@ -31,6 +31,8 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
   formalized it (`six_infinite`, `notes/14_six_infinite.md`).
 - Claude found the disjunctions of `notes/16_seven_disjunctions.md`. Codex refereed them (`reviews/ANS-513`, `ANS-514`,
   `ANS-516`, `ANS-518`, `ANS-520`) and repaired one step of the proof for 7 or 12.
+- Claude found the conditional theorem of `notes/17_eight_or_twelve_conditional.md`. Codex refereed it
+  (`reviews/ANS-529`, `ANS-532`), clarified the equivalent form, and supplied the argument for a remark that the proof does not use.
 
 The owner of this repository decided to publish the work. Results marked **Lean** are machine-checked. Results
 marked **proof** are paper proofs only.
@@ -116,6 +118,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | (f⁶) **A384336: 7, 10 or 12 occurs infinitely often** (at least one of the three) | `notes/16_seven_disjunctions.md` §2; `Seven.seven_ten_or_twelve`, `lean/Landing/LSeven.lean`; AI referee reports `reviews/ANS-513` (paper proof: correct) and `reviews/ANS-518` (Lean statement: correct; the files were not rebuilt) | **Lean** |
 | **A384336: 7 or 12 occurs infinitely often** (at least one of the two; implies the line above) | `notes/16_seven_disjunctions.md` §§3–4 | proof (paper only, not Lean); 1 AI referee: proved after two corrections, both made in the note (`reviews/ANS-514`, `reviews/ANS-516`), and the corrected proof is proved (`reviews/ANS-520`) |
 | A384336: 7, 10, 11 or 13 occurs infinitely often (at least one of the four) | `notes/16_seven_disjunctions.md` §5 | proof (paper only, not Lean); 1 AI referee (`reviews/ANS-520`): proved |
+| A384336, conditional: **if 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times.** Equivalently, 8 occurs infinitely often, or 12 does, or a prime is followed by 7 infinitely often. This does not prove that 8 or 12 occurs infinitely often | `notes/17_eight_or_twelve_conditional.md` §§1–3 | proof (paper only, not Lean); 1 AI referee: proved, with one clarification, made in the note (`reviews/ANS-529`), and the English text is correct (`reviews/ANS-532`) |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
 | Lemma 3, Theorems 5 and 6 of ANS-005 in their general form (uniform bounds for all integers with Ω ≤ k avoiding a finite set of primes; exponential lower bounds for recurring values) | `notes/09_semiprime.md` §5 | proof; 1 AI referee (Claude, `reviews/ANS-006`): correct |
 | Consequences of W_2 (if all but finitely many odd primes occur at most twice): the emitters are exactly 3 and 4, 6 recurs, every large prime occurs exactly twice | `notes/09_semiprime.md` §5 | proof; 1 AI referee: correct |
@@ -159,6 +162,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
 | **A384336: 7 occurs infinitely often** (the first open value; 3–6 are Lean theorems). Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`), but 7 alone is open | `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **open** |
+| A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times. Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
 | D_δ for δ ≥ 3: some value recurs / every large value occurs | `notes/02_model.md` §4 | **open** |
@@ -271,6 +275,9 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     results with their review status, the accounting identity, and the open question.
   - `16_seven_disjunctions.md`: at least one of 7 and 12 occurs infinitely often (paper proof), the weaker statement
     for 7, 10, 12 in Lean, and a variant for 7, 10, 11, 13 (paper proof). The value 7 alone stays open.
+  - `17_eight_or_twelve_conditional.md`: if 8 and 12 both occur finitely often, infinitely many primes are visited
+    exactly five times (paper proof). It also has tables, from finite computations, of what is left of "8 or 12".
+    That disjunction stays open.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -294,6 +301,9 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `programs/check_note16.py`: the finite checks of note 16. Run it from the top folder with the note as argument:
     `python3 programs/check_note16.py notes/16_seven_disjunctions.md`. Without the argument it skips the comparison of the
     tables. It prints the results of the comparisons; its exit status is 0 even if a comparison fails.
+  - `programs/check_note17.py`: the finite computations of note 17 §4. `python3 programs/check_note17.py tables` prints
+    the table (seconds). `python3 programs/check_note17.py extra 22 1009` does the runs with more sources (a few seconds
+    for each value given). It prints results only and compares them with nothing. The proof in note 17 does not use it.
   - `programs/referee/`: the referee's own programs and their recorded outputs (unchanged apart from a usage header).
 - `reviews/`: reports by AI models, not humans, with local file links replaced.
   - `ANS-001`, `ANS-002`: Codex as referee of our notes.
@@ -339,6 +349,10 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-513`: Codex as referee of the paper proof for "7, 10 or 12"; `ANS-518`: Codex on the Lean statement of the same
     result (no rebuild). `ANS-514`, `ANS-516`: Codex as referee of the first version of "7 or 12", with the repair of the
     pair bound; `ANS-520`: Codex as referee of the corrected proof, of "7, 10, 11 or 13" and of a draft of note 16.
+  - `ANS-529`: Codex as referee of the conditional theorem of note 17. It read an earlier Japanese text of the proof; its
+    line references are to that text, which is not included here.
+    `ANS-532`: Codex on the English text of note 17 and on the tables of its §4, which it reproduced with
+    `programs/check_note17.py` (correct).
 
 ## Building the Lean code
 
