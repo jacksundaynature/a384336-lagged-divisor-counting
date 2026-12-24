@@ -22,6 +22,8 @@ Third-party material:
 - lean/Landing/P8Fast.lean, P8Layout.lean, P8Emit.lean, P8Steady.lean and P8Final.lean (8 occurs infinitely often in A124056)
   use the lemmas of P7Port. Three lemmas of P8Layout (fixed_upper14, products13, no_quiet_pair) are adapted from
   fixed_upper, available_products and fourth_between of the same file of pull request #281431 (Apache License 2.0).
+- lean/Landing/P9Fast.lean to P9Final.lean (eighteen files; 9 occurs infinitely often in A124056) use the lemmas of
+  P7Port and of P8Fast to P8Final. Their argument builds on that of @Valdemar1703 for 7 (pull request #281431).
 - The reports in reviews/ by OpenAI Codex, that is, all files there except those with "claude" in their name and
   ANS-044-audit.md, and the programs in programs/referee/: written by an independent AI model (OpenAI Codex),
   included with local file links and references to our internal request numbers replaced, and environment remarks

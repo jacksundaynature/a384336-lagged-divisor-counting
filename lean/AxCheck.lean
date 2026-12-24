@@ -7,6 +7,7 @@ import Landing.PFour
 import Landing.P6Final
 import Landing.P7Final
 import Landing.P8Final
+import Landing.P9Final
 import Landing.PCross
 import Landing.PHarm
 import Landing.LDyadic
@@ -51,6 +52,8 @@ import Landing.LFifthMain
 #print axioms FactorCounting.Parent.seven_infinite_official
 #print axioms FactorCounting.Parent.eight_infinite
 #print axioms FactorCounting.Parent.eight_infinite_official
+#print axioms FactorCounting.Parent.nine_infinite
+#print axioms FactorCounting.Parent.nine_infinite_official
 #print axioms FactorCounting.Parent.prime_crossing
 #print axioms FactorCounting.Parent.harmonic_pairs
 #print axioms FactorCounting.Dyadic.dyadic_parent
