@@ -17,6 +17,7 @@ import Landing.LCubic
 import Landing.LFive
 import Landing.LFinal
 import Landing.LSix
+import Landing.LSeven
 
 /-! Axioms of the main theorems. Each line should print `[propext, Classical.choice, Quot.sound]`. -/
 
@@ -96,3 +97,4 @@ import Landing.LSix
 #print axioms FactorCounting.Six.Z_ge
 #print axioms FactorCounting.Six.six_end
 #print axioms FactorCounting.six_infinite
+#print axioms FactorCounting.Seven.seven_ten_or_twelve

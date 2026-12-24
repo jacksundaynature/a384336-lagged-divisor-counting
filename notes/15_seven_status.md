@@ -3,6 +3,9 @@
 This is a status note, not a proof. Values 3–6 are settled. 3 and 4 recur by the earlier Lean results, 5 recurs by
 `five_infinite` (note 13) and 6 by `six_infinite` (note 14). **7 is the first open value.**
 
+> Update (2026-12-24): note 16 proves that at least one of 7 and 12 occurs infinitely often. Whether 7 does is still
+> open.
+
 All reports cited below were written by AI systems:
 - ANS-051 … ANS-065 by OpenAI Codex;
 - the referee report ANS-048 by Claude.
