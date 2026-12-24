@@ -19,6 +19,9 @@ Third-party material:
   pull request #281431 of lefttosolve2/open-math-agents (commit 42e22e2; Apache License 2.0), by @Valdemar1703, with
   the credits of that file kept (@thehalvo, @csjune, @ZedingZhang, @wzwzwz9394). Changes: only the lemmas used for
   7 are kept; they are about A124056 instead of A384336; the entry lemmas that depend on the sequence have new proofs.
+- lean/Landing/P8Fast.lean, P8Layout.lean, P8Emit.lean, P8Steady.lean and P8Final.lean (8 occurs infinitely often in A124056)
+  use the lemmas of P7Port. Three lemmas of P8Layout (fixed_upper14, products13, no_quiet_pair) are adapted from
+  fixed_upper, available_products and fourth_between of the same file of pull request #281431 (Apache License 2.0).
 - The reports in reviews/ by OpenAI Codex, that is, all files there except those with "claude" in their name and
   ANS-044-audit.md, and the programs in programs/referee/: written by an independent AI model (OpenAI Codex),
   included with local file links and references to our internal request numbers replaced, and environment remarks
