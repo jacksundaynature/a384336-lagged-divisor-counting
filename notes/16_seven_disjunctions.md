@@ -6,8 +6,8 @@ open value (note 15).
 | | Statement: at least one of these values occurs infinitely often | Status (2026-12-24) |
 |---|---|---|
 | **Theorem A** | 7, 10, 12 | **Lean**: `FactorCounting.Seven.seven_ten_or_twelve`; the paper proof was refereed by an AI system (`reviews/ANS-513`: correct), and so was the Lean statement (`reviews/ANS-518`: correct) |
-| **Theorem B** | 7, 12 | **proof** (paper only, not in Lean); 1 AI referee (`reviews/ANS-514`: proved after two corrections, both made here; `reviews/ANS-516`: the hand proof of §4(a) is correct; `reviews/ANS-520`: the corrected proof is proved) |
-| **Corollary C** | 7, 10, 11, 13 | **proof** (paper only, not in Lean); 1 AI referee (`reviews/ANS-520`: proved) |
+| **Theorem B** | 7, 12 | **Lean**: `FactorCounting.Slow.seven_or_twelve` (`reviews/ANS-537`: Lean statement and proof route: correct; the referee did not rebuild the files; for a separate rebuild see "Lean proofs" below). Paper proof: 1 AI referee (`reviews/ANS-514`: proved after two corrections, both made here; `reviews/ANS-516`: the hand proof of §4(a) is correct; `reviews/ANS-520`: the corrected proof is proved) |
+| **Corollary C** | 7, 10, 11, 13 | **Lean**: `FactorCounting.Slow.seven_ten_eleven_or_thirteen` (`reviews/ANS-537`: the same). Paper proof: 1 AI referee (`reviews/ANS-520`: proved) |
 
 Theorem B implies Theorem A. Theorem A is kept because it has a short proof that uses only the visits of 2q, and
 that proof is formalized. Corollary C does not follow from Theorem B: 12 is not in its list.
@@ -17,6 +17,24 @@ this note. OpenAI Codex (a different AI model) refereed all three results and a 
 counter list and a gap in the time range of the pair bound in the first version of Theorem B, and supplied the repair
 used in §4(b). The pair bound itself was already in Codex's earlier reports (`reviews/ANS-051`; `reviews/ANS-063`,
 inequality (5)). No human has checked any of this.
+
+**Lean proofs of Theorem B and Corollary C (added later on 2026-12-24).** Modules `LSlowEnd`, `LSlowHyp`, `LSlowFourth`,
+`LSlowHist`, `LSlowBase`, `LSlowMain` in `lean/Landing/`. Both theorems are stated for the official sequence, without
+hypotheses. Axioms: propext, Classical.choice, Quot.sound.
+The coordinating Claude instance, separately from the instance that wrote the files, rebuilt the original modules from
+scratch against the published build on 2026-12-24 JST; all compiled, and the four main theorems of `LSlowMain` depend only
+on these three axioms (see "Building the Lean code" in the README).
+
+The text below is the paper proof. Only the status line at the end of §5 was changed. The Lean proof follows it, with these
+differences.
+- The common part of §4 (b)–(d) is one theorem, `no_slow_fourth`. It is also used for §5, e = 14, and for note 17.
+- The Lean proof does not need the case e ≥ 15 of §3 or the case e ≥ 17 of §5. The arguments for three emitters use only the
+  deliveries by 3, 4, 5 and the forbidden values, so they also apply when there is a fourth emitter that is not 11, 13 or 14
+  (in §5: not 14).
+- (K3), cited here from the paper proof of note 13, is contained in the Lean lemma `inv_G`, without a loss of a factor
+  log N.
+- §4(d) is replaced by a direct step: when e delivers a large prime q, the counts of 3, 4 and 5 already exceed 2q, so each of
+  them has delivered 2q before the fourth visit of q. The proof does not use separately that e delivers q last.
 
 ## 0. Notation and inputs
 
@@ -258,7 +276,7 @@ Four deliveries need at least four visits, with c ≥ 3 at two of them or more. 
 third and fourth deliveries are at visits ≥ 6, where C(q) = 4. The rest of §4, (b)–(d), uses only (i), (ii), F_7 and the
 fact that 11 is forbidden, and all of these hold here. So it gives the same contradiction. ∎
 
-**Status of Corollary C.** A paper proof, not in Lean; 1 AI referee (`reviews/ANS-520`: proved). It does not depend on a
+**Status of Corollary C.** Proved in Lean (see the table at the top). The paper proof above has 1 AI referee (`reviews/ANS-520`: proved). It does not depend on a
 computation. In the first version, the case e ≥ 17 rested on a computation (two programs: e ≤ 60 and one large e,
 histories up to length 12), and the hand argument for e = 14 left out some histories, such as c = (0, 2, 2, 4). The
 argument above covers both cases by hand.

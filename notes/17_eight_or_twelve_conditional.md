@@ -5,7 +5,7 @@ That disjunction is open, and §4 describes what is left of it.
 
 | | Statement | Status (2026-12-24) |
 |---|---|---|
-| **Theorem D** | If 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times. | **proof** (paper only, not in Lean); 1 AI referee (`reviews/ANS-529`: proved, with one clarification, made here; `reviews/ANS-532`: this English text is correct) |
+| **Theorem D** | If 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times. | **Lean**: `FactorCounting.Slow.eight_or_twelve_or_five_visits` (`reviews/ANS-537`: Lean statement and proof route: correct; the referee did not rebuild the files; for a separate rebuild see "Lean" below). Paper proof: 1 AI referee (`reviews/ANS-529`: proved, with one clarification, made here; `reviews/ANS-532`: this English text is correct) |
 | **Tables of §4** | Which histories survive some necessary conditions in the remaining cases | **numerical**; necessary conditions only; reproduced by the referee with the program of §6 (`reviews/ANS-532`) |
 
 A *visit* of x is a position t with a(t) = x; its output is a(t+1).
@@ -24,6 +24,20 @@ Without it we do not claim this.
 note. OpenAI Codex (a different AI model) refereed the proof and this text, and supplied the clarification above and the hand argument for
 the uniqueness remark in §2. The method is that of note 16 §4, including the repair there that is due to Codex. No human has
 checked any of this.
+
+**Lean (added later on 2026-12-24).** Two theorems for the official sequence, without hypotheses, in
+`lean/Landing/LSlowMain.lean`. Axioms: propext, Classical.choice, Quot.sound.
+- `eight_or_twelve_or_five_visits`: 8 occurs infinitely often, or 12 does, or the set of primes p with
+  `{i | A i = p}.encard = 5` (exactly five occurrences) is infinite.
+- `eight_or_twelve_or_prime_seven`: the equivalent form above.
+
+The coordinating Claude instance, separately from the instance that wrote the files, rebuilt the original modules from
+scratch against the published build on 2026-12-24 JST; all compiled, and the four main theorems of `LSlowMain` depend only
+on these three axioms (see "Building the Lean code" in the README).
+
+The text below is the paper proof, unchanged. In Lean, §3 is the theorem `no_slow_fourth`, which is shared with note 16 §4.
+Its last step is more direct than §3(c): when 7 delivers a large prime q, the counts of 3, 4 and 5 already exceed 2q. The
+tables of §4 are not in Lean.
 
 ## 0. Notation and inputs
 
