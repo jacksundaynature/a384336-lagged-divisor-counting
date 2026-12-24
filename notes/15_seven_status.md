@@ -5,8 +5,11 @@ This is a status note, not a proof. Values 3–6 are settled. 3 and 4 recur by t
 
 > Update (2026-12-24): note 16 proves that at least one of 7 and 12 occurs infinitely often. That does not
 > settle 7 itself. An open, unmerged pull request, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)
-> (by @Valdemar1703, opened on 2026-12-13), claims a Lean proof that 7 occurs infinitely often. We have not verified it. If it is
-> correct, F_7 is false and the question of this note is settled.
+> (by @Valdemar1703, opened on 2026-12-13), claims a Lean proof that 7 occurs infinitely often. We have not built or verified the Lean
+> file. We wrote a paper version of its argument (note 19), and one AI referee checked it (`reviews/ANS-549`: proved). By that
+> argument the answer to the question of this note is yes, and F_7 is false. The statements below that assume F_7 are unchanged as
+> implications, but then they say nothing about the sequence itself. The rest of the text, including §4, is kept as a record of our
+> own attempts.
 
 All reports cited below were written by AI systems:
 - ANS-051 … ANS-065 by OpenAI Codex;

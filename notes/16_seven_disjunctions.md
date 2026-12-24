@@ -4,8 +4,10 @@ This note proves three disjunctions about OEIS A384336. None of them settles the
 
 > Note (2026-12-24, added after the first version): an open, unmerged pull request,
 > [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (by @Valdemar1703, opened on 2026-12-13), claims a
-> Lean proof that 7 occurs infinitely often. We have not verified it. If it is correct, the three theorems below follow from it at
-> once. We did not know of it when we wrote this note.
+> Lean proof that 7 occurs infinitely often. We have not built or verified the Lean file. We wrote a paper version of its argument
+> (note 19), and one AI referee checked it (`reviews/ANS-549`: proved). The three theorems below follow at once from that result, since 7 is
+> in each list. Their own proofs, in Lean and on paper, do not depend on it. We did not know of the pull request when we wrote this
+> note. Note 17 uses the method of §4.
 
 | | Statement: at least one of these values occurs infinitely often | Status (2026-12-24) |
 |---|---|---|
@@ -287,15 +289,15 @@ argument above covers both cases by hand.
 
 ## 6. What is not proved
 
-- This note does not prove that 7 occurs infinitely often, or even "7 or 10". (For a claim about 7 elsewhere, not verified
-  here, see the note at the top.) For "7 or 10" the cases e = 11 and e = 13 survive: there are
+- This note does not prove that 7 occurs infinitely often, or even "7 or 10". (For 7 see note 19 and the note at the top.) With
+  the method of this note, for "7 or 10" the cases e = 11 and e = 13 survive: there are
   histories of 2q that satisfy all the local conditions above and for which (i) or (ii) fails, for example the outputs
   (6, 8, 11, 12) for e = 11. Such histories satisfy our necessary conditions; we do not claim that they occur in the
   sequence.
 - The theorems do not say which of the listed values occurs infinitely often.
 - We found no earlier statement of Theorems A and B in this repository, nor in limited searches of OEIS and arXiv on
   2026-12-24 (`reviews/ANS-513`, `reviews/ANS-514`). We make no priority claim. These searches did not cover pull requests, so
-  they missed the one named at the top, which implies all three theorems if it is correct.
+  they missed the one named at the top. The result for 7 claimed there implies all three theorems.
 
 **Related work on the parent sequence.** H. Ma and W. Zhang, *Della Corte and Sommacal's occurrence question and
 arbitrary starts in Quet's divisibility-count sequence* (19 December 2026, Zenodo,

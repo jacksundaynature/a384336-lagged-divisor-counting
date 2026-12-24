@@ -14,8 +14,9 @@ occurs infinitely often**, that **3, 4, 5 and 6 occur infinitely often** (`five_
 that **at least one of 7 and 12 occurs infinitely often** (`Slow.seven_or_twelve`; `notes/16_seven_disjunctions.md`),
 that **at least one of 8, 12 and 16 occurs infinitely often** (`Slow.eight_twelve_or_sixteen`; `notes/18_eight_twelve_sixteen.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open.
-This repository has no proof that 7 occurs infinitely often. An open, unmerged pull request, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)
-(by @Valdemar1703, opened on 2026-12-13), claims a Lean proof of it. We have not verified that proof. The proofs here come from a
+**7 also occurs infinitely often**, by an argument of @Valdemar1703 from the open Left to Solve pull request
+[lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on 2026-12-13). The pull request presents it as a Lean proof, which we have not built or verified.
+We wrote out the argument on paper (`notes/19_seven_infinite_reading.md`), and one AI referee checked that paper version (`reviews/ANS-549`: proved). The other proofs here come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
 in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 
@@ -35,6 +36,8 @@ in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 - Claude found the conditional theorem of `notes/17_eight_or_twelve_conditional.md`. Codex refereed it
   (`reviews/ANS-529`, `ANS-532`), clarified the equivalent form, and supplied the argument for a remark that the proof does not use.
   Claude formalized the theorem. Codex also refereed the Lean statements and proof route of LSlowMain (`reviews/ANS-537`).
+- The argument that 7 occurs infinitely often is due to @Valdemar1703 (see "Prior work"), not to us. Claude wrote the paper version
+  `notes/19_seven_infinite_reading.md` from the text of the Lean file, and Codex refereed it (`reviews/ANS-549`).
 - Claude found and formalized the theorem of `notes/18_eight_twelve_sixteen.md`. Codex refereed the paper proof
   (`reviews/ANS-539`: proved) and the Lean statement and proof route (`reviews/ANS-544`: correct; no rebuild by the referee).
 
@@ -64,9 +67,11 @@ marked **proof** are paper proofs only.
   `lean/OMAReductions/` (Apache License 2.0, unchanged).
 - Left to Solve pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431), by @Valdemar1703
   (AI model as stated there: gpt-6.3-astra, Codex), opened on 2026-12-13 and not merged when we read it on 2026-12-24. It claims
-  Lean proofs that 5, 6 and 7 occur infinitely often in A384336 (`five_recurs`, `six_recurs`, `seven_recurs`). We have not verified
-  them. Our Lean proofs for 5 and 6 have been public here since 2026-12-06. For 7 we have only the disjunctions of note 16; if the
-  claim is correct, they follow from it at once. We found the pull request only after we had published notes 16 and 17.
+  Lean proofs that 5, 6 and 7 occur infinitely often in A384336 (`five_recurs`, `six_recurs`, `seven_recurs`). We have not built or
+  verified the Lean file. We read its argument for 7 as text and wrote a paper version of it, `notes/19_seven_infinite_reading.md`; one AI
+  referee checked the paper version (`reviews/ANS-549`: proved). We did not check its proofs for 5 and 6. Our Lean proofs for 5 and 6
+  have been public here since 2026-12-06. For 7 we had only the disjunctions of note 16, which follow at once from the result for 7.
+  We found the pull request only after we had published notes 16 and 17.
 
 ## Results
 
@@ -124,9 +129,9 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | **If 5 occurs finitely often, an eventual bound 64·a(j) ≤ U_N³ (all j ≤ N, all large N) is contradictory**; U_N is the count of 3 (the ending of the proof below) | `Adjoin.five_of_max_bound`, `lean/Landing/LFive.lean` (with `Adjoin.cubic_bound_max`, `Adjoin.Ecount_bound_max`); `notes/13_five_infinite.md` §8 | **Lean** |
 | (f⁗) **A384336: 5 occurs infinitely often.** Under "5 occurs finitely often": prime inversion and the crossing estimate (κ = 9/8) bound every count by (U+1)·N^{o(1)}·(a prime-word majorant); the transfer gives H ≤ U^{1.9+o(1)} and the low-rank mass H_G ≤ U^{1+o(1)}; the return lemma then gives max a(j) ≤ U^{2.9+o(1)}, so 64·a(j) ≤ U³ eventually, and the ending above applies. The return lemma was found by Codex (`reviews/ANS-043A`) | `five_infinite` (namespace `FactorCounting`), `lean/Landing/LFinal.lean`, with LNumA–LNumD (divisor bound, Chebyshev inversion, Σ1/p, Rankin tail, ζ tail, Dirichlet induction, prime-word majorant), LCross, LCross2, LCross3 (events, inversion, crossing), LParams, LTails, LAsym, LTransfer, LTransfer2, LEnd, LGlue; the paper proof with a Lean map is `notes/13_five_infinite.md` | **Lean**; the paper proof also has 1 AI referee (Claude, `reviews/ANS-042`): correct, and 2 independent AI audits (Codex, `reviews/ANS-045`; an independent Claude instance, `reviews/ANS-044`): no error found |
 | (f⁵) **A384336: 6 occurs infinitely often.** Under "6 occurs finitely often": large primes are visited exactly three times (by 3, 4, 5); 7, 11, 13 are finite; the clock inequality π(min(U, Z)) ≤ V + 3 (unconditional; U, V, Z the counts of 3, 4, 5); first visits of pq give (#primes ≤ min(U,V,Z)) choose 2 ≤ U + V + Z + C(8); the first visit of 2q outputs 5 before q appears, so π(U + 2) ≤ Z + O(1); together these are contradictory. Elementary; found by Codex (`reviews/ANS-049`) | `six_infinite` (namespace `FactorCounting`), `lean/Landing/LSix.lean`, with LSixA–LSixD, LSixEnd; `notes/14_six_infinite.md` | **Lean**; the paper proof also has 1 AI referee (Claude, `reviews/ANS-046`): correct |
-| (f⁶) **A384336: 7, 10 or 12 occurs infinitely often** (at least one of the three) | `notes/16_seven_disjunctions.md` §2; `Seven.seven_ten_or_twelve`, `lean/Landing/LSeven.lean`; AI referee reports `reviews/ANS-513` (paper proof: correct) and `reviews/ANS-518` (Lean statement: correct; the files were not rebuilt) | **Lean** |
-| (f⁷) **A384336: 7 or 12 occurs infinitely often** (at least one of the two; implies the line above) | `notes/16_seven_disjunctions.md` §§3–4; `Slow.seven_or_twelve`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved after two corrections, both made in the note (`reviews/ANS-514`, `reviews/ANS-516`), and the corrected proof is proved (`reviews/ANS-520`) | **Lean** |
-| A384336: 7, 10, 11 or 13 occurs infinitely often (at least one of the four) | `notes/16_seven_disjunctions.md` §5; `Slow.seven_ten_eleven_or_thirteen`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee (`reviews/ANS-520`): proved | **Lean** |
+| (f⁶) **A384336: 7, 10 or 12 occurs infinitely often** (at least one of the three; it also follows from the paper argument for 7 in note 19) | `notes/16_seven_disjunctions.md` §2; `Seven.seven_ten_or_twelve`, `lean/Landing/LSeven.lean`; AI referee reports `reviews/ANS-513` (paper proof: correct) and `reviews/ANS-518` (Lean statement: correct; the files were not rebuilt) | **Lean** |
+| (f⁷) **A384336: 7 or 12 occurs infinitely often** (at least one of the two; implies the line above; it also follows from the paper argument for 7 in note 19) | `notes/16_seven_disjunctions.md` §§3–4; `Slow.seven_or_twelve`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved after two corrections, both made in the note (`reviews/ANS-514`, `reviews/ANS-516`), and the corrected proof is proved (`reviews/ANS-520`) | **Lean** |
+| A384336: 7, 10, 11 or 13 occurs infinitely often (at least one of the four; it also follows from the paper argument for 7 in note 19) | `notes/16_seven_disjunctions.md` §5; `Slow.seven_ten_eleven_or_thirteen`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee (`reviews/ANS-520`): proved | **Lean** |
 | A384336, conditional: **if 8 and 12 both occur finitely often, then infinitely many primes are visited exactly five times.** Equivalently, 8 occurs infinitely often, or 12 does, or a prime is followed by 7 infinitely often. This does not prove that 8 or 12 occurs infinitely often | `notes/17_eight_or_twelve_conditional.md` §§1–3; `Slow.eight_or_twelve_or_five_visits`, `Slow.eight_or_twelve_or_prime_seven`, `lean/Landing/LSlowMain.lean` (AI referee report `reviews/ANS-537` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved, with one clarification, made in the note (`reviews/ANS-529`), and the English text is correct (`reviews/ANS-532`) | **Lean** |
 | **A384336: 8, 12 or 16 occurs infinitely often** (at least one of the three; this does not say which, and "8 or 12" stays open) | `notes/18_eight_twelve_sixteen.md`; `Slow.eight_twelve_or_sixteen`, `lean/Landing/LFifthMain.lean` (AI referee report `reviews/ANS-544` on the Lean statement and proof route: correct; the files were not rebuilt by the referee, but the coordinating Claude instance rebuilt the original modules, see "Building the Lean code"); the paper proof has 1 AI referee: proved (`reviews/ANS-539`) | **Lean** |
 | (g) **Infinitely many values occur infinitely often**; found by Codex (`notes/09_semiprime.md`, Theorem 7) | `infinitely_many_recurring`, `lean/Landing/LInfRec.lean`; the finite-capacity Lemma 4 is `capacity` (`LCapacity.lean`) | **Lean** |
@@ -171,7 +176,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Pigeonhole lemma; for A384336 its anti-concentration hypothesis (AC), in fixed-bin form, implies (given H1) that every m ≥ 3 occurs infinitely often | `notes/07_density.md` §2.6 | proof (0 readers) |
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
-| **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) claims a Lean proof; we have not verified it. What this repository has: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`), but there is no proof here for 7 alone | `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **claimed elsewhere, not verified here** |
+| **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The argument is due to @Valdemar1703, in the open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431). Our paper version of it is `notes/19_seven_infinite_reading.md`. The Lean file of the pull request is not verified here, and there is no Lean proof here. Our own earlier attempts did not settle 7: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`) | `notes/19_seven_infinite_reading.md` (paper version; 1 AI referee, `reviews/ANS-549`: proved, with one clarification, made in the note); earlier attempts: `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **proof** (paper, argument of @Valdemar1703; 1 AI referee; Lean not verified here) |
 | A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times. Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
@@ -285,11 +290,13 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     results with their review status, the accounting identity, and the open question.
   - `16_seven_disjunctions.md`: at least one of 7 and 12 occurs infinitely often, the weaker statement for 7, 10, 12, and
     a variant for 7, 10, 11, 13. Paper proofs; all three are also proved in Lean. They do not settle
-    the value 7 alone; for a claimed proof elsewhere see "Prior work".
+    the value 7 alone; for that see `19_seven_infinite_reading.md`.
   - `17_eight_or_twelve_conditional.md`: if 8 and 12 both occur finitely often, infinitely many primes are visited
     exactly five times (paper proof, also proved in Lean). It also has tables, from finite computations, of what is left of "8 or 12".
     That disjunction stays open.
   - `18_eight_twelve_sixteen.md`: at least one of 8, 12 and 16 occurs infinitely often (paper proof, also proved in Lean).
+  - `19_seven_infinite_reading.md`: a paper version of the argument of @Valdemar1703 ([lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)) that 7 occurs
+    infinitely often, with a table of the corresponding Lean lemmas. Paper only; the Lean file was read as text and not built.
 - `lean/`:
   - `Landing/`: the modules (LGen, LCounter, LClassA, LClassE, LClassA2, LClassF, LClassFCore, LClassFinal,
     LCofinite, LA384336; LDelta2 for the corrected freeze identities of the lag-δ family; LFiveSix and LEmitter for
@@ -376,6 +383,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `ANS-539`: Codex as referee of the paper proof of note 18 (proved), with a separate enumeration of the finite checks.
     `ANS-544`: Codex on the Lean statement and the proof route for the same theorem (correct; no rebuild by the referee). It read
     the files under their earlier names, without the L and with "Fifth/" as folder (Fifth/Main for LFifthMain).
+  - `ANS-549`: Codex as referee of the paper version of the argument for 7, note 19 (proved, with one clarification about the
+    comparison with the pull request, made in the note). It read the Lean file of the pull request as text only; it did not build it.
 
 ## Building the Lean code
 

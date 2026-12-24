@@ -44,6 +44,9 @@ tables of §4 are not in Lean.
 Notation, emitters, deliveries, last outputs f_d and the inputs (K1)–(K4) are those of note 16 §0. In particular U, V, Z, Y
 are the counts of 3, 4, 5, 6 up to N, and F_v means "v occurs only finitely often". A value is *forbidden* if it occurs
 finitely often. The proof also uses Theorem B of note 16: at least one of 7 and 12 occurs infinitely often.
+(Added on 2026-12-24: it is used only to show that 7 occurs infinitely often. Note 19, a paper version of an argument of
+@Valdemar1703, gives this without any assumption. The proof here and its Lean version do not depend on note 19, and Theorem D does not
+follow from the result for 7.)
 
 For the source 2q, let c_j be C(q) at the j-th visit and y_j = 4 + c_j + j the output.
 

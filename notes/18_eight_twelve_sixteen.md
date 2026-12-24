@@ -138,8 +138,9 @@ visit of q, and q has five visits in total. So C(q) ≤ 4 at all these four deli
   @ZedingZhang): it derives that 8 does, assuming among other things that infinitely many primes are visited exactly twice. That
   assumption is false, because 3, 4 and 5 each deliver every large prime. We make no priority claim.
 - One of those pull requests, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (by @Valdemar1703, opened on
-  2026-12-13, not merged when we read it), claims a Lean proof that 7 occurs infinitely often. We have not verified it, and nothing here
-  depends on it. It would replace the use of Theorem B in §1. Theorem G does not follow from it, since 7 is not in the list.
+  2026-12-13, not merged when we read it), claims a Lean proof that 7 occurs infinitely often. We have not built or verified the Lean
+  file. A paper version of its argument is note 19; one AI referee checked it (`reviews/ANS-549`: proved). That result could replace the use
+  of Theorem B in §1, but nothing here depends on it. Theorem G does not follow from it, since 7 is not in the list.
 
 ## 5. Finite checks (not part of the proof)
 
