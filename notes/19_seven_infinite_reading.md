@@ -20,6 +20,10 @@ ours too.
   earlier results for 3 and 4; Lean, note 13 of this repository). That 6 occurs infinitely
   often is not used.
 
+**Used later.** Note 20 (`20_eight_eleven_thirteen.md`) adapts the method of this argument to a different hypothesis: 8, 11 and 13 all occur
+only finitely often. Under it, all but finitely many primes occur exactly five times. That note uses the theorem above for some of its
+results and says which. Nothing in this note depends on note 20.
+
 ## 0. Definitions and elementary facts
 
 a(1) = 1, a(2) = 2, and a(t+1) = #{s < t : a(s) | a(t)} for t ≥ 2. The sequence begins 1, 2, 1, 1, 2, 4, 5, 3, 3.
