@@ -13,7 +13,8 @@ This folder proves in Lean that **the values of A384336 are exactly the positive
 occurs infinitely often**, that **3, 4, 5 and 6 occur infinitely often** (`five_infinite`, `six_infinite`; `notes/13_five_infinite.md`, `notes/14_six_infinite.md`),
 that **at least one of 7 and 12 occurs infinitely often** (`Slow.seven_or_twelve`; `notes/16_seven_disjunctions.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open.
-Whether 7 occurs infinitely often is open. The proofs come from a
+This repository has no proof that 7 occurs infinitely often. An open, unmerged pull request, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)
+(by @Valdemar1703, opened on 2026-12-13), claims a Lean proof of it. We have not verified that proof. The proofs here come from a
 general theorem about lagged self-reading counters (Theorem L below). For the parent sequence A124056 it also proves
 in Lean that **4, 5 and 6 occur infinitely often** (`notes/10_parent_five.md`).
 
@@ -58,6 +59,11 @@ marked **proof** are paper proofs only.
   lemmas proved in R1 (`successor_eq`, `prime_successor`, `four_successor`, `three_and_four_recur`, `ranked_visit`,
   `unbounded_count`). Copies of the statement file and of R1 are in `lean/OMAStatements/` and
   `lean/OMAReductions/` (Apache License 2.0, unchanged).
+- Left to Solve pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431), by @Valdemar1703
+  (AI model as stated there: gpt-6.3-astra, Codex), opened on 2026-12-13 and not merged when we read it on 2026-12-24. It claims
+  Lean proofs that 5, 6 and 7 occur infinitely often in A384336 (`five_recurs`, `six_recurs`, `seven_recurs`). We have not verified
+  them. Our Lean proofs for 5 and 6 have been public here since 2026-12-06. For 7 we have only the disjunctions of note 16; if the
+  claim is correct, they follow from it at once. We found the pull request only after we had published notes 16 and 17.
 
 ## Results
 
@@ -161,7 +167,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Pigeonhole lemma; for A384336 its anti-concentration hypothesis (AC), in fixed-bin form, implies (given H1) that every m ≥ 3 occurs infinitely often | `notes/07_density.md` §2.6 | proof (0 readers) |
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
-| **A384336: 7 occurs infinitely often** (the first open value; 3–6 are Lean theorems). Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`), but 7 alone is open | `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **open** |
+| **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) claims a Lean proof; we have not verified it. What this repository has: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`), but there is no proof here for 7 alone | `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **claimed elsewhere, not verified here** |
 | A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times. Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to the line above (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
 | A124056: 7 occurs infinitely often; every m ≥ 3 occurs infinitely often. For 7 the remaining obstacles are quantitative: a lower bound for the fourth emitter's count, or enough completed primes (ANS-013) | `notes/10_parent_five.md` §3c, §4 | **open** |
@@ -274,7 +280,8 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `15_seven_status.md`: the status of "7 occurs infinitely often": what "7 finite" forces, the proved partial
     results with their review status, the accounting identity, and the open question.
   - `16_seven_disjunctions.md`: at least one of 7 and 12 occurs infinitely often, the weaker statement for 7, 10, 12, and
-    a variant for 7, 10, 11, 13. Paper proofs; all three are also proved in Lean. The value 7 alone stays open.
+    a variant for 7, 10, 11, 13. Paper proofs; all three are also proved in Lean. They do not settle
+    the value 7 alone; for a claimed proof elsewhere see "Prior work".
   - `17_eight_or_twelve_conditional.md`: if 8 and 12 both occur finitely often, infinitely many primes are visited
     exactly five times (paper proof, also proved in Lean). It also has tables, from finite computations, of what is left of "8 or 12".
     That disjunction stays open.

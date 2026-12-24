@@ -1,10 +1,12 @@
 # 15. Does 7 occur infinitely often in A384336? — status (2026-12-06)
 
 This is a status note, not a proof. Values 3–6 are settled. 3 and 4 recur by the earlier Lean results, 5 recurs by
-`five_infinite` (note 13) and 6 by `six_infinite` (note 14). **7 is the first open value.**
+`five_infinite` (note 13) and 6 by `six_infinite` (note 14). **7 was the first open value when this note was written.**
 
-> Update (2026-12-24): note 16 proves that at least one of 7 and 12 occurs infinitely often. Whether 7 does is still
-> open.
+> Update (2026-12-24): note 16 proves that at least one of 7 and 12 occurs infinitely often. That does not
+> settle 7 itself. An open, unmerged pull request, [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)
+> (by @Valdemar1703, opened on 2026-12-13), claims a Lean proof that 7 occurs infinitely often. We have not verified it. If it is
+> correct, F_7 is false and the question of this note is settled.
 
 All reports cited below were written by AI systems:
 - ANS-051 … ANS-065 by OpenAI Codex;
