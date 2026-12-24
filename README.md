@@ -15,8 +15,9 @@ that **at least one of 7 and 12 occurs infinitely often** (`Slow.seven_or_twelve
 that **at least one of 8, 12 and 16 occurs infinitely often** (`Slow.eight_twelve_or_sixteen`; `notes/18_eight_twelve_sixteen.md`), that **5 or 12, and 5 or 16, occur infinitely often**, and
 that **infinitely many values occur infinitely often**. The full conjecture (every m ≥ 3 infinitely often) remains open.
 **7 also occurs infinitely often**, by an argument of @Valdemar1703 from the open Left to Solve pull request
-[lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on 2026-12-13). The pull request presents it as a Lean proof, which we have not built or verified.
-We wrote out the argument on paper (`notes/19_seven_infinite_reading.md`), and one AI referee checked that paper version (`reviews/ANS-549`: proved).
+[lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on 2026-12-13). The pull request has a Lean proof. Its hypothesis (some value occurs infinitely often) is a
+Lean theorem here. We compiled the two together: 3, 4, 5, 6 and 7 occur infinitely often, without hypotheses or `sorry`, and with only the three standard axioms (`records/pr281431-build/README.md`). The file of the pull request is not copied here.
+We also wrote out the argument on paper (`notes/19_seven_infinite_reading.md`), and one AI referee checked that paper version (`reviews/ANS-549`: proved).
 With the same method we prove on paper a conditional result: **if 8, 11 and 13 all occur only finitely often, then all but finitely many primes occur exactly five times** (`notes/20_eight_eleven_thirteen.md`; one AI referee, no Lean proof).
 If we also use the result for 7, it is enough to assume that 8 alone occurs only finitely often (Corollary 3 there).
 This does not show that 8, 11 or 13 occurs infinitely often. The other proofs here come from a
@@ -73,10 +74,10 @@ marked **proof** are paper proofs only.
   `unbounded_count`). Copies of the statement file and of R1 are in `lean/OMAStatements/` and
   `lean/OMAReductions/` (Apache License 2.0, unchanged).
 - Left to Solve pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431), by @Valdemar1703
-  (AI model as stated there: gpt-6.3-astra, Codex), opened on 2026-12-13 and not merged when we read it on 2026-12-24. It claims
-  Lean proofs that 5, 6 and 7 occur infinitely often in A384336 (`five_recurs`, `six_recurs`, `seven_recurs`). We have not built or
-  verified the Lean file. We read its argument for 7 as text and wrote a paper version of it, `notes/19_seven_infinite_reading.md`; one AI
-  referee checked the paper version (`reviews/ANS-549`: proved). We did not check its proofs for 5 and 6. Our Lean proofs for 5 and 6
+  (AI model as stated there: gpt-6.3-astra, Codex), opened on 2026-12-13 and not merged when we read it on 2026-12-24. It has
+  Lean proofs that 5, 6 and 7 occur infinitely often in A384336 (`five_recurs`, `six_recurs`, `seven_recurs`), on the hypothesis R1.H1, which it cites from
+  our PR #195846. We built the Lean file together with our proof of R1.H1 on 2026-12-24, and it compiles (`records/pr281431-build/README.md`). We read its argument for 7 as text and wrote a paper version of it, `notes/19_seven_infinite_reading.md`; one AI
+  referee checked the paper version (`reviews/ANS-549`: proved). We did not read its proofs for 5 and 6. Our Lean proofs for 5 and 6
   have been public here since 2026-12-06. For 7 we had only the disjunctions of note 16, which follow at once from the result for 7.
   We found the pull request only after we had published notes 16 and 17.
 
@@ -186,7 +187,7 @@ In Lean the sequence is 0-indexed: `a i` is the OEIS term a(i+1) (`OMA.S_oeis_a3
 | Pigeonhole lemma; for A384336 its anti-concentration hypothesis (AC), in fixed-bin form, implies (given H1) that every m ≥ 3 occurs infinitely often | `notes/07_density.md` §2.6 | proof (0 readers) |
 | Statistics of D_δ (δ = 0..4, N ≤ 1e7) and of A384336 (N ≤ 1e9) | `notes/02_model.md` §2, `notes/06_a384336_H2.md` §1–§4, §6.9 | numerical |
 | Every m ≥ 3 occurs infinitely often (the OEIS conjecture; Left to Solve `oeis-a384336`) | — | **open**; equivalent to R1's H2 given H1 (Theorem E5) |
-| **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The argument is due to @Valdemar1703, in the open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431). Our paper version of it is `notes/19_seven_infinite_reading.md`. The Lean file of the pull request is not verified here, and there is no Lean proof here. Our own earlier attempts did not settle 7: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`) | `notes/19_seven_infinite_reading.md` (paper version; 1 AI referee, `reviews/ANS-549`: proved, with one clarification, made in the note); earlier attempts: `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **proof** (paper, argument of @Valdemar1703; 1 AI referee; Lean not verified here) |
+| **A384336: 7 occurs infinitely often** (3–6 are Lean theorems here). The argument is due to @Valdemar1703, in the open pull request [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431). Our paper version of it is `notes/19_seven_infinite_reading.md`. The Lean file of the pull request is not copied here. Our own earlier attempts did not settle 7: Under "7 finite" the maximum is subcubic in every emitter branch except possibly E = {3,4,5,14}, but the terminal births of 3 (advance primes, fresh semiprimes) and a possibly fast 4- or 5-clock are not controlled. At least one of 7 and 12 occurs infinitely often (`notes/16_seven_disjunctions.md`) | `through_seven` in the pull request; `a384336_three_to_seven_infinite`, `records/pr281431-build/Combo.lean` (record: `records/pr281431-build/README.md`); `notes/19_seven_infinite_reading.md` (paper version; 1 AI referee, `reviews/ANS-549`: proved, with one clarification, made in the note); earlier attempts: `notes/15_seven_status.md` (status, with the refereed / light-checked / unrefereed parts), `reviews/ANS-048`, `ANS-051`–`ANS-065` | **Lean**: we compiled `through_seven` of the pull request (by @Valdemar1703) together with `a384336_H1` of `lean/`; no `sorry`, only the three standard axioms. The file of the pull request is not in `lean/`. Also a paper version, 1 AI referee |
 | A384336: 8 or 12 occurs infinitely often (at least one of the two). Two cases remain, both with infinitely many primes visited exactly five times (given note 19, all but finitely many; note 20, Corollary 3). Finite computations in a local model, which imposes necessary conditions only, do not exclude either case | `notes/17_eight_or_twelve_conditional.md` §4 (numerical) | **open** |
 | A384336: 8, 11 or 13 occurs infinitely often (at least one of the three). If this is false, then all but finitely many primes occur exactly five times and the count of 4 is slow at infinitely many N. Three attempts to exclude this case fail, for the reasons given in the note | `notes/20_eight_eleven_thirteen.md` §§8–9 | **open** |
 | Infinitely many emitters (recurring values with no recurring proper divisor ≥ 3); equivalent to "every m ≥ 3 occurs infinitely often" (Theorem E5) | `notes/09_semiprime.md` §6 | **open** |
@@ -307,7 +308,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
     That disjunction stays open.
   - `18_eight_twelve_sixteen.md`: at least one of 8, 12 and 16 occurs infinitely often (paper proof, also proved in Lean).
   - `19_seven_infinite_reading.md`: a paper version of the argument of @Valdemar1703 ([lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)) that 7 occurs
-    infinitely often, with a table of the corresponding Lean lemmas. Paper only; the Lean file was read as text and not built.
+    infinitely often, with a table of the corresponding Lean lemmas. The Lean file itself is not copied here; the record of its build is in `records/`.
   - `20_eight_eleven_thirteen.md`: if 8, 11 and 13 all occur only finitely often, all but finitely many primes occur exactly five times
     (Corollary 3: it is enough that 8 does). Also bounds for the count of 4, and three attempts that do not settle "8, 11 or 13". Paper only.
 - `lean/`:
@@ -344,6 +345,7 @@ human). Each corrected passage in `notes/` is marked "corrected after an indepen
   - `programs/check_note20.py`: exact checks of the two tables of note 20 §4, the finite computations of its §9, and the counts of §9.4.
     `python3 programs/check_note20.py` prints the results (a few seconds). The proofs do not need it: the tables can be checked by hand.
   - `programs/referee/`: the referee's own programs and their recorded outputs (unchanged apart from a usage header).
+- `records/pr281431-build/`: record of our build of the Lean file of pull request #281431 together with our `a384336_H1`: `Combo.lean`, file hash, environment, result, axioms. The Lean file itself is not included.
 - `reviews/`: reports by AI models, not humans, with local file links replaced.
   - `ANS-001`, `ANS-002`: Codex as referee of our notes.
   - `ANS-003`, `ANS-005`: Codex's blind work on A384336. The main "proof" of ANS-003 rests on a fact that our request
@@ -451,6 +453,9 @@ eighty-four theorems. The changed `build.sh` was not run end to end. The coordin
 instance that wrote these files, also rebuilt the original four modules on 2026-12-24 JST. All compiled, and the theorem of note 18
 depends only on propext, Classical.choice and Quot.sound. The published files differ from the original modules only in names
 (file names, import lines, one comment) and in the closing lines that print the axioms, which were removed.
+
+The Lean file of pull request #281431 (7 occurs infinitely often) is not part of this folder and `build.sh` does not build it. We compiled it
+against the modules of this folder on 2026-12-24; see `records/pr281431-build/README.md`.
 
 ## License and credits
 

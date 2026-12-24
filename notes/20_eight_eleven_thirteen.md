@@ -32,8 +32,8 @@ Corollary 3 was added after these reports. It was refereed as Theorem 4 of a [no
 
 The pull request named below gives the same family of models for its own proof, so the referee may not be independent of the source of the method.
 
-There is no Lean proof of any of these statements. The main result of note 19 has a refereed paper proof only; we have not
-checked the Lean file of the pull request from which it comes. All statements marked "no" use from note 19 only the elementary facts of its §0 and its Lemmas 1
+There is no Lean proof of any of these statements. The main result of note 19 has a refereed paper proof. It also has a Lean proof in the pull request from which it
+comes; we built that file, together with our proof of its hypothesis, later on 2026-12-24 (`records/pr281431-build/README.md`). All statements marked "no" use from note 19 only the elementary facts of its §0 and its Lemmas 1
 and 2, which do not assume anything about 7.
 
 **Whose argument this is.** The method is that of note 19. It is due to @Valdemar1703, the author of the pull request

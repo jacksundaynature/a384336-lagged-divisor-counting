@@ -12,10 +12,13 @@ ours too.
 **Status.**
 - One AI referee (OpenAI Codex) checked this paper version (`reviews/ANS-549`: proved, with one clarification about §6, made here). The pull request names the same family of models for its
   own proof, so the referee may not be independent of the source of the argument. No human has checked this text.
-- We did not build or run the Lean file, and we make no statement about whether it compiles. The file read is
+- **The Lean file compiles** (added later on 2026-12-24; this text first said that we had not built it). We built it with Lean v4.33.1, together with
+  our Lean code: its theorem `through_seven` and our proof of its only hypothesis (some value occurs infinitely often, `a384336_H1`) give that 3, 4, 5, 6 and 7 occur infinitely often, without
+  hypotheses, without `sorry`, and with only the axioms `propext`, `Classical.choice` and `Quot.sound`. Details: `records/pr281431-build/README.md`. The build checks the Lean proof, not this paper version. The file read and built is
   `reductions/oeis-a384336.R1.H2.R2.lean` at commit 42e22e2 (SHA-256
   `267472f92a6fbe0fb94cfd40c8bb38d50a7ffae85b6647956b7e8af7c350e13c`).
-- **Out of scope:** the parts of the PR about the values 5 and 6 (`five_recurs`, `six_recurs`). We did not read them as proofs.
+- **Out of scope:** the parts of the PR about the values 5 and 6 (`five_recurs`, `six_recurs`). They compiled in the same
+  build, but we did not read them as proofs.
   The proof below assumes that 3, 4 and 5 occur infinitely often. This is known independently (`five_infinite` for 5 and
   earlier results for 3 and 4; Lean, note 13 of this repository). That 6 occurs infinitely
   often is not used.

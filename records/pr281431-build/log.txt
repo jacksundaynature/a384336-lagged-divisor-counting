@@ -1,0 +1,2 @@
+R1H2R2 exit 0  19.53 s 6.85 GB
+Combo exit 0  12.53 s 5.87 GB

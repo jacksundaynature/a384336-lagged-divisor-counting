@@ -3,8 +3,9 @@
 This note proves three disjunctions about OEIS A384336. None of them settles the value 7 (note 15).
 
 > Note (2026-12-24, added after the first version): an open, unmerged pull request,
-> [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (by @Valdemar1703, opened on 2026-12-13), claims a
-> Lean proof that 7 occurs infinitely often. We have not built or verified the Lean file. We wrote a paper version of its argument
+> [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (by @Valdemar1703, opened on 2026-12-13), has a
+> Lean proof that 7 occurs infinitely often. We built the Lean file together with our proof of its hypothesis, and it
+> compiles (`records/pr281431-build/README.md`). We also wrote a paper version of its argument
 > (note 19), and one AI referee checked it (`reviews/ANS-549`: proved). The three theorems below follow at once from that result, since 7 is
 > in each list. Their own proofs, in Lean and on paper, do not depend on it. We did not know of the pull request when we wrote this
 > note. Note 17 uses the method of §4.

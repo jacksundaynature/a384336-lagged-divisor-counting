@@ -1,0 +1,4 @@
+'DividendVisits.seven_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendVisits.through_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DividendVisits.through_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a384336_R1.H1' depends on axioms: [propext]
