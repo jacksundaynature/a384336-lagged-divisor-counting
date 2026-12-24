@@ -25,7 +25,7 @@ ours too.
 
 **Used later.** Note 20 (`20_eight_eleven_thirteen.md`) adapts the method of this argument to a different hypothesis: 8, 11 and 13 all occur
 only finitely often. Under it, all but finitely many primes occur exactly five times. That note uses the theorem above for some of its
-results and says which. Nothing in this note depends on note 20.
+results and says which. Note 21 (`21_eight_finite_four_slow.md`) also uses the theorem above, in one lemma. Nothing in this note depends on notes 20 and 21.
 
 ## 0. Definitions and elementary facts
 

@@ -7,6 +7,8 @@ often. That is open, and §§8–9 describe what is left of it.
 
 **Added later on 2026-12-24: Corollary 3 (§5).** For the statement in the title it is enough that 8 alone occurs only finitely often.
 
+**Used later.** Note 21 (`21_eight_finite_four_slow.md`) proves the statements of Theorem H⁺ and Corollary 2(a) from the assumption that 8 alone is finite. It gives no explicit exponent, so it does not replace Theorem H⁺⁺ and Corollary 2(b). Nothing here depends on it.
+
 U_N, V_N, Z_N are the numbers of 3's, 4's and 5's among the first N terms, and C_N(v) is the number of v's.
 
 | | Statement | Assumes | Uses the main result of note 19 (7 is infinite)? | Status (2026-12-24) |
